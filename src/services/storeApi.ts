@@ -1,3 +1,4 @@
+import { INITIAL_STORES } from '../data/initialStores.ts';
 import type { StoreAreaRecord } from '../types/store.ts';
 
 export interface StoresApiResponse {
@@ -5,26 +6,100 @@ export interface StoresApiResponse {
   lastModified: string;
 }
 
-export async function fetchStores(): Promise<StoresApiResponse> {
-  const res = await fetch('/api/stores');
-  if (!res.ok) {
-    const err = await res.json().catch(() => ({}));
-    throw new Error(err.error || 'Falha ao carregar unidades.');
-  }
-  return res.json();
+const LOCAL_STORAGE_KEY = 'stz_stores_local_v7';
+
+function isJsonResponse(res: Response): boolean {
+  const ct = res.headers.get('content-type') || '';
+  return ct.toLowerCase().includes('application/json');
 }
 
-export async function createStore(payload: StoreAreaRecord): Promise<{ store: StoreAreaRecord; lastModified: string }> {
-  const res = await fetch('/api/stores', {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify(payload),
-  });
-  if (!res.ok) {
-    const err = await res.json().catch(() => ({}));
-    throw new Error(err.error || 'Falha ao cadastrar unidade.');
+function getBaselineLocalDb(): StoresApiResponse {
+  return {
+    stores: INITIAL_STORES.map((item) => ({ ...item })),
+    lastModified: new Date().toISOString(),
+  };
+}
+
+function readLocalDb(): StoresApiResponse {
+  try {
+    const raw = window.localStorage.getItem(LOCAL_STORAGE_KEY);
+    if (!raw) {
+      const baseline = getBaselineLocalDb();
+      window.localStorage.setItem(LOCAL_STORAGE_KEY, JSON.stringify(baseline));
+      return baseline;
+    }
+    const parsed = JSON.parse(raw) as StoresApiResponse;
+    if (parsed && Array.isArray(parsed.stores) && parsed.stores.length > 0) {
+      return parsed;
+    }
+  } catch {
+    // ignore storage errors
   }
-  return res.json();
+  return getBaselineLocalDb();
+}
+
+function writeLocalDb(db: StoresApiResponse): void {
+  try {
+    window.localStorage.setItem(LOCAL_STORAGE_KEY, JSON.stringify(db));
+  } catch {
+    // ignore storage quota errors
+  }
+}
+
+export async function fetchStores(): Promise<StoresApiResponse> {
+  try {
+    const res = await fetch('/api/stores');
+    if (res.ok && isJsonResponse(res)) {
+      const data = (await res.json()) as Partial<StoresApiResponse>;
+      if (Array.isArray(data.stores) && data.stores.length > 0) {
+        const result: StoresApiResponse = {
+          stores: data.stores,
+          lastModified: data.lastModified || new Date().toISOString(),
+        };
+        writeLocalDb(result);
+        return result;
+      }
+    }
+  } catch {
+    // Fallback to local catalog when API is unreachable
+  }
+  return readLocalDb();
+}
+
+class ApiValidationError extends Error {}
+
+export async function createStore(payload: StoreAreaRecord): Promise<{ store: StoreAreaRecord; lastModified: string }> {
+  try {
+    const res = await fetch('/api/stores', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload),
+    });
+    if (res.ok && isJsonResponse(res)) {
+      return res.json();
+    }
+    if (res.status >= 400 && res.status < 500 && res.status !== 404 && isJsonResponse(res)) {
+      const err = await res.json().catch(() => ({}));
+      throw new ApiValidationError(err.error || 'Falha ao cadastrar unidade.');
+    }
+  } catch (err) {
+    if (err instanceof ApiValidationError) {
+      throw err;
+    }
+  }
+
+  const db = readLocalDb();
+  const created: StoreAreaRecord = {
+    ...payload,
+    id: payload.id || `${payload.numero}-${Date.now()}`,
+    updatedAt: new Date().toISOString(),
+  };
+  const nextStores = [...db.stores, created].sort((a, b) =>
+    a.numero.localeCompare(b.numero, 'pt-BR', { numeric: true }),
+  );
+  const lastModified = new Date().toISOString();
+  writeLocalDb({ stores: nextStores, lastModified });
+  return { store: created, lastModified };
 }
 
 export function getStoreKey(store: Pick<StoreAreaRecord, 'id' | 'numero'>): string {
@@ -32,36 +107,73 @@ export function getStoreKey(store: Pick<StoreAreaRecord, 'id' | 'numero'>): stri
 }
 
 export async function updateStore(storeKey: string, payload: StoreAreaRecord): Promise<{ store: StoreAreaRecord; lastModified: string }> {
-  const res = await fetch(`/api/stores/${encodeURIComponent(storeKey)}`, {
-    method: 'PUT',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify(payload),
-  });
-  if (!res.ok) {
-    const err = await res.json().catch(() => ({}));
-    throw new Error(err.error || 'Falha ao atualizar unidade.');
+  try {
+    const res = await fetch(`/api/stores/${encodeURIComponent(storeKey)}`, {
+      method: 'PUT',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload),
+    });
+    if (res.ok && isJsonResponse(res)) {
+      return res.json();
+    }
+    if (res.status >= 400 && res.status < 500 && res.status !== 404 && isJsonResponse(res)) {
+      const err = await res.json().catch(() => ({}));
+      throw new ApiValidationError(err.error || 'Falha ao atualizar unidade.');
+    }
+  } catch (err) {
+    if (err instanceof ApiValidationError) {
+      throw err;
+    }
   }
-  return res.json();
+
+  const db = readLocalDb();
+  const updated: StoreAreaRecord = { ...payload, updatedAt: new Date().toISOString() };
+  const nextStores = db.stores.map((s) => (s.id === storeKey || s.numero === storeKey ? updated : s));
+  const lastModified = new Date().toISOString();
+  writeLocalDb({ stores: nextStores, lastModified });
+  return { store: updated, lastModified };
 }
 
 export async function deleteStore(storeKey: string): Promise<{ deleted: string; lastModified: string }> {
-  const res = await fetch(`/api/stores/${encodeURIComponent(storeKey)}`, {
-    method: 'DELETE',
-  });
-  if (!res.ok) {
-    const err = await res.json().catch(() => ({}));
-    throw new Error(err.error || 'Falha ao remover unidade.');
+  try {
+    const res = await fetch(`/api/stores/${encodeURIComponent(storeKey)}`, {
+      method: 'DELETE',
+    });
+    if (res.ok && isJsonResponse(res)) {
+      return res.json();
+    }
+    if (res.status >= 400 && res.status < 500 && res.status !== 404 && isJsonResponse(res)) {
+      const err = await res.json().catch(() => ({}));
+      throw new ApiValidationError(err.error || 'Falha ao remover unidade.');
+    }
+  } catch (err) {
+    if (err instanceof ApiValidationError) {
+      throw err;
+    }
   }
-  return res.json();
+
+  const db = readLocalDb();
+  const nextStores = db.stores.filter((s) => s.id !== storeKey && s.numero !== storeKey);
+  const lastModified = new Date().toISOString();
+  writeLocalDb({ stores: nextStores, lastModified });
+  return { deleted: storeKey, lastModified };
 }
 
 export async function resetStoresBaseline(): Promise<StoresApiResponse> {
-  const res = await fetch('/api/stores/reset', { method: 'POST' });
-  if (!res.ok) {
-    const err = await res.json().catch(() => ({}));
-    throw new Error(err.error || 'Falha ao restaurar base original.');
+  try {
+    const res = await fetch('/api/stores/reset', { method: 'POST' });
+    if (res.ok && isJsonResponse(res)) {
+      const data = (await res.json()) as StoresApiResponse;
+      writeLocalDb(data);
+      return data;
+    }
+  } catch {
+    // Fallback to local reset
   }
-  return res.json();
+
+  const baseline = getBaselineLocalDb();
+  writeLocalDb(baseline);
+  return baseline;
 }
 
 export function formatArea(val: number | null | undefined, includeUnit = false): string {

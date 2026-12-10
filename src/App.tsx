@@ -42,9 +42,9 @@ const DEFAULT_FILTERS: FilterState = {
 };
 
 export default function App() {
-  const [stores, setStores] = useState<StoreAreaRecord[]>([]);
+  const [stores, setStores] = useState<StoreAreaRecord[]>(() => INITIAL_STORES);
   const [lastModified, setLastModified] = useState<string>('');
-  const [loading, setLoading] = useState(true);
+  const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [feedbackMessage, setFeedbackMessage] = useState<string | null>(null);
 
@@ -93,14 +93,15 @@ export default function App() {
   }, []);
 
   const loadData = useCallback(async () => {
-    setLoading(true);
     setError(null);
     try {
       const data = await fetchStores();
-      setStores(data.stores);
+      if (data.stores.length > 0) {
+        setStores(data.stores);
+      }
       setLastModified(data.lastModified);
-    } catch (err) {
-      setError(err instanceof Error ? err.message : 'Erro ao carregar dados.');
+    } catch {
+      setStores((prev) => (prev.length > 0 ? prev : INITIAL_STORES));
     } finally {
       setLoading(false);
     }
