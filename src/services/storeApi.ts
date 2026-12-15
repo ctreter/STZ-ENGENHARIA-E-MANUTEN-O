@@ -6,7 +6,52 @@ export interface StoresApiResponse {
   lastModified: string;
 }
 
-const LOCAL_STORAGE_KEY = 'stz_stores_local_v7';
+const LOCAL_STORAGE_KEY = 'stz_stores_local_v10';
+const PREVIOUS_LOCAL_STORAGE_KEY = 'stz_stores_local_v9';
+
+const INITIAL_BY_NUMERO = new Map(
+  INITIAL_STORES.map((s) => [s.numero, s]),
+);
+
+const PROJECT_UPDATED_NUMEROS = new Set(['1071', '1090', '1101']);
+
+function hydrateStoresOpeningDates(
+  stores: StoreAreaRecord[],
+  refreshUpdatedProjects = false,
+): StoreAreaRecord[] {
+  return stores.map((store) => {
+    const baseline = INITIAL_BY_NUMERO.get(store.numero);
+    if (!baseline) return store;
+
+    let next = store;
+    if (!next.dataInauguracao && baseline.dataInauguracao) {
+      next = { ...next, dataInauguracao: baseline.dataInauguracao };
+    }
+    if (refreshUpdatedProjects && PROJECT_UPDATED_NUMEROS.has(store.numero)) {
+      next = {
+        ...next,
+        areaTotal: baseline.areaTotal,
+        areaVendas: baseline.areaVendas,
+        copa: baseline.copa,
+        salaTi: baseline.salaTi,
+        salaVm: baseline.salaVm,
+        almox: baseline.almox,
+        casaMaq: baseline.casaMaq,
+        deposito: baseline.deposito,
+        sanitFem: baseline.sanitFem,
+        sanitMasc: baseline.sanitMasc,
+        sanitPne: baseline.sanitPne,
+        areaTecnica: baseline.areaTecnica,
+        areaTerreo: baseline.areaTerreo,
+        areaMezanino: baseline.areaMezanino,
+        areaTotalConstruida: baseline.areaTotalConstruida,
+        estacionamento: baseline.estacionamento,
+        estacionamentoObs: baseline.estacionamentoObs,
+      };
+    }
+    return next;
+  });
+}
 
 function isJsonResponse(res: Response): boolean {
   const ct = res.headers.get('content-type') || '';
@@ -24,13 +69,28 @@ function readLocalDb(): StoresApiResponse {
   try {
     const raw = window.localStorage.getItem(LOCAL_STORAGE_KEY);
     if (!raw) {
+      const prevRaw = window.localStorage.getItem(PREVIOUS_LOCAL_STORAGE_KEY);
+      if (prevRaw) {
+        const prevParsed = JSON.parse(prevRaw) as StoresApiResponse;
+        if (prevParsed && Array.isArray(prevParsed.stores) && prevParsed.stores.length > 0) {
+          const migrated: StoresApiResponse = {
+            stores: hydrateStoresOpeningDates(prevParsed.stores, true),
+            lastModified: prevParsed.lastModified || new Date().toISOString(),
+          };
+          window.localStorage.setItem(LOCAL_STORAGE_KEY, JSON.stringify(migrated));
+          return migrated;
+        }
+      }
       const baseline = getBaselineLocalDb();
       window.localStorage.setItem(LOCAL_STORAGE_KEY, JSON.stringify(baseline));
       return baseline;
     }
     const parsed = JSON.parse(raw) as StoresApiResponse;
     if (parsed && Array.isArray(parsed.stores) && parsed.stores.length > 0) {
-      return parsed;
+      return {
+        ...parsed,
+        stores: hydrateStoresOpeningDates(parsed.stores),
+      };
     }
   } catch {
     // ignore storage errors
@@ -53,7 +113,7 @@ export async function fetchStores(): Promise<StoresApiResponse> {
       const data = (await res.json()) as Partial<StoresApiResponse>;
       if (Array.isArray(data.stores) && data.stores.length > 0) {
         const result: StoresApiResponse = {
-          stores: data.stores,
+          stores: hydrateStoresOpeningDates(data.stores),
           lastModified: data.lastModified || new Date().toISOString(),
         };
         writeLocalDb(result);
@@ -215,6 +275,117 @@ export function normalizeText(text: string): string {
     .trim();
 }
 
+export interface OperatingDurationInfo {
+  years: number;
+  months: number;
+  days: number;
+  totalMonths: number;
+  isUpcoming: boolean;
+  label: string;
+  shortLabel: string;
+}
+
+export function parseOpeningDate(dateStr?: string): Date | null {
+  if (!dateStr) return null;
+  const match = dateStr.trim().match(/^(\d{2})\/(\d{2})\/(\d{4})$/);
+  if (!match) return null;
+  const day = Number(match[1]);
+  const month = Number(match[2]);
+  const year = Number(match[3]);
+  if (month < 1 || month > 12 || day < 1 || day > 31 || year < 1900 || year > 2100) {
+    return null;
+  }
+  const parsed = new Date(year, month - 1, day);
+  if (
+    parsed.getFullYear() !== year ||
+    parsed.getMonth() !== month - 1 ||
+    parsed.getDate() !== day
+  ) {
+    return null;
+  }
+  return parsed;
+}
+
+export function getOpeningDateTimestamp(dateStr?: string): number | null {
+  const parsed = parseOpeningDate(dateStr);
+  return parsed ? parsed.getTime() : null;
+}
+
+export function getOperatingDuration(
+  dateStr?: string,
+  referenceDate = new Date(),
+): OperatingDurationInfo | null {
+  const openingDate = parseOpeningDate(dateStr);
+  if (!openingDate) return null;
+
+  const today = new Date(
+    referenceDate.getFullYear(),
+    referenceDate.getMonth(),
+    referenceDate.getDate(),
+  );
+
+  if (openingDate.getTime() > today.getTime()) {
+    return {
+      years: 0,
+      months: 0,
+      days: 0,
+      totalMonths: 0,
+      isUpcoming: true,
+      label: 'Inauguração prevista',
+      shortLabel: 'Em breve',
+    };
+  }
+
+  let years = today.getFullYear() - openingDate.getFullYear();
+  let months = today.getMonth() - openingDate.getMonth();
+  let days = today.getDate() - openingDate.getDate();
+
+  if (days < 0) {
+    months -= 1;
+    const prevMonthLastDay = new Date(today.getFullYear(), today.getMonth(), 0).getDate();
+    days += prevMonthLastDay;
+  }
+  if (months < 0) {
+    years -= 1;
+    months += 12;
+  }
+
+  const totalMonths = years * 12 + months;
+  const yearText = years === 1 ? '1 ano' : `${years} anos`;
+  const monthText = months === 1 ? '1 mês' : `${months} meses`;
+  const dayText = days === 1 ? '1 dia' : `${days} dias`;
+
+  let label = '';
+  let shortLabel = '';
+
+  if (years >= 1 && months > 0) {
+    label = `${yearText} e ${monthText}`;
+    shortLabel = `${years}a ${months}m`;
+  } else if (years >= 1) {
+    label = yearText;
+    shortLabel = yearText;
+  } else if (months >= 1) {
+    label = monthText;
+    shortLabel = monthText;
+  } else if (days === 0) {
+    label = 'Inaugurada hoje';
+    shortLabel = 'Hoje';
+  } else {
+    label = dayText;
+    shortLabel = `${days}d`;
+  }
+
+  return {
+    years,
+    months,
+    days,
+    totalMonths,
+    isUpcoming: false,
+    label,
+    shortLabel,
+  };
+}
+
 export function exportStoresToCsv(stores: StoreAreaRecord[], filename = 'stz-areas-consolidadas.csv'): void {
   const headers = [
     'NÚMERO',
@@ -226,6 +397,8 @@ export function exportStoresToCsv(stores: StoreAreaRecord[], filename = 'stz-are
     'CEP',
     'REGIÃO',
     'CNPJ',
+    'DATA INAUGURAÇÃO',
+    'TEMPO DE FUNCIONAMENTO',
     'TIPO UNIDADE',
     'GERENTE RESPONSÁVEL',
     'RAMAL',
@@ -295,6 +468,8 @@ export function exportStoresToCsv(stores: StoreAreaRecord[], filename = 'stz-are
       s.cep || '',
       s.regiao || '',
       s.cnpj,
+      s.dataInauguracao || '',
+      getOperatingDuration(s.dataInauguracao)?.label || '',
       s.tipoLoja,
       s.gerenteResponsavel || '',
       s.ramal || '',

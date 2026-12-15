@@ -107,7 +107,8 @@ export function OfflineIndicator() {
   return (
     <div
       role="status"
-      className="fixed bottom-4 left-4 z-50 flex items-center gap-2 rounded-lg bg-amber-600 px-3 py-1.5 text-xs font-medium text-white shadow-lg"
+      data-screenshot-ignore="true"
+      className="fixed right-3.5 bottom-[calc(4.25rem+env(safe-area-inset-bottom))] md:bottom-[calc(0.875rem+env(safe-area-inset-bottom))] z-50 flex items-center gap-2 rounded-lg bg-amber-600 px-3 py-1.5 text-xs font-medium text-white shadow-lg"
     >
       <span className="h-2 w-2 rounded-full bg-white animate-pulse" aria-hidden="true" />
       <span>Modo offline — exibindo dados em cache</span>

@@ -1,5 +1,6 @@
 import { ArrowLeft, Calculator, X } from 'lucide-react';
 import { useEffect, useState } from 'react';
+import { getOperatingDuration, parseOpeningDate } from '../services/storeApi.ts';
 import type { StoreAreaRecord, TipoLoja } from '../types/store.ts';
 
 interface StoreFormModalProps {
@@ -55,6 +56,7 @@ export function StoreFormModal({
   const [cep, setCep] = useState('');
   const [regiao, setRegiao] = useState('');
   const [cnpj, setCnpj] = useState('');
+  const [dataInauguracao, setDataInauguracao] = useState('');
   const [tipoLoja, setTipoLoja] = useState<TipoLoja>('SHOPPING');
 
   const [gerenteResponsavel, setGerenteResponsavel] = useState('');
@@ -118,6 +120,7 @@ export function StoreFormModal({
       setCep(editingStore.cep || '');
       setRegiao(editingStore.regiao || '');
       setCnpj(editingStore.cnpj);
+      setDataInauguracao(editingStore.dataInauguracao || '');
       setTipoLoja(editingStore.tipoLoja);
       setGerenteResponsavel(editingStore.gerenteResponsavel || '');
       setRegionalResponsavel(editingStore.regionalResponsavel || '');
@@ -168,6 +171,7 @@ export function StoreFormModal({
       setCep('');
       setRegiao('');
       setCnpj('');
+      setDataInauguracao('');
       setTipoLoja('SHOPPING');
       setGerenteResponsavel('');
       setRegionalResponsavel('');
@@ -261,6 +265,12 @@ export function StoreFormModal({
       return;
     }
 
+    if (dataInauguracao.trim() && !parseOpeningDate(dataInauguracao)) {
+      setSection('dados');
+      setErrorMsg('Informe a Data de Inauguração válida no formato DD/MM/AAAA (ex: 01/11/2000).');
+      return;
+    }
+
     const payload: StoreAreaRecord = {
       ...(editingStore?.id ? { id: editingStore.id } : {}),
       numero: numero.trim(),
@@ -272,6 +282,7 @@ export function StoreFormModal({
       cep: cep.trim() || undefined,
       regiao: regiao.trim().toUpperCase() || undefined,
       cnpj: cnpj.trim() || '-',
+      dataInauguracao: dataInauguracao.trim() || undefined,
       tipoLoja,
       gerenteResponsavel: gerenteResponsavel.trim() || undefined,
       regionalResponsavel: regionalResponsavel.trim() || undefined,
@@ -337,32 +348,34 @@ export function StoreFormModal({
         className="w-full max-w-3xl bg-white sm:border sm:border-slate-200 sm:rounded-lg shadow-xl flex flex-col h-full sm:h-auto sm:max-h-[90vh] overflow-hidden"
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="px-3 sm:px-6 py-3 sm:py-3.5 border-b border-slate-200 flex items-center justify-between gap-2 shrink-0 bg-white">
-          <div className="flex items-center gap-2 min-w-0">
+        <div className="pt-[env(safe-area-inset-top)] sm:pt-0 border-b border-slate-200 shrink-0 bg-white">
+          <div className="px-3 sm:px-6 py-3 sm:py-3.5 flex items-center justify-between gap-2">
+            <div className="flex items-center gap-2 min-w-0">
+              <button
+                type="button"
+                onClick={onClose}
+                aria-label="Voltar para a tela anterior"
+                className="hidden md:inline-flex items-center gap-1 min-h-[34px] px-2 -ml-1 text-xs font-medium text-slate-500 hover:text-slate-900 hover:bg-slate-100/80 rounded-md transition-colors cursor-pointer shrink-0"
+              >
+                <ArrowLeft className="w-3.5 h-3.5" />
+                <span>Voltar</span>
+              </button>
+              <span className="hidden md:inline text-slate-200 shrink-0" aria-hidden="true">|</span>
+              <div className="min-w-0">
+                <h2 id="form-modal-title" className="text-sm sm:text-base font-bold text-slate-900 truncate">
+                  {isEdit ? `Editar Unidade ${editingStore?.numero}` : 'Nova Unidade'}
+                </h2>
+              </div>
+            </div>
             <button
               type="button"
               onClick={onClose}
-              aria-label="Voltar para a tela anterior"
-              className="inline-flex items-center gap-1 min-h-[34px] px-2 -ml-1 text-xs font-medium text-slate-500 hover:text-slate-900 hover:bg-slate-100/80 rounded-md transition-colors cursor-pointer shrink-0"
+              aria-label="Fechar formulário"
+              className="min-w-[38px] min-h-[38px] inline-flex items-center justify-center text-slate-500 hover:text-slate-800 hover:bg-slate-100 rounded-md cursor-pointer shrink-0"
             >
-              <ArrowLeft className="w-3.5 h-3.5" />
-              <span>Voltar</span>
+              <X className="w-4 h-4" />
             </button>
-            <span className="text-slate-200 shrink-0" aria-hidden="true">|</span>
-            <div className="min-w-0">
-              <h2 id="form-modal-title" className="text-sm sm:text-base font-bold text-slate-900 truncate">
-                {isEdit ? `Editar Unidade ${editingStore?.numero}` : 'Nova Unidade'}
-              </h2>
-            </div>
           </div>
-          <button
-            type="button"
-            onClick={onClose}
-            aria-label="Fechar formulário"
-            className="p-1.5 text-slate-400 hover:text-slate-700 hover:bg-slate-100 rounded-md cursor-pointer shrink-0"
-          >
-            <X className="w-4 h-4" />
-          </button>
         </div>
 
         {/* Navegação entre blocos do formulário */}
@@ -515,7 +528,7 @@ export function StoreFormModal({
                 </div>
               </div>
 
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
                 <div>
                   <label className="block text-xs font-medium text-slate-700 mb-1">
                     CNPJ
@@ -527,6 +540,26 @@ export function StoreFormModal({
                     placeholder="15.048.754/0000-00"
                     className="w-full h-9 px-3 text-sm font-mono bg-white border border-slate-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-600"
                   />
+                </div>
+                <div>
+                  <label className="block text-xs font-medium text-slate-700 mb-1">
+                    Data de Inauguração
+                  </label>
+                  <input
+                    type="text"
+                    value={dataInauguracao}
+                    onChange={(e) => setDataInauguracao(e.target.value)}
+                    placeholder="DD/MM/AAAA"
+                    maxLength={10}
+                    className="w-full h-9 px-3 text-sm font-mono bg-white border border-slate-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-600"
+                  />
+                  {dataInauguracao.trim() && (
+                    <p className="mt-1 text-[11px] font-medium text-slate-600">
+                      {getOperatingDuration(dataInauguracao)
+                        ? `Tempo: ${getOperatingDuration(dataInauguracao)!.label}`
+                        : 'Formato esperado: DD/MM/AAAA'}
+                    </p>
+                  )}
                 </div>
                 <div>
                   <label className="block text-xs font-medium text-slate-700 mb-1">
@@ -1001,7 +1034,7 @@ export function StoreFormModal({
           )}
 
           {/* Rodapé do Modal */}
-          <div className="pt-4 border-t border-slate-200 flex flex-col-reverse sm:flex-row sm:items-center justify-between gap-3">
+          <div className="pt-4 pb-[env(safe-area-inset-bottom)] sm:pb-0 border-t border-slate-200 flex flex-col-reverse sm:flex-row sm:items-center justify-between gap-3">
             <span className="text-xs text-slate-500">
               Campos com * são obrigatórios.
             </span>
@@ -1009,14 +1042,16 @@ export function StoreFormModal({
               <button
                 type="button"
                 onClick={onClose}
-                className="min-h-[42px] px-4 py-2 text-sm font-medium text-slate-700 hover:text-slate-900 bg-slate-100 hover:bg-slate-200 rounded-md transition-colors cursor-pointer"
+                className="inline-flex items-center justify-center gap-1.5 min-h-[44px] px-4 py-2 text-sm font-medium text-slate-700 hover:text-slate-900 bg-slate-100 hover:bg-slate-200 rounded-md transition-colors cursor-pointer"
               >
-                Cancelar
+                <ArrowLeft className="w-4 h-4 md:hidden" aria-hidden="true" />
+                <span className="md:hidden">Voltar</span>
+                <span className="hidden md:inline">Cancelar</span>
               </button>
               <button
                 type="submit"
                 disabled={submitting}
-                className="min-h-[42px] px-4 py-2 text-sm font-semibold text-white bg-blue-700 hover:bg-blue-800 rounded-md transition-colors cursor-pointer disabled:opacity-50"
+                className="min-h-[44px] px-4 py-2 text-sm font-semibold text-white bg-blue-700 hover:bg-blue-800 rounded-md transition-colors cursor-pointer disabled:opacity-50"
               >
                 {submitting
                   ? 'Salvando...'

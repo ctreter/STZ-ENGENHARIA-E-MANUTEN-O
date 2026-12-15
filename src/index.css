@@ -14,6 +14,12 @@
     overscroll-behavior-x: none;
   }
 
+  button,
+  a {
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+  }
+
   .tabular-nums {
     font-variant-numeric: tabular-nums;
   }

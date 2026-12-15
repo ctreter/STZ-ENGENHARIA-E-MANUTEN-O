@@ -6,6 +6,7 @@ import { HomeLauncherView } from './components/HomeLauncherView.tsx';
 import { IndicatorsAnalyticsView } from './components/IndicatorsAnalyticsView.tsx';
 import { KpiSummaryStrip } from './components/KpiSummaryStrip.tsx';
 import { MobileQrModal } from './components/MobileQrModal.tsx';
+import { MobileScreenshotButton } from './components/MobileScreenshotButton.tsx';
 import { OfflineIndicator } from './components/PWAInstallButton.tsx';
 import { StoreComparisonView } from './components/StoreComparisonView.tsx';
 import { StoreDataTable } from './components/StoreDataTable.tsx';
@@ -19,6 +20,8 @@ import {
   deleteStore,
   exportStoresToCsv,
   fetchStores,
+  getOpeningDateTimestamp,
+  getOperatingDuration,
   getStoreAcTotal,
   getStoreKey,
   normalizeText,
@@ -79,18 +82,15 @@ export default function App() {
   );
 
   const handleGoBack = useCallback(() => {
-    setTabHistory((prev) => {
-      if (prev.length === 0) {
-        setActiveTab('inicio');
-        return [];
-      }
-      const nextHistory = prev.slice(0, -1);
-      const previousTab = prev[prev.length - 1];
+    if (tabHistory.length === 0) {
+      setActiveTab('inicio');
+    } else {
+      const previousTab = tabHistory[tabHistory.length - 1];
+      setTabHistory((prev) => prev.slice(0, -1));
       setActiveTab(previousTab);
-      return nextHistory;
-    });
+    }
     window.scrollTo({ top: 0 });
-  }, []);
+  }, [tabHistory]);
 
   const loadData = useCallback(async () => {
     setError(null);
@@ -226,6 +226,8 @@ export default function App() {
         s.cep || '',
         s.regiao || '',
         s.cnpj,
+        s.dataInauguracao || '',
+        getOperatingDuration(s.dataInauguracao)?.label || '',
         s.tipoLoja,
         s.gerenteResponsavel || '',
         s.regionalResponsavel || '',
@@ -267,6 +269,15 @@ export default function App() {
 
       const valA = a[sortField];
       const valB = b[sortField];
+
+      if (sortField === 'dataInauguracao') {
+        const tsA = getOpeningDateTimestamp(a.dataInauguracao);
+        const tsB = getOpeningDateTimestamp(b.dataInauguracao);
+        if (tsA === null && tsB === null) return 0;
+        if (tsA === null) return 1;
+        if (tsB === null) return -1;
+        return sortDirection === 'asc' ? tsA - tsB : tsB - tsA;
+      }
 
       if (sortField === 'numero') {
         const cmp = a.numero.localeCompare(b.numero, 'pt-BR', { numeric: true });
@@ -383,6 +394,13 @@ export default function App() {
         />
 
         <MobileQrModal isOpen={qrOpen} onClose={() => setQrOpen(false)} />
+
+        <MobileScreenshotButton
+          filePrefix="stz-inicio"
+          titleLabel="STZ Manutenção — Tela Inicial"
+          backgroundColor="#151515"
+          hidden={formOpen || qrOpen}
+        />
 
         <OfflineIndicator />
       </>
@@ -507,7 +525,7 @@ export default function App() {
         )}
       </main>
 
-      <footer className="border-t border-slate-200 bg-white mt-8">
+      <footer className="border-t border-slate-200 bg-white mt-8 pb-[calc(4.5rem+env(safe-area-inset-bottom))] md:pb-0">
         <div className="max-w-[1440px] mx-auto px-4 sm:px-6 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs text-slate-500">
           <span>STZ ENGENHARIA E MANUTENÇÃO · Áreas Consolidadas</span>
           <div className="flex items-center gap-3">
@@ -567,6 +585,17 @@ export default function App() {
       />
 
       <MobileQrModal isOpen={qrOpen} onClose={() => setQrOpen(false)} />
+
+      <MobileScreenshotButton
+        filePrefix={selectedStore ? `stz-loja-${selectedStore.numero}` : `stz-${activeTab}`}
+        titleLabel={
+          selectedStore
+            ? `STZ Manutenção — Loja ${selectedStore.numero} (${selectedStore.nome})`
+            : 'STZ Manutenção — Print da Tela'
+        }
+        backgroundColor="#f8fafc"
+        hidden={formOpen || qrOpen}
+      />
 
       <OfflineIndicator />
     </div>

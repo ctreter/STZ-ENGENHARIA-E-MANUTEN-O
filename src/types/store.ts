@@ -13,6 +13,7 @@ export interface StoreAreaRecord {
   cep?: string;
   regiao?: string;
   cnpj: string;
+  dataInauguracao?: string;
   tipoLoja: TipoLoja;
 
   // Contato e operação (Lista 2)
@@ -122,6 +123,7 @@ export type SortField =
   | 'cidade'
   | 'estado'
   | 'tipoLoja'
+  | 'dataInauguracao'
   | 'areaTotal'
   | 'areaVendas'
   | 'copa'

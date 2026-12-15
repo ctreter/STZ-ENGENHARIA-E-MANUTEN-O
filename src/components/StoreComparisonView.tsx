@@ -1,7 +1,14 @@
 import { Plus, X } from 'lucide-react';
 import { useState } from 'react';
 import { INDICATOR_DEFINITIONS } from '../data/initialStores.ts';
-import { formatArea, formatCount, getStoreKey, normalizeText } from '../services/storeApi.ts';
+import {
+  formatArea,
+  formatCount,
+  getOpeningDateTimestamp,
+  getOperatingDuration,
+  getStoreKey,
+  normalizeText,
+} from '../services/storeApi.ts';
 import type { StoreAreaRecord } from '../types/store.ts';
 
 interface StoreComparisonViewProps {
@@ -154,6 +161,14 @@ export function StoreComparisonView({
             const validNums = numericVals.filter((v): v is number => v !== null && v > 0);
             const maxVal = validNums.length > 1 ? Math.max(...validNums) : null;
 
+            const validDates =
+              ind.key === 'dataInauguracao'
+                ? selectedStores
+                    .map((s) => getOpeningDateTimestamp(s.dataInauguracao))
+                    .filter((ts): ts is number => ts !== null)
+                : [];
+            const earliestDateTs = validDates.length > 1 ? Math.min(...validDates) : null;
+
             return (
               <div
                 key={ind.key}
@@ -171,11 +186,23 @@ export function StoreComparisonView({
                 <div className="divide-y divide-slate-100">
                   {selectedStores.map((s) => {
                     const raw = s[ind.key];
+                    const dateTs =
+                      ind.key === 'dataInauguracao'
+                        ? getOpeningDateTimestamp(s.dataInauguracao)
+                        : null;
                     const isMax =
-                      maxVal !== null && typeof raw === 'number' && raw === maxVal;
+                      (maxVal !== null && typeof raw === 'number' && raw === maxVal) ||
+                      (earliestDateTs !== null && dateTs !== null && dateTs === earliestDateTs);
 
                     let display = '—';
-                    if (ind.unit === 'm²') {
+                    if (ind.key === 'dataInauguracao') {
+                      const duration = getOperatingDuration(s.dataInauguracao);
+                      if (s.dataInauguracao) {
+                        display = duration
+                          ? `${s.dataInauguracao} (${duration.label})`
+                          : s.dataInauguracao;
+                      }
+                    } else if (ind.unit === 'm²') {
                       display = formatArea(typeof raw === 'number' ? raw : null);
                     } else if (ind.unit === 'un') {
                       display = formatCount(typeof raw === 'number' ? raw : null);

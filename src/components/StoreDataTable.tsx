@@ -1,7 +1,12 @@
 import { ArrowDown, ArrowUp, Building2, ChevronRight } from 'lucide-react';
 import { getStoreFacades } from '../data/storeFacades.ts';
 import { hasStoreCatalogProject } from '../data/storeProjects.ts';
-import { formatArea, formatCount, getStoreAcTotal } from '../services/storeApi.ts';
+import {
+  formatArea,
+  formatCount,
+  getOperatingDuration,
+  getStoreAcTotal,
+} from '../services/storeApi.ts';
 import type {
   ColumnGroupKey,
   SortDirection,
@@ -24,6 +29,7 @@ const SORT_OPTIONS: { value: SortField; label: string }[] = [
   { value: 'numero', label: 'Número da loja' },
   { value: 'nome', label: 'Nome da unidade' },
   { value: 'cidade', label: 'Cidade' },
+  { value: 'dataInauguracao', label: 'Tempo de funcionamento' },
   { value: 'areaTotal', label: 'Área Física (m²)' },
   { value: 'areaVendas', label: 'Área de Vendas (m²)' },
   { value: 'areaTecnica', label: 'Área Técnica (m²)' },
@@ -128,6 +134,8 @@ export function StoreDataTable({
         {stores.map((store) => {
           const thumb = getStoreFacades(store.numero)[0];
           const summaryLine = getSlimSummary(store, columnGroup);
+          const operatingDuration = getOperatingDuration(store.dataInauguracao);
+          const hasCnpj = Boolean(store.cnpj?.trim() && store.cnpj.trim() !== '-');
 
           return (
             <button
@@ -192,6 +200,29 @@ export function StoreDataTable({
                 <p className="mt-0.5 text-[11px] font-mono text-slate-500 truncate tabular-nums">
                   {summaryLine}
                 </p>
+
+                {(hasCnpj || store.dataInauguracao) && (
+                  <p className="mt-1 flex flex-wrap items-center gap-x-1.5 gap-y-0.5 text-[11px] font-mono text-slate-500 tabular-nums">
+                    {hasCnpj && <span>CNPJ {store.cnpj}</span>}
+                    {hasCnpj && store.dataInauguracao && <span className="text-slate-300">·</span>}
+                    {store.dataInauguracao && (
+                      <span>
+                        Inaug. <span className="text-slate-700 font-medium">{store.dataInauguracao}</span>
+                      </span>
+                    )}
+                    {operatingDuration && (
+                      <span
+                        className={`font-semibold px-1.5 py-0.5 rounded text-[10px] leading-none ${
+                          operatingDuration.isUpcoming
+                            ? 'bg-amber-50 text-amber-800 border border-amber-200'
+                            : 'bg-slate-900 text-white'
+                        }`}
+                      >
+                        {operatingDuration.shortLabel}
+                      </span>
+                    )}
+                  </p>
+                )}
               </div>
 
               <ChevronRight className="w-4 h-4 text-slate-400 shrink-0" aria-hidden="true" />

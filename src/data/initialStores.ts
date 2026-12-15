@@ -10,6 +10,7 @@ export const INDICATOR_DEFINITIONS: IndicatorMeta[] = [
   { key: 'cep', label: 'CEP', shortLabel: 'CEP', group: 'dados', description: 'Código de Endereçamento Postal' },
   { key: 'regiao', label: 'Região', shortLabel: 'Região', group: 'dados', description: 'Regional geográfica de atuação STZ' },
   { key: 'cnpj', label: 'CNPJ', shortLabel: 'CNPJ', group: 'dados', description: 'Cadastro Nacional de Pessoa Jurídica da unidade' },
+  { key: 'dataInauguracao', label: 'Data de Inauguração', shortLabel: 'Inauguração', group: 'dados', description: 'Data de inauguração e tempo de funcionamento da loja/CNPJ' },
   { key: 'tipoLoja', label: 'Tipo de Unidade', shortLabel: 'Tipo', group: 'dados', description: 'Classificação operacional: RUA, SHOPPING, CD ou ESCRITÓRIO' },
   { key: 'gerenteResponsavel', label: 'Gerente Responsável', shortLabel: 'Gerente', group: 'dados', description: 'Gerente responsável pela unidade' },
   { key: 'regionalResponsavel', label: 'Regional Responsável', shortLabel: 'Regional', group: 'dados', description: 'Gestor regional responsável' },
@@ -56,7 +57,7 @@ export const INDICATOR_DEFINITIONS: IndicatorMeta[] = [
 
 export const INITIAL_STORES: StoreAreaRecord[] = [
   {
-    id: '1005', numero: '1005', nome: 'MT - TANGARÁ - BRASIL', cidade: 'TANGARÁ DA SERRA', estado: 'MT', cnpj: '15.048.754/0005-12',
+    id: '1005', numero: '1005', nome: 'MT - TANGARÁ - BRASIL', cidade: 'TANGARÁ DA SERRA', estado: 'MT', cnpj: '15.048.754/0005-12', dataInauguracao: '01/11/2000',
     endereco: 'AV. BRASIL, Nº 918W, LOTE 7, QUADRA 14 - BAIRRO: JARDIM ACÁCIA', bairro: 'Jardim Acácia', cep: '78300-000', regiao: 'CENTRO OESTE', tipoLoja: 'RUA',
     gerenteResponsavel: 'Gilson Dos Santos Alves', ramal: '100501 | 100502', telComerciais: '(065) 98477-0443 / (065) 98145-0669', regionalResponsavel: 'Anisvaldo Alves',
     abreDom: 'NÃO', horarioSemana: '08:00 - 18:00', horarioSabado: '08:00 - 18:00', horarioDomingo: 'Fechado',
@@ -67,7 +68,7 @@ export const INITIAL_STORES: StoreAreaRecord[] = [
     acSplit: 15, acSplitaoSelf: null, acFancoil: null, acVrf: null,
   },
   {
-    id: '1006', numero: '1006', nome: 'MT - RONDONÓP - PLAZA', cidade: 'RONDONÓPOLIS', estado: 'MT', cnpj: '15.048.754/0006-01',
+    id: '1006', numero: '1006', nome: 'MT - RONDONÓP - PLAZA', cidade: 'RONDONÓPOLIS', estado: 'MT', cnpj: '15.048.754/0006-01', dataInauguracao: '01/10/2007',
     endereco: 'AV. GOVERNADOR JÚLIO JOSÉ DE CAMPOS, 325 SALAS 302/303A BAIRRO: RESIDENCIAL SAGRADA FAMÍLIA', bairro: 'Residencial Sagrada Família', cep: '78735-330', regiao: 'CENTRO OESTE', tipoLoja: 'SHOPPING',
     gerenteResponsavel: 'Camila Wanesca Martins', ramal: '100601 | 100602', telComerciais: '(066) 98102-7046 / (066) 98149-2494', regionalResponsavel: 'Anisvaldo Alves',
     abreDom: 'SIM', horarioSemana: '10:00 - 22:00', horarioSabado: '10:00 - 22:00', horarioDomingo: '14:00 - 20:00',
@@ -78,7 +79,7 @@ export const INITIAL_STORES: StoreAreaRecord[] = [
     acSplit: 17, acSplitaoSelf: null, acFancoil: null, acVrf: null,
   },
   {
-    id: '1024', numero: '1024', nome: 'MT - CUIABÁ - FERNANDO CORREA', cidade: 'CUIABÁ', estado: 'MT', cnpj: '15.048.754/0024-85',
+    id: '1024', numero: '1024', nome: 'MT - CUIABÁ - FERNANDO CORREA', cidade: 'CUIABÁ', estado: 'MT', cnpj: '15.048.754/0024-85', dataInauguracao: '01/11/1997',
     endereco: 'AV. FERNANDO CORREA DA COSTA, 3012 BAIRRO SHANGRILÁ', bairro: 'Shangrilá', cep: '78070-000', regiao: 'CENTRO OESTE', tipoLoja: 'RUA',
     gerenteResponsavel: 'Jorge Bonifacio Da Silva', ramal: '102401 | 102402', telComerciais: '(065) 98422-0002 / (065) 98412-0003', regionalResponsavel: 'Anisvaldo Alves',
     abreDom: 'SIM', horarioSemana: '08:00 - 19:30', horarioSabado: '08:00 - 19:30', horarioDomingo: '08:00 - 16:00',
@@ -90,7 +91,7 @@ export const INITIAL_STORES: StoreAreaRecord[] = [
     observacoes: 'Possui depósito adicional no subsolo (AR08: 25,33 m²) conforme prancha de subsolo.',
   },
   {
-    id: '1027', numero: '1027', nome: 'MT - V. GRANDE - C. MAGALHÃES', cidade: 'VÁRZEA GRANDE', estado: 'MT', cnpj: '15.048.754/0027-28',
+    id: '1027', numero: '1027', nome: 'MT - V. GRANDE - C. MAGALHÃES', cidade: 'VÁRZEA GRANDE', estado: 'MT', cnpj: '15.048.754/0027-28', dataInauguracao: '22/07/2011',
     endereco: 'AV. COUTO MAGALHÃES, 1.634 - CENTRO', bairro: 'Centro', cep: '78110-400', regiao: 'CENTRO OESTE', tipoLoja: 'RUA',
     gerenteResponsavel: 'Elizeu Gabriel De Souza', ramal: '102701 | 102702', telComerciais: '(065) 98100-0024 / (065) 98129-2456', regionalResponsavel: 'Anisvaldo Alves',
     abreDom: 'SIM', horarioSemana: '08:00 - 19:00', horarioSabado: '08:00 - 19:00', horarioDomingo: '07:30 - 12:30',
@@ -101,7 +102,7 @@ export const INITIAL_STORES: StoreAreaRecord[] = [
     acSplit: 21, acSplitaoSelf: null, acFancoil: null, acVrf: null,
   },
   {
-    id: '1029', numero: '1029', nome: 'MS - C. GRANDE - 14 DE JULHO', cidade: 'CAMPO GRANDE', estado: 'MS', cnpj: '15.048.754/0029-90',
+    id: '1029', numero: '1029', nome: 'MS - C. GRANDE - 14 DE JULHO', cidade: 'CAMPO GRANDE', estado: 'MS', cnpj: '15.048.754/0029-90', dataInauguracao: '01/12/2000',
     endereco: 'RUA 14 DE JULHO, 2.085 - CENTRO', bairro: 'Centro', cep: '79002-331', regiao: 'CENTRO SUL', tipoLoja: 'RUA',
     gerenteResponsavel: 'Carlos Eduardo Da Silva', ramal: '102901 | 102902', telComerciais: '(067) 98106-5665 / (067) 98106-5679', regionalResponsavel: 'Pablo Leite',
     abreDom: 'NÃO', horarioSemana: '08:00 - 18:30', horarioSabado: '08:00 - 18:00', horarioDomingo: 'Fechado',
@@ -112,7 +113,7 @@ export const INITIAL_STORES: StoreAreaRecord[] = [
     acSplit: 20, acSplitaoSelf: null, acFancoil: null, acVrf: null,
   },
   {
-    id: '1030', numero: '1030', nome: 'MT - RONDONÓPOLIS - CT', cidade: 'RONDONÓPOLIS', estado: 'MT', cnpj: '15.048.754/0030-23',
+    id: '1030', numero: '1030', nome: 'MT - RONDONÓPOLIS - CT', cidade: 'RONDONÓPOLIS', estado: 'MT', cnpj: '15.048.754/0030-23', dataInauguracao: '01/11/2001',
     endereco: 'AV. AMAZONAS, 1.111A - CENTRO', bairro: 'Centro', cep: '78700-050', regiao: 'CENTRO OESTE', tipoLoja: 'RUA',
     gerenteResponsavel: 'Ezequiel Gabriel De Souza', ramal: '103001 | 103002', telComerciais: '(066) 98482-0018 / (066) 98114-0717', regionalResponsavel: 'Anisvaldo Alves',
     abreDom: 'NÃO', horarioSemana: '08:00 - 18:00', horarioSabado: '08:00 - 16:00', horarioDomingo: 'Fechado',
@@ -123,7 +124,7 @@ export const INITIAL_STORES: StoreAreaRecord[] = [
     acSplit: 24, acSplitaoSelf: null, acFancoil: null, acVrf: null,
   },
   {
-    id: '1031', numero: '1031', nome: 'MT - CUIABÁ - CPA', cidade: 'CUIABÁ', estado: 'MT', cnpj: '15.048.754/0031-04',
+    id: '1031', numero: '1031', nome: 'MT - CUIABÁ - CPA', cidade: 'CUIABÁ', estado: 'MT', cnpj: '15.048.754/0031-04', dataInauguracao: '01/06/2001',
     endereco: 'RUA PERNAMBUCO, 195 CPA-2', bairro: 'CPA-2', cep: '78055-428', regiao: 'CENTRO OESTE', tipoLoja: 'RUA',
     gerenteResponsavel: 'Roberta Ferreira Augusto', ramal: '103101 | 103101', telComerciais: '(065) 98110-0201 / (065) 98110-0203', regionalResponsavel: 'Anisvaldo Alves',
     abreDom: 'SIM', horarioSemana: '07:30 - 19:30', horarioSabado: '07:30 - 19:00', horarioDomingo: '08:00 - 14:00',
@@ -134,7 +135,7 @@ export const INITIAL_STORES: StoreAreaRecord[] = [
     acSplit: 5, acSplitaoSelf: 2, acFancoil: null, acVrf: null,
   },
   {
-    id: '1032', numero: '1032', nome: 'MT - CUIABÁ - IZAC POUVAS', cidade: 'CUIABÁ', estado: 'MT', cnpj: '15.048.754/0032-95',
+    id: '1032', numero: '1032', nome: 'MT - CUIABÁ - IZAC POUVAS', cidade: 'CUIABÁ', estado: 'MT', cnpj: '15.048.754/0032-95', dataInauguracao: '01/07/2001',
     endereco: 'RUA 13 DE JUNHO, 300 - CENTRO', bairro: 'Centro', cep: '78005-450', regiao: 'CENTRO OESTE', tipoLoja: 'RUA',
     gerenteResponsavel: 'Salete Julian Cechin', ramal: '103201 | 103202', telComerciais: '(065) 98161-7700 / (065) 98129-6269', regionalResponsavel: 'Anisvaldo Alves',
     abreDom: 'NÃO', horarioSemana: '08:00 - 19:00', horarioSabado: '08:00 - 18:00', horarioDomingo: 'Fechado',
@@ -145,7 +146,7 @@ export const INITIAL_STORES: StoreAreaRecord[] = [
     acSplit: 18, acSplitaoSelf: null, acFancoil: null, acVrf: null,
   },
   {
-    id: '1034', numero: '1034', nome: 'MT - SINOP - CT', cidade: 'SINOP', estado: 'MT', cnpj: '15.048.754/0034-57',
+    id: '1034', numero: '1034', nome: 'MT - SINOP - CT', cidade: 'SINOP', estado: 'MT', cnpj: '15.048.754/0034-57', dataInauguracao: '01/01/2003',
     endereco: 'AV. JÚLIO CAMPOS, Nº 616 BAIRRO CENTRO COMERCIAL', bairro: 'Centro Comercial', cep: '78550-000', regiao: 'CENTRO OESTE', tipoLoja: 'RUA',
     gerenteResponsavel: 'Joao Pedro Madureira Da Silva', ramal: '103401 | 103402', telComerciais: '(066) 98110-0043 / (066) 98110-0044', regionalResponsavel: 'Anisvaldo Alves',
     abreDom: 'SIM', horarioSemana: '08:00 - 19:00', horarioSabado: '08:00 - 19:00', horarioDomingo: '08:00 - 13:00',
@@ -156,7 +157,7 @@ export const INITIAL_STORES: StoreAreaRecord[] = [
     acSplit: 10, acSplitaoSelf: null, acFancoil: null, acVrf: null,
   },
   {
-    id: '1036', numero: '1036', nome: 'MS - C. GRANDE - MATO GROSSO DO SUL', cidade: 'CAMPO GRANDE', estado: 'MS', cnpj: '15.048.754/0036-19',
+    id: '1036', numero: '1036', nome: 'MS - C. GRANDE - MATO GROSSO DO SUL', cidade: 'CAMPO GRANDE', estado: 'MS', cnpj: '15.048.754/0036-19', dataInauguracao: '30/11/2017',
     endereco: 'AV. MATO GROSSO, 2850 VILA SANTOS GOMES', bairro: 'Vila Santos Gomes', cep: '79021-151', regiao: 'CENTRO SUL', tipoLoja: 'RUA',
     gerenteResponsavel: 'Andreia Abreu Lima', ramal: '103601 | 103602', telComerciais: '(067) 98115-6697 / (067) 98120-2808', regionalResponsavel: 'Pablo Leite',
     abreDom: 'NÃO', horarioSemana: '08:00 - 21:00', horarioSabado: '08:00 - 21:00', horarioDomingo: 'Fechado',
@@ -167,7 +168,7 @@ export const INITIAL_STORES: StoreAreaRecord[] = [
     acSplit: 18, acSplitaoSelf: null, acFancoil: null, acVrf: null,
   },
   {
-    id: '1037', numero: '1037', nome: 'MS - DOURADOS - MARCELINO PIRES', cidade: 'DOURADOS', estado: 'MS', cnpj: '15.048.754/0037-08',
+    id: '1037', numero: '1037', nome: 'MS - DOURADOS - MARCELINO PIRES', cidade: 'DOURADOS', estado: 'MS', cnpj: '15.048.754/0037-08', dataInauguracao: '01/10/2003',
     endereco: 'RUA MARCELINO PIRES, 2089 - CENTRO', bairro: 'Centro', cep: '79800-006', regiao: 'CENTRO SUL', tipoLoja: 'RUA',
     gerenteResponsavel: 'Alan Fernandes Da Silva', ramal: '103701 | 103702', telComerciais: '(067) 98120-0730 / (067) 98103-0057', regionalResponsavel: 'Pablo Leite',
     abreDom: 'NÃO', horarioSemana: '08:00 - 19:00', horarioSabado: '08:00 - 18:00', horarioDomingo: 'Fechado',
@@ -178,7 +179,7 @@ export const INITIAL_STORES: StoreAreaRecord[] = [
     acSplit: 18, acSplitaoSelf: null, acFancoil: null, acVrf: null,
   },
   {
-    id: '1039', numero: '1039', nome: 'MT - SORRISO - CT', cidade: 'SORRISO', estado: 'MT', cnpj: '15.048.754/0039-61',
+    id: '1039', numero: '1039', nome: 'MT - SORRISO - CT', cidade: 'SORRISO', estado: 'MT', cnpj: '15.048.754/0039-61', dataInauguracao: '01/11/2003',
     endereco: 'AV. NATALINO JOÃO BRESCANSIN, 974A LOTE 4, QUADRA 59-D LOTEAMENTO GLEBA SORRISO', bairro: 'Sinop', cep: '78890-000', regiao: 'CENTRO OESTE', tipoLoja: 'RUA',
     gerenteResponsavel: 'Gabriel Ina De Almeida', ramal: '103901 | 103902', telComerciais: '(066) 98135-1112 / (066) 98103-2963', regionalResponsavel: 'Anisvaldo Alves',
     abreDom: 'NÃO', horarioSemana: '08:00 - 19:00', horarioSabado: '08:00 - 19:00', horarioDomingo: 'Fechado',
@@ -189,7 +190,7 @@ export const INITIAL_STORES: StoreAreaRecord[] = [
     acSplit: 19, acSplitaoSelf: null, acFancoil: null, acVrf: null,
   },
   {
-    id: '1043', numero: '1043', nome: 'MT - BARRA DO GARÇAS', cidade: 'BARRA DO GARÇAS', estado: 'MT', cnpj: '15.048.754/0043-48',
+    id: '1043', numero: '1043', nome: 'MT - BARRA DO GARÇAS', cidade: 'BARRA DO GARÇAS', estado: 'MT', cnpj: '15.048.754/0043-48', dataInauguracao: '01/10/2004',
     endereco: 'AV:MINISTRO JOÃO ALBERTO - CENTRO Nº 512 LOTE 14 QUAD.22', bairro: 'Centro', cep: '78600-000', regiao: 'CENTRO OESTE', tipoLoja: 'RUA',
     gerenteResponsavel: 'Joao Henrique Santana De Oliveira', ramal: '104301 | 104302', telComerciais: '(066) 98110-3654 / (066) 98107-6457', regionalResponsavel: 'Anisvaldo Alves',
     abreDom: 'NÃO', horarioSemana: '08:00 - 19:30', horarioSabado: '08:00 - 19:00', horarioDomingo: 'Fechado',
@@ -200,7 +201,7 @@ export const INITIAL_STORES: StoreAreaRecord[] = [
     acSplit: 10, acSplitaoSelf: 0, acFancoil: null, acVrf: null,
   },
   {
-    id: '1045', numero: '1045', nome: 'MS - C. GRANDE - IPE CENTER', cidade: 'CAMPO GRANDE', estado: 'MS', cnpj: '15.048.754/0045-00',
+    id: '1045', numero: '1045', nome: 'MS - C. GRANDE - IPE CENTER', cidade: 'CAMPO GRANDE', estado: 'MS', cnpj: '15.048.754/0045-00', dataInauguracao: '01/11/2004',
     endereco: 'RUA MASCARENHAS DE MORAES, 2470 - MONTE CASTELO', bairro: 'Monte Castelo', cep: '79010-500', regiao: 'CENTRO SUL', tipoLoja: 'SHOPPING',
     gerenteResponsavel: 'Lea Cristina De Oliveira', ramal: '104501 | 104502', telComerciais: '(067) 98488-0308 / (067) 98120-2573', regionalResponsavel: 'Pablo Leite',
     abreDom: 'SIM', horarioSemana: '08:00 - 21:30', horarioSabado: '08:00 - 21:30', horarioDomingo: '08:00 - 20:00',
@@ -211,7 +212,7 @@ export const INITIAL_STORES: StoreAreaRecord[] = [
     acSplit: 9, acSplitaoSelf: null, acFancoil: null, acVrf: null,
   },
   {
-    id: '1052', numero: '1052', nome: 'MT - CUIABÁ - PANTANAL', cidade: 'CUIABÁ', estado: 'MT', cnpj: '15.048.754/0052-39',
+    id: '1052', numero: '1052', nome: 'MT - CUIABÁ - PANTANAL', cidade: 'CUIABÁ', estado: 'MT', cnpj: '15.048.754/0052-39', dataInauguracao: '01/11/2005',
     endereco: 'AV. HISTORIADOR RUBENS DE MENDONÇAS Nº 3300 BOSQUE DA SAÚDE SHOPPING PANTANAL', bairro: 'Bosque da Saúde', cep: '78050-000', regiao: 'CENTRO OESTE', tipoLoja: 'SHOPPING',
     gerenteResponsavel: 'Danielle Santos Vilela', ramal: '105201 | 105202', telComerciais: '(065) 98102-6980 / (065) 98115-0026', regionalResponsavel: 'Anisvaldo Alves',
     abreDom: 'SIM', horarioSemana: '10:00 - 22:00', horarioSabado: '10:00 - 22:00', horarioDomingo: '12:00 - 20:00',
@@ -222,7 +223,7 @@ export const INITIAL_STORES: StoreAreaRecord[] = [
     acSplit: 3, acSplitaoSelf: 0, acFancoil: 2, acVrf: null,
   },
   {
-    id: '1058', numero: '1058', nome: 'MS - DOURADOS - AV. CENTER', cidade: 'DOURADOS', estado: 'MS', cnpj: '15.048.754/0058-24',
+    id: '1058', numero: '1058', nome: 'MS - DOURADOS - AV. CENTER', cidade: 'DOURADOS', estado: 'MS', cnpj: '15.048.754/0058-24', dataInauguracao: '01/12/2006',
     endereco: 'AV. MARCELINO PIRES, 3.600 SHOPPING AVENIDA CENTER LOJAS A4/A3A - PISO TERREO BAIRRO: CABECEIRA ALEGRE', bairro: 'Cabeceira Alegre', cep: '79830-903', regiao: 'CENTRO SUL', tipoLoja: 'SHOPPING',
     gerenteResponsavel: 'Dayana Maria Santos De Oliveira', ramal: '105801 | 105802', telComerciais: '(067) 98105-4637 / (067) 98105-4625', regionalResponsavel: 'Pablo Leite',
     abreDom: 'SIM', horarioSemana: '10:00 - 22:00', horarioSabado: '10:00 - 22:00', horarioDomingo: '13:00 - 20:00',
@@ -233,7 +234,7 @@ export const INITIAL_STORES: StoreAreaRecord[] = [
     acSplit: 15, acSplitaoSelf: 0, acFancoil: null, acVrf: null,
   },
   {
-    id: '1060', numero: '1060', nome: 'MT - CUIABÁ - 3 AMÉRICAS', cidade: 'CUIABÁ', estado: 'MT', cnpj: '15.048.754/0060-49',
+    id: '1060', numero: '1060', nome: 'MT - CUIABÁ - 3 AMÉRICAS', cidade: 'CUIABÁ', estado: 'MT', cnpj: '15.048.754/0060-49', dataInauguracao: '01/09/2007',
     endereco: 'AV. BRASÍLIA, 146 SHOPPING TRES AMÉRICAS SALA 101 BLOCO A TERRÉO JARDIM DAS AMÉRICAS', bairro: 'Jardim das Américas', cep: '78058-695', regiao: 'CENTRO OESTE', tipoLoja: 'SHOPPING',
     gerenteResponsavel: 'Victoria Emanuelle Silva Moraes', ramal: '106001 | 106002', telComerciais: '(065) 98127-2410 / (065) 98129-3098', regionalResponsavel: 'Anisvaldo Alves',
     abreDom: 'SIM', horarioSemana: '10:00 - 22:00', horarioSabado: '10:00 - 22:00', horarioDomingo: '12:00 - 20:00',
@@ -244,7 +245,7 @@ export const INITIAL_STORES: StoreAreaRecord[] = [
     acSplit: 11, acSplitaoSelf: null, acFancoil: null, acVrf: null,
   },
   {
-    id: '1062', numero: '1062', nome: 'MT - CÁCERES - 7 SET', cidade: 'CÁCERES', estado: 'MT', cnpj: '15.048.754/0062-00',
+    id: '1062', numero: '1062', nome: 'MT - CÁCERES - 7 SET', cidade: 'CÁCERES', estado: 'MT', cnpj: '15.048.754/0062-00', dataInauguracao: '01/10/2007',
     endereco: 'AV. SETE DE SETEMBRO, 282 ESQUINA COM AV. GETÚLIO VARGAS - BAIRRO: CENTRO', bairro: 'Centro', cep: '78200-000', regiao: 'CENTRO OESTE', tipoLoja: 'RUA',
     gerenteResponsavel: 'Vladimir Moreira Dias', ramal: '106201 | 106202', telComerciais: '(065) 98106-0200 / (065) 98129-6473', regionalResponsavel: 'Anisvaldo Alves',
     abreDom: 'SIM', horarioSemana: '08:00 - 19:00', horarioSabado: '08:00 - 18:30', horarioDomingo: '08:00 - 13:00',
@@ -255,7 +256,7 @@ export const INITIAL_STORES: StoreAreaRecord[] = [
     acSplit: 3, acSplitaoSelf: 2, acFancoil: null, acVrf: null,
   },
   {
-    id: '1063', numero: '1063', nome: 'PR - MARINGÁ - CIDADE', cidade: 'MARINGÁ', estado: 'PR', cnpj: '15.048.754/0063-91',
+    id: '1063', numero: '1063', nome: 'PR - MARINGÁ - CIDADE', cidade: 'MARINGÁ', estado: 'PR', cnpj: '15.048.754/0063-91', dataInauguracao: '01/11/2007',
     endereco: 'AV. TUIUTI, 710 BAIRRO: VILA NOVA - SHOPPING CIDADE L017/L024 E L143/L151', bairro: 'Vila Nova', cep: '87040-360', regiao: 'CENTRO SUL', tipoLoja: 'SHOPPING',
     gerenteResponsavel: 'Leila Maria Pereira Dos Reis', ramal: '106301 | 106302', telComerciais: '(044) 99878-0564 / (044) 99737-7982', regionalResponsavel: 'Pablo Leite',
     abreDom: 'SIM', horarioSemana: '10:00 - 22:00', horarioSabado: '10:00 - 22:00', horarioDomingo: '13:00 - 19:00',
@@ -266,7 +267,7 @@ export const INITIAL_STORES: StoreAreaRecord[] = [
     acSplit: 12, acSplitaoSelf: null, acFancoil: null, acVrf: null,
   },
   {
-    id: '1068', numero: '1068', nome: 'SC - BAL. CAMB. - BALNEÁRIO SHOPPING', cidade: 'BALNEÁRIO CAMBORIÚ', estado: 'SC', cnpj: '15.048.754/0068-04',
+    id: '1068', numero: '1068', nome: 'SC - BAL. CAMB. - BALNEÁRIO SHOPPING', cidade: 'BALNEÁRIO CAMBORIÚ', estado: 'SC', cnpj: '15.048.754/0068-04', dataInauguracao: '01/12/2008',
     endereco: 'AV. SANTA CATARINA, 01 BAIRRO: ESTADOS - CAMBORIÚ SHOPPING CENTER SALA SEMI-ÂNCORA 02', bairro: 'Estados', cep: '88339-005', regiao: 'SUL 1', tipoLoja: 'SHOPPING',
     gerenteResponsavel: 'Nilson Miranda Da Silva', ramal: '106801 | 106802', telComerciais: '(047) 99607-4352 / (047) 99613-1638', regionalResponsavel: 'Júlia Ribeiro',
     abreDom: 'SIM', horarioSemana: '10:00 - 22:00', horarioSabado: '10:00 - 22:00', horarioDomingo: '13:00 - 20:00',
@@ -277,18 +278,18 @@ export const INITIAL_STORES: StoreAreaRecord[] = [
     acSplit: null, acSplitaoSelf: null, acFancoil: null, acVrf: 25,
   },
   {
-    id: '1071', numero: '1071', nome: 'SC - SÃO JOSÉ - ITAGUAÇU', cidade: 'SÃO JOSÉ', estado: 'SC', cnpj: '15.048.754/0071-00',
+    id: '1071', numero: '1071', nome: 'SC - SÃO JOSÉ - ITAGUAÇU', cidade: 'SÃO JOSÉ', estado: 'SC', cnpj: '15.048.754/0071-00', dataInauguracao: '21/06/2011',
     endereco: 'RUA: GERÔNCIO THIVES, S/N, BAIRRO: BARREIROS - SÃO JOSÉ - SC', bairro: 'Barreiros', cep: '88117-290', regiao: 'SUL 1', tipoLoja: 'RUA',
     gerenteResponsavel: 'Josiane Ferreira Dos Santos', ramal: '107101 | 107102', telComerciais: '(048) 99600-0977 / (048) 99681-0195', regionalResponsavel: 'Júlia Ribeiro',
     abreDom: 'SIM', horarioSemana: '09:00 - 21:00', horarioSabado: '09:00 - 21:00', horarioDomingo: '12:30 - 20:00',
-    areaTotal: 1601.48, areaVendas: 1454.53, copa: 23.77, salaTi: 4.61, salaVm: 5.23, almox: 5.23, casaMaq: null, subestacao: null, deposito: 52.70,
-    sanitFem: 8.95, sanitMasc: 12.82, sanitPne: null, areaTecnica: 113.31,
-    areaTerreo: 1601.48, areaMezanino: null, area1Pav: null, area2Pav: null, areaTotalConstruida: 1601.48,
+    areaTotal: 1601.47, areaVendas: 1454.53, copa: 24.00, salaTi: 4.62, salaVm: 5.23, almox: 5.23, casaMaq: null, subestacao: null, deposito: 52.70,
+    sanitFem: 9.22, sanitMasc: 12.87, sanitPne: null, areaTecnica: 113.87,
+    areaTerreo: 1601.47, areaMezanino: null, area1Pav: null, area2Pav: null, areaTotalConstruida: 1601.47,
     estacionamento: null, escadaRolante: '-', escada: '-', elevador: '-', plataformaPne: '-',
     acSplit: 19, acSplitaoSelf: null, acFancoil: null, acVrf: null,
   },
   {
-    id: '1073', numero: '1073', nome: 'SC - BLUMENAU - NEUMARKT', cidade: 'BLUMENAU', estado: 'SC', cnpj: '15.048.754/0073-63',
+    id: '1073', numero: '1073', nome: 'SC - BLUMENAU - NEUMARKT', cidade: 'BLUMENAU', estado: 'SC', cnpj: '15.048.754/0073-63', dataInauguracao: '03/12/2009',
     endereco: 'RUA SETE DE SETEMBRO, 1213 BAIRRO: CENTRO - SHOPPING CENTER NEUMARKT BLUMENAU SALA 255 - 3º PISO', bairro: 'Centro', cep: '89010-973', regiao: 'SUL 2', tipoLoja: 'SHOPPING',
     gerenteResponsavel: 'Keila Serafim Da Silva Pereira', ramal: '107301 | 108702', telComerciais: '(047) 99616-5374 / (047) 99784-0277', regionalResponsavel: 'Ricardo Prado',
     abreDom: 'SIM', horarioSemana: '10:00 - 22:00', horarioSabado: '10:00 - 22:00', horarioDomingo: '13:00 - 20:00',
@@ -299,7 +300,7 @@ export const INITIAL_STORES: StoreAreaRecord[] = [
     acSplit: 1, acSplitaoSelf: null, acFancoil: 2, acVrf: null,
   },
   {
-    id: '1076', numero: '1076', nome: 'MS - C. GRANDE - TAMANDARÉ', cidade: 'CAMPO GRANDE', estado: 'MS', cnpj: '-',
+    id: '1076', numero: '1076', nome: 'MS - C. GRANDE - TAMANDARÉ', cidade: 'CAMPO GRANDE', estado: 'MS', cnpj: '-', dataInauguracao: '01/08/2008',
     endereco: 'AV. TAMANDARÉ, 635 - COMPER TAMANDARÉ', bairro: 'Vila Planalto', regiao: 'CENTRO SUL', tipoLoja: 'SHOPPING',
     areaTotal: 750.28, areaVendas: 724.19, copa: 18.42, salaTi: 3.86, salaVm: null, almox: null, casaMaq: null, subestacao: null, deposito: 3.81,
     sanitFem: null, sanitMasc: null, sanitPne: null, areaTecnica: 26.09,
@@ -309,7 +310,7 @@ export const INITIAL_STORES: StoreAreaRecord[] = [
     observacoes: 'Unidade cadastrada a partir da prancha de Retrofit (25/10/2024). Salão de vendas 724,19 m² + retaguarda 26,09 m² (carimbo da prancha traz UF MT por erro gráfico; loja localizada em Campo Grande/MS).',
   },
   {
-    id: '1077', numero: '1077', nome: 'PR - LONDRINA - LONDRINA', cidade: 'LONDRINA', estado: 'PR', cnpj: '15.048.754/0077-97',
+    id: '1077', numero: '1077', nome: 'PR - LONDRINA - LONDRINA', cidade: 'LONDRINA', estado: 'PR', cnpj: '15.048.754/0077-97', dataInauguracao: '01/10/2008',
     endereco: 'RUA MATO GROSSO, 310 BAIRRO: CENTRO SALA-249 SHOPPING ROYAL PLAZA', bairro: 'Centro', cep: '86010-180', regiao: 'CENTRO SUL', tipoLoja: 'SHOPPING',
     gerenteResponsavel: 'Rosane Aparecida Martins Marciano', ramal: '107701 | 107702', telComerciais: '(043) 99990-0058 / (041) 99500-1421', regionalResponsavel: 'Pablo Leite',
     abreDom: 'SIM', horarioSemana: '09:00 - 21:00', horarioSabado: '09:00 - 21:00', horarioDomingo: '12:00 - 18:00',
@@ -320,7 +321,7 @@ export const INITIAL_STORES: StoreAreaRecord[] = [
     acSplit: 16, acSplitaoSelf: null, acFancoil: null, acVrf: null,
   },
   {
-    id: '1078', numero: '1078', nome: 'RO - JI-PARANÁ - AV. BRASIL', cidade: 'JI-PARANÁ', estado: 'RO', cnpj: '15.048.754/0078-78',
+    id: '1078', numero: '1078', nome: 'RO - JI-PARANÁ - AV. BRASIL', cidade: 'JI-PARANÁ', estado: 'RO', cnpj: '15.048.754/0078-78', dataInauguracao: '08/04/2011',
     endereco: 'AV: BRASIL, Nº 256, SETOR 301, QUADRA 52, LOTE 02, BAIRRO: NOVA BRASILIA, - JI-PARANÁ', bairro: 'Nova Brasília', cep: '76908-354', regiao: 'NORTE 1', tipoLoja: 'RUA',
     gerenteResponsavel: 'Kelly Cristina Belon Mathias', ramal: '107801 | 107802', telComerciais: '(069) 98100-4797 / (069) 98110-0136', regionalResponsavel: 'Kenny Gama',
     abreDom: 'NÃO', horarioSemana: '08:00 - 18:30', horarioSabado: '08:00 - 18:30', horarioDomingo: 'Fechado',
@@ -331,7 +332,7 @@ export const INITIAL_STORES: StoreAreaRecord[] = [
     acSplit: 12, acSplitaoSelf: null, acFancoil: null, acVrf: null,
   },
   {
-    id: '1080', numero: '1080', nome: 'RO - P. VELHO - SH P. VELHO', cidade: 'PORTO VELHO', estado: 'RO', cnpj: '15.048.754/0080-92',
+    id: '1080', numero: '1080', nome: 'RO - P. VELHO - SH P. VELHO', cidade: 'PORTO VELHO', estado: 'RO', cnpj: '15.048.754/0080-92', dataInauguracao: '27/07/2009',
     endereco: 'AV. RIO MADEIRA, 3288 BAIRRO: FLODOALDO PONTES PINTO - SHOPPING PORTO VELHO SALAS 238 E 239, 2º PISO', bairro: 'Flodoaldo Pontes Pinto', cep: '76820-408', regiao: 'NORTE 1', tipoLoja: 'SHOPPING',
     gerenteResponsavel: 'Hellen Cristina Dos Reis Nascimento', ramal: '108001 | 108002', telComerciais: '(069) 98100-1815 / (069) 98156-0488', regionalResponsavel: 'Kenny Gama',
     abreDom: 'SIM', horarioSemana: '10:00 - 22:00', horarioSabado: '10:00 - 22:00', horarioDomingo: '13:00 - 21:00',
@@ -342,7 +343,7 @@ export const INITIAL_STORES: StoreAreaRecord[] = [
     acSplit: 1, acSplitaoSelf: null, acFancoil: 2, acVrf: null,
   },
   {
-    id: '1081', numero: '1081', nome: 'RO - P. VELHO - JATUARANA', cidade: 'PORTO VELHO', estado: 'RO', cnpj: '15.048.754/0081-73',
+    id: '1081', numero: '1081', nome: 'RO - P. VELHO - JATUARANA', cidade: 'PORTO VELHO', estado: 'RO', cnpj: '15.048.754/0081-73', dataInauguracao: '09/12/2011',
     endereco: 'RUA JATUARANA, Nº 4377, BAIRRO NOVA FLORESTA - PORTO VELHO - RO', bairro: 'Nova Floresta', cep: '76807-313', regiao: 'NORTE 1', tipoLoja: 'RUA',
     gerenteResponsavel: 'Dedna Andreia Ribeiro Reis', ramal: '108101 | 108102', telComerciais: '(069) 98102-4021 / (069) 98171-0014', regionalResponsavel: 'Kenny Gama',
     abreDom: 'SIM', horarioSemana: '08:00 - 18:30', horarioSabado: '08:00 - 18:30', horarioDomingo: '08:30 - 13:00',
@@ -353,7 +354,7 @@ export const INITIAL_STORES: StoreAreaRecord[] = [
     acSplit: 1, acSplitaoSelf: 2, acFancoil: null, acVrf: null,
   },
   {
-    id: '1082', numero: '1082', nome: 'MS - C. GRANDE - NORTE SUL', cidade: 'CAMPO GRANDE', estado: 'MS', cnpj: '15.048.754/0082-54',
+    id: '1082', numero: '1082', nome: 'MS - C. GRANDE - NORTE SUL', cidade: 'CAMPO GRANDE', estado: 'MS', cnpj: '15.048.754/0082-54', dataInauguracao: '24/11/2009',
     endereco: 'AV: PRES. ERNESTO GEISEL, 2300 (ESQ. S/ RUA STA ADÉLIA), LOTE HAD HIPERCENTER NORTE SUL, SALA 180', bairro: 'Santo Antônio', cep: '79006-820', regiao: 'CENTRO SUL', tipoLoja: 'SHOPPING',
     gerenteResponsavel: 'Gleice Apurina De Souza Do Prado', ramal: '108201 | 108202', telComerciais: '(067) 98103-0013 / (067) 98102-0069', regionalResponsavel: 'Pablo Leite',
     abreDom: 'SIM', horarioSemana: '09:00 - 22:00', horarioSabado: '09:00 - 22:00', horarioDomingo: '12:00 - 20:00',
@@ -364,7 +365,7 @@ export const INITIAL_STORES: StoreAreaRecord[] = [
     acSplit: 15, acSplitaoSelf: null, acFancoil: null, acVrf: null,
   },
   {
-    id: '1084', numero: '1084', nome: 'SC - PALHOÇA - VIA CATARINA', cidade: 'PALHOÇA', estado: 'SC', cnpj: '15.048.754/0084-16',
+    id: '1084', numero: '1084', nome: 'SC - PALHOÇA - VIA CATARINA', cidade: 'PALHOÇA', estado: 'SC', cnpj: '15.048.754/0084-16', dataInauguracao: '19/05/2010',
     endereco: 'RUA ATÍLIO PAGANI, 270 BAIRRO: PASSA VINTE - SHOPPING CENTER VIA CATARINA ÂNCORA 2, - 1º PISO', bairro: 'Passa Vinte', cep: '88132-149', regiao: 'SUL 1', tipoLoja: 'SHOPPING',
     gerenteResponsavel: 'Maria De Jesus Moreira', ramal: '108401 | 108402', telComerciais: '(048) 99600-1167 / (048) 99837-0516', regionalResponsavel: 'Júlia Ribeiro',
     abreDom: 'SIM', horarioSemana: '10:00 - 22:00', horarioSabado: '10:00 - 22:00', horarioDomingo: '14:00 - 20:00',
@@ -375,7 +376,7 @@ export const INITIAL_STORES: StoreAreaRecord[] = [
     acSplit: 1, acSplitaoSelf: null, acFancoil: 2, acVrf: null,
   },
   {
-    id: '1085', numero: '1085', nome: 'AC - RIO BRANCO - CT', cidade: 'RIO BRANCO', estado: 'AC', cnpj: '15.048.754/0085-05',
+    id: '1085', numero: '1085', nome: 'AC - RIO BRANCO - CT', cidade: 'RIO BRANCO', estado: 'AC', cnpj: '15.048.754/0085-05', dataInauguracao: '04/05/2011',
     endereco: 'RUA: QUINTINO BOCAIÚVA, Nº 282, BAIRRO: CENTRO - RIO BRANCO-AC', bairro: 'Centro', cep: '69908-010', regiao: 'NORTE 1', tipoLoja: 'RUA',
     gerenteResponsavel: 'Railane Lima Da Costa', ramal: '108501 | 108502', telComerciais: '(068) 99904-1512 / (068) 98113-0415', regionalResponsavel: 'Kenny Gama',
     abreDom: 'NÃO', horarioSemana: '08:00 - 18:00', horarioSabado: '08:00 - 18:00', horarioDomingo: 'Fechado',
@@ -386,7 +387,7 @@ export const INITIAL_STORES: StoreAreaRecord[] = [
     acSplit: 16, acSplitaoSelf: null, acFancoil: null, acVrf: null,
   },
   {
-    id: '1087', numero: '1087', nome: 'SC - BLUMENAU - NORTE', cidade: 'BLUMENAU', estado: 'SC', cnpj: '15.048.754/0087-69',
+    id: '1087', numero: '1087', nome: 'SC - BLUMENAU - NORTE', cidade: 'BLUMENAU', estado: 'SC', cnpj: '15.048.754/0087-69', dataInauguracao: '28/05/2011',
     endereco: 'ROD. BR 470, km 53 BAIRRO: ITOUPAVAZINHA - BLUMENAU - SC', bairro: 'Itoupavazinha', cep: '89065-800', regiao: 'SUL 2', tipoLoja: 'SHOPPING',
     gerenteResponsavel: 'Bruna Leite Velozo/Raquel Paula', ramal: '108701 | 108702', telComerciais: '(047) 99943-0702 / (047) 99613-1636', regionalResponsavel: 'Ricardo Prado',
     abreDom: 'SIM', horarioSemana: '09:00 - 22:00', horarioSabado: '09:00 - 22:00', horarioDomingo: '12:00 - 20:00',
@@ -397,7 +398,7 @@ export const INITIAL_STORES: StoreAreaRecord[] = [
     acSplit: 4, acSplitaoSelf: 1, acFancoil: null, acVrf: null,
   },
   {
-    id: '1088', numero: '1088', nome: 'MS - C. GRANDE - BRILHANTE', cidade: 'CAMPO GRANDE', estado: 'MS', cnpj: '15.048.754/0088-40',
+    id: '1088', numero: '1088', nome: 'MS - C. GRANDE - BRILHANTE', cidade: 'CAMPO GRANDE', estado: 'MS', cnpj: '15.048.754/0088-40', dataInauguracao: '27/07/2011',
     endereco: 'RUA BRILHANTE Nº 2702 Sala 01 - BAIRRO: VILA BANDEIRANTES - HIPERCENTER BRILHANTE', bairro: 'Vila Bandeirantes', cep: '79006-560', regiao: 'CENTRO SUL', tipoLoja: 'SHOPPING',
     gerenteResponsavel: 'Camila Antunes Ferreira', ramal: '108801 | 108802', telComerciais: '(067) 98102-7447 / (067) 98120-2226', regionalResponsavel: 'Pablo Leite',
     abreDom: 'SIM', horarioSemana: '08:00 - 21:30', horarioSabado: '08:00 - 21:30', horarioDomingo: '09:00 - 20:00',
@@ -408,18 +409,18 @@ export const INITIAL_STORES: StoreAreaRecord[] = [
     acSplit: 12, acSplitaoSelf: null, acFancoil: null, acVrf: null,
   },
   {
-    id: '1090', numero: '1090', nome: 'SC - PALHOÇA - CT', cidade: 'PALHOÇA', estado: 'SC', cnpj: '15.048.754/0090-64',
+    id: '1090', numero: '1090', nome: 'SC - PALHOÇA - CT', cidade: 'PALHOÇA', estado: 'SC', cnpj: '15.048.754/0090-64', dataInauguracao: '04/05/2012',
     endereco: 'AV BARÃO DO RIO BRANCO, S/N CENTRO, PALHOÇA - SC', bairro: 'Centro', cep: '88130-100', regiao: 'SUL 1', tipoLoja: 'RUA',
     gerenteResponsavel: 'Carlos Alberto Francez', ramal: '109001 | 109002', telComerciais: '(048) 99820-0644 / (048) 99632-0137', regionalResponsavel: 'Júlia Ribeiro',
     abreDom: 'NÃO', horarioSemana: '08:30 - 19:00', horarioSabado: '08:30 - 16:00', horarioDomingo: 'Fechado',
-    areaTotal: 1137.05, areaVendas: 1057.92, copa: 11.97, salaTi: 4.33, salaVm: null, almox: null, casaMaq: null, subestacao: null, deposito: 7.69,
-    sanitFem: 8.17, sanitMasc: 3.04, sanitPne: 2.58, areaTecnica: 37.78,
+    areaTotal: 1137.05, areaVendas: 1057.92, copa: 20.93, salaTi: 3.78, salaVm: null, almox: 3.62, casaMaq: null, subestacao: null, deposito: null,
+    sanitFem: 8.17, sanitMasc: 2.58, sanitPne: null, areaTecnica: 39.08,
     areaTerreo: 663.00, areaMezanino: 474.05, area1Pav: null, area2Pav: null, areaTotalConstruida: 1137.05,
-    estacionamento: null, estacionamentoObs: '* obs', escadaRolante: '-', escada: 'SIM', elevador: '-', plataformaPne: 'SIM',
+    estacionamento: 203.85, estacionamentoObs: '13 vagas', escadaRolante: '-', escada: 'SIM', elevador: '-', plataformaPne: 'SIM',
     acSplit: 16, acSplitaoSelf: null, acFancoil: null, acVrf: null,
   },
   {
-    id: '1091', numero: '1091', nome: 'SC - BRUSQUE - HAVAN', cidade: 'BRUSQUE', estado: 'SC', cnpj: '15.048.754/0091-45',
+    id: '1091', numero: '1091', nome: 'SC - BRUSQUE - HAVAN', cidade: 'BRUSQUE', estado: 'SC', cnpj: '15.048.754/0091-45', dataInauguracao: '25/11/2011',
     endereco: 'RODOVIA ANTONIO HEIL, Nº 200, CENTRO - BRUSQUE - SC', bairro: 'Centro', cep: '88352-500', regiao: 'SUL 2', tipoLoja: 'SHOPPING',
     gerenteResponsavel: 'Maricleia Aires Dos Santos', ramal: '109101 | 109501', telComerciais: '(047) 99600-1098', regionalResponsavel: 'Ricardo Prado',
     abreDom: 'SIM', horarioSemana: '09:00 - 22:00', horarioSabado: '09:00 - 22:00', horarioDomingo: '09:00 - 22:00',
@@ -430,7 +431,7 @@ export const INITIAL_STORES: StoreAreaRecord[] = [
     acSplit: 6, acSplitaoSelf: 2, acFancoil: null, acVrf: null,
   },
   {
-    id: '1093', numero: '1093', nome: 'SC - SÃO JOSÉ - CONTINENTE', cidade: 'SÃO JOSÉ', estado: 'SC', cnpj: '15.048.754/0093-07',
+    id: '1093', numero: '1093', nome: 'SC - SÃO JOSÉ - CONTINENTE', cidade: 'SÃO JOSÉ', estado: 'SC', cnpj: '15.048.754/0093-07', dataInauguracao: '27/10/2012',
     endereco: 'ROD. BR 101 - DO KM 210.001 AO KM 212.999, S/N, ÂNCORA 09-CONTINENTE PARK SHOPPING, DISTRITO INDUSTRIAL - SÃO JOSÉ SC', bairro: 'Distrito Industrial', cep: '88104-801', regiao: 'SUL 1', tipoLoja: 'SHOPPING',
     gerenteResponsavel: 'Samara Rosa Dias', ramal: '109301 | 109302', telComerciais: '(048) 99932-1604 / (048) 99932-1706', regionalResponsavel: 'Júlia Ribeiro',
     abreDom: 'SIM', horarioSemana: '10:00 - 22:00', horarioSabado: '10:00 - 22:00', horarioDomingo: '14:00 - 20:00',
@@ -441,7 +442,7 @@ export const INITIAL_STORES: StoreAreaRecord[] = [
     acSplit: 24, acSplitaoSelf: null, acFancoil: 1, acVrf: null,
   },
   {
-    id: '1095', numero: '1095', nome: 'SC - BLUMENAU - PARK EUROPEU', cidade: 'BLUMENAU', estado: 'SC', cnpj: '15.048.754/0095-79',
+    id: '1095', numero: '1095', nome: 'SC - BLUMENAU - PARK EUROPEU', cidade: 'BLUMENAU', estado: 'SC', cnpj: '15.048.754/0095-79', dataInauguracao: '28/11/2013',
     endereco: 'RUA SETE DE MAIO Nº 933, SALA L25, BAIRRO ITOUPAVA NORTE SHOPPING PARK EUROPEU', bairro: 'Itoupava Norte', cep: '89052-050', regiao: 'SUL 2', tipoLoja: 'SHOPPING',
     gerenteResponsavel: 'Matheus Conceicao Dos Santos', ramal: '109501 | 109501', telComerciais: '(047) 99603-2753 / (047) 99790-0689', regionalResponsavel: 'Ricardo Prado',
     abreDom: 'SIM', horarioSemana: '10:00 - 22:00', horarioSabado: '10:00 - 22:00', horarioDomingo: '12:00 - 20:00',
@@ -452,7 +453,7 @@ export const INITIAL_STORES: StoreAreaRecord[] = [
     acSplit: 15, acSplitaoSelf: null, acFancoil: null, acVrf: null,
   },
   {
-    id: '1096', numero: '1096', nome: 'SC - CRICIÚMA - GIASSI', cidade: 'CRICIÚMA', estado: 'SC', cnpj: '15.048.754/0096-50',
+    id: '1096', numero: '1096', nome: 'SC - CRICIÚMA - GIASSI', cidade: 'CRICIÚMA', estado: 'SC', cnpj: '15.048.754/0096-50', dataInauguracao: '03/10/2013',
     endereco: 'RUA LUCIA MILIOLI, Nº 130, SALA B, BAIRRO SANTA BÁRBARA - CRICIÚMA-SC', bairro: 'Santa Bárbara', cep: '88802-020', regiao: 'SUL 1', tipoLoja: 'RUA',
     gerenteResponsavel: 'Telma Batista Dos Santos', ramal: '109601 | 109602', telComerciais: '(048) 99850-0357 / (048) 99681-0129', regionalResponsavel: 'Júlia Ribeiro',
     abreDom: 'SIM', horarioSemana: '08:30 - 20:30', horarioSabado: '08:30 - 20:00', horarioDomingo: '11:00 - 19:00',
@@ -463,7 +464,7 @@ export const INITIAL_STORES: StoreAreaRecord[] = [
     acSplit: 2, acSplitaoSelf: 2, acFancoil: null, acVrf: null,
   },
   {
-    id: '1097', numero: '1097', nome: 'PR - PONTA GROSSA - SH P. GROSSA', cidade: 'PONTA GROSSA', estado: 'PR', cnpj: '15.048.754/0097-30',
+    id: '1097', numero: '1097', nome: 'PR - PONTA GROSSA - SH P. GROSSA', cidade: 'PONTA GROSSA', estado: 'PR', cnpj: '15.048.754/0097-30', dataInauguracao: '07/12/2012',
     endereco: 'RUA ERMELINO DE LEÃO, 703, PALLADIUM SHOPPING, ANCORA 07, PISO SUPERIOR, BAIRRO OLARIAS', bairro: 'Olarias', cep: '84035-000', regiao: 'SUL 2', tipoLoja: 'SHOPPING',
     gerenteResponsavel: 'Ana Paula De Souza Macena', ramal: '109701 | 109702', telComerciais: '(042) 99872-0203 / (042) 99944-0077', regionalResponsavel: 'Ricardo Prado',
     abreDom: 'SIM', horarioSemana: '10:00 - 22:00', horarioSabado: '10:00 - 22:00', horarioDomingo: '14:00 - 20:00',
@@ -474,7 +475,7 @@ export const INITIAL_STORES: StoreAreaRecord[] = [
     acSplit: 0, acSplitaoSelf: 2, acFancoil: null, acVrf: null,
   },
   {
-    id: '1098', numero: '1098', nome: 'SC - ITAJAÍ - ITAJAÍ', cidade: 'ITAJAÍ', estado: 'SC', cnpj: '15.048.754/0098-11',
+    id: '1098', numero: '1098', nome: 'SC - ITAJAÍ - ITAJAÍ', cidade: 'ITAJAÍ', estado: 'SC', cnpj: '15.048.754/0098-11', dataInauguracao: '06/06/2013',
     endereco: 'RUA SAMUEL HEUSI, Nº 234, ANCORA 05, ITAJAÍ SHOPPING, BAIRRO CENTRO, ITAJAÍ - SC', bairro: 'Centro', cep: '88301-320', regiao: 'SUL 2', tipoLoja: 'SHOPPING',
     gerenteResponsavel: 'Emilia Rodrigues De Sousa', ramal: '109801 | 109802', telComerciais: '(047) 99603-2576 / (047) 99611-0275', regionalResponsavel: 'Ricardo Prado',
     abreDom: 'SIM', horarioSemana: '10:00 - 22:00', horarioSabado: '10:00 - 22:00', horarioDomingo: '12:00 - 20:00',
@@ -485,7 +486,7 @@ export const INITIAL_STORES: StoreAreaRecord[] = [
     acSplit: null, acSplitaoSelf: null, acFancoil: null, acVrf: null,
   },
   {
-    id: '1099', numero: '1099', nome: 'SC - FPOLIS - FLORIPA', cidade: 'FLORIANÓPOLIS', estado: 'SC', cnpj: '15.048.754/0099-00',
+    id: '1099', numero: '1099', nome: 'SC - FPOLIS - FLORIPA', cidade: 'FLORIANÓPOLIS', estado: 'SC', cnpj: '15.048.754/0099-00', dataInauguracao: '13/04/2013',
     endereco: 'ROD. VIRGÍLIO VÁRZEA, Nº 587, ÁREA 2, SALAS 140 A / 141, BAIRRO SACO GRANDE II, FLORIPA SHOPPING, FLORIANÓPOLIS - SC', bairro: 'Saco Grande II', cep: '88032-000', regiao: 'SUL 1', tipoLoja: 'SHOPPING',
     gerenteResponsavel: 'Josefa Dislane Alcantara Dos Santos', ramal: '109901 | 109902', telComerciais: '(048) 99656-0166 / (048) 99835-0399', regionalResponsavel: 'Júlia Ribeiro',
     abreDom: 'SIM', horarioSemana: '10:00 - 22:00', horarioSabado: '10:00 - 22:00', horarioDomingo: '13:00 - 20:00',
@@ -496,7 +497,7 @@ export const INITIAL_STORES: StoreAreaRecord[] = [
     acSplit: 16, acSplitaoSelf: null, acFancoil: null, acVrf: null,
   },
   {
-    id: '1100', numero: '1100', nome: 'AC - RIO BRANCO - VIA VERDE', cidade: 'RIO BRANCO', estado: 'AC', cnpj: '15.048.754/0100-70',
+    id: '1100', numero: '1100', nome: 'AC - RIO BRANCO - VIA VERDE', cidade: 'RIO BRANCO', estado: 'AC', cnpj: '15.048.754/0100-70', dataInauguracao: '10/10/2013',
     endereco: 'ESTRADA DA FLORESTA, Nº 2320, BAIRRO FLORESTA SUL - RIO BRANCO-AC', bairro: 'Floresta Sul', cep: '69912-900', regiao: 'NORTE 1', tipoLoja: 'SHOPPING',
     gerenteResponsavel: 'Ivana Simoes Moraes', ramal: '110001 | 110002', telComerciais: '(068) 98401-3787 / (068) 98101-5152', regionalResponsavel: 'Kenny Gama',
     abreDom: 'SIM', horarioSemana: '10:00 - 22:00', horarioSabado: '10:00 - 22:00', horarioDomingo: '13:00 - 21:00',
@@ -507,18 +508,18 @@ export const INITIAL_STORES: StoreAreaRecord[] = [
     acSplit: 2, acSplitaoSelf: 0, acFancoil: 2, acVrf: null,
   },
   {
-    id: '1101', numero: '1101', nome: 'PR - SÃO J. PINHAIS - CONDOR', cidade: 'SÃO JOSÉ DOS PINHAIS', estado: 'PR', cnpj: '15.048.754/0101-51',
+    id: '1101', numero: '1101', nome: 'PR - SÃO J. PINHAIS - CONDOR', cidade: 'SÃO JOSÉ DOS PINHAIS', estado: 'PR', cnpj: '15.048.754/0101-51', dataInauguracao: '31/10/2013',
     endereco: 'RUA JOINVILLE, Nº 3001, BAIRRO SÃO PEDRO, SÃO JOSÉ DOS PINHAIS - PR', bairro: 'São José dos Pinhais', cep: '83020-000', regiao: 'SUL 2', tipoLoja: 'RUA',
     gerenteResponsavel: 'Andreza Barbosa Do Nascimento', ramal: '110101 | 110102', telComerciais: '(041) 99173-8144 / (041) 99700-0296', regionalResponsavel: 'Ricardo Prado',
     abreDom: 'SIM', horarioSemana: '09:00 - 21:00', horarioSabado: '09:00 - 21:00', horarioDomingo: '12:00 - 18:00',
-    areaTotal: 1393.63, areaVendas: 1281.54, copa: 17.64, salaTi: 7.88, salaVm: null, almox: null, casaMaq: 23.05, subestacao: null, deposito: null,
+    areaTotal: 1393.63, areaVendas: 1281.54, copa: 23.05, salaTi: 7.88, salaVm: null, almox: null, casaMaq: 17.64, subestacao: null, deposito: null,
     sanitFem: null, sanitMasc: null, sanitPne: null, areaTecnica: 48.57,
     areaTerreo: 777.68, areaMezanino: 615.95, area1Pav: null, area2Pav: null, areaTotalConstruida: 1393.63,
     estacionamento: null, escadaRolante: '-', escada: 'SIM', elevador: '-', plataformaPne: 'SIM',
     acSplit: 1, acSplitaoSelf: 2, acFancoil: null, acVrf: null,
   },
   {
-    id: '1104', numero: '1104', nome: 'AM - MANAUS - SUMAUMA', cidade: 'MANAUS', estado: 'AM', cnpj: '15.048.754/0104-02',
+    id: '1104', numero: '1104', nome: 'AM - MANAUS - SUMAUMA', cidade: 'MANAUS', estado: 'AM', cnpj: '15.048.754/0104-02', dataInauguracao: '26/11/2014',
     endereco: 'AV. NOEL NUTELS, Nº 1762, SALÃO 3108, SUMAÚMA PARK SHOPPING, BAIRRO CIDADE NOVA - MANAUS - AM', bairro: 'Cidade Nova', cep: '69095-000', regiao: 'NORTE 1', tipoLoja: 'SHOPPING',
     gerenteResponsavel: 'Tania Auxiliadora Freitas Melgueiro', ramal: '110401 | 110402', telComerciais: '(092) 98108-0016 / (092) 98120-2772', regionalResponsavel: 'Kenny Gama',
     abreDom: 'SIM', horarioSemana: '10:00 - 22:00', horarioSabado: '10:00 - 22:00', horarioDomingo: '14:00 - 21:00',
@@ -529,7 +530,7 @@ export const INITIAL_STORES: StoreAreaRecord[] = [
     acSplit: null, acSplitaoSelf: null, acFancoil: 3, acVrf: null,
   },
   {
-    id: '1105', numero: '1105', nome: 'TO - PALMAS - CAPIM DOURADO', cidade: 'PALMAS', estado: 'TO', cnpj: '15.048.754/0105-85',
+    id: '1105', numero: '1105', nome: 'TO - PALMAS - CAPIM DOURADO', cidade: 'PALMAS', estado: 'TO', cnpj: '15.048.754/0105-85', dataInauguracao: '10/09/2014',
     endereco: 'AV. JUSCELINO KUBITSCHECK, QUADRA 107 NORTE, ESQ. COM NS 05, S/N, PC 06, 1º PISO, BAIRRO PLANO DIRETOR NORTE - PALMAS - TO', bairro: 'Plano Diretor Norte', cep: '77001-080', regiao: 'NORDESTE 1', tipoLoja: 'SHOPPING',
     gerenteResponsavel: 'Jorge Andrade Matos', ramal: '110501 | 110502', telComerciais: '(063) 98112-0001 / (063) 98123-0001', regionalResponsavel: 'Adeildes Ferreira',
     abreDom: 'SIM', horarioSemana: '10:00 - 22:00', horarioSabado: '10:00 - 22:00', horarioDomingo: '13:00 - 20:00',
@@ -540,7 +541,7 @@ export const INITIAL_STORES: StoreAreaRecord[] = [
     acSplit: 2, acSplitaoSelf: 2, acFancoil: null, acVrf: null,
   },
   {
-    id: '1106', numero: '1106', nome: 'SC - CHAPECÓ - PÁTIO', cidade: 'CHAPECÓ', estado: 'SC', cnpj: '15.048.754/0106-66',
+    id: '1106', numero: '1106', nome: 'SC - CHAPECÓ - PÁTIO', cidade: 'CHAPECÓ', estado: 'SC', cnpj: '15.048.754/0106-66', dataInauguracao: '30/10/2014',
     endereco: 'AVENIDA: FERNANDO MACHADO, 4000 D, LOJA L48, L49, L50 PAVMTO TERREO, BAIRRO LIDER, CHAPECO - SC', bairro: 'Líder', cep: '89805-203', regiao: 'SUL 2', tipoLoja: 'SHOPPING',
     gerenteResponsavel: 'Larissa Santos Andrade', ramal: '110601 | 110601', telComerciais: '(049) 99998-0424 / (049) 99831-1775', regionalResponsavel: 'Ricardo Prado',
     abreDom: 'SIM', horarioSemana: '10:00 - 22:00', horarioSabado: '10:00 - 22:00', horarioDomingo: '12:00 - 20:00',
@@ -551,7 +552,7 @@ export const INITIAL_STORES: StoreAreaRecord[] = [
     acSplit: 1, acSplitaoSelf: 0, acFancoil: 2, acVrf: null,
   },
   {
-    id: '1107', numero: '1107', nome: 'SC - LAGES - GARDEN', cidade: 'LAGES', estado: 'SC', cnpj: '15.048.754/0107-47',
+    id: '1107', numero: '1107', nome: 'SC - LAGES - GARDEN', cidade: 'LAGES', estado: 'SC', cnpj: '15.048.754/0107-47', dataInauguracao: '20/11/2014',
     endereco: 'RODOVIA BR 282, KM 216, S/N, LOJAS L114 / L116, PISO 1, LAGES GARDEN SHOPPING, BAIRRO GUARUJÁ, LAGES - SC', bairro: 'Guarujá', cep: '88524-900', regiao: 'SUL 1', tipoLoja: 'SHOPPING',
     gerenteResponsavel: 'Flavio Emanoel Pons', ramal: '110701 | 110702', telComerciais: '(047) 99630-0059 / (049) 99831-1869', regionalResponsavel: 'Júlia Ribeiro',
     abreDom: 'SIM', horarioSemana: '10:00 - 22:00', horarioSabado: '10:00 - 22:00', horarioDomingo: '13:00 - 21:00',
@@ -562,7 +563,7 @@ export const INITIAL_STORES: StoreAreaRecord[] = [
     acSplit: 1, acSplitaoSelf: 0, acFancoil: 2, acVrf: null,
   },
   {
-    id: '1108', numero: '1108', nome: 'MT - V. GRANDE - SH V. GRANDE', cidade: 'VÁRZEA GRANDE', estado: 'MT', cnpj: '15.048.754/0108-28',
+    id: '1108', numero: '1108', nome: 'MT - V. GRANDE - SH V. GRANDE', cidade: 'VÁRZEA GRANDE', estado: 'MT', cnpj: '15.048.754/0108-28', dataInauguracao: '04/11/2015',
     endereco: 'R PRESIDENTE ARTHUR BERNARDES, S/N, LOTE: 01/15 E 01/18; QUADRA: 02 03 E 02-A; PAVMTO: 1; SALA: ML 08; B. JARDIM AEROPORTO - VARZEA GRANDE - MT', bairro: 'Jardim Aeroporto', cep: '78125-100', regiao: 'CENTRO OESTE', tipoLoja: 'SHOPPING',
     gerenteResponsavel: 'Diego Renan Inacio Da Silva', ramal: '110801 | 110802', telComerciais: '(065) 98102-0023 / (065) 98105-0012', regionalResponsavel: 'Anisvaldo Alves',
     abreDom: 'SIM', horarioSemana: '10:00 - 22:00', horarioSabado: '10:00 - 22:00', horarioDomingo: '12:00 - 20:00',
@@ -573,7 +574,7 @@ export const INITIAL_STORES: StoreAreaRecord[] = [
     acSplit: 0, acSplitaoSelf: 0, acFancoil: 2, acVrf: null,
   },
   {
-    id: '1110', numero: '1110', nome: 'PR - LONDRINA - NORTE', cidade: 'LONDRINA', estado: 'PR', cnpj: '15.048.754/0110-42',
+    id: '1110', numero: '1110', nome: 'PR - LONDRINA - NORTE', cidade: 'LONDRINA', estado: 'PR', cnpj: '15.048.754/0110-42', dataInauguracao: '29/06/2015',
     endereco: 'AV AMERICO DEOLINDO GARLA, Nº 224, SALAS 108, 109, 110, 111, 112, 113, 114, 115, 116, PISO L1, LONDRINA NORTE SHOPPING, BAIRRO PACAEMBU, LONDRINA - PR', bairro: 'Pacaembu', cep: '86079-225', regiao: 'CENTRO SUL', tipoLoja: 'SHOPPING',
     gerenteResponsavel: 'Julio Cesar Da Costa Prado Lisboa', ramal: '111001 | 111002', telComerciais: '(043) 99611-1246 / (043) 99909-3803', regionalResponsavel: 'Pablo Leite',
     abreDom: 'SIM', horarioSemana: '10:00 - 22:00', horarioSabado: '10:00 - 22:00', horarioDomingo: '14:00 - 20:00',
@@ -584,7 +585,7 @@ export const INITIAL_STORES: StoreAreaRecord[] = [
     acSplit: 0, acSplitaoSelf: 0, acFancoil: 2, acVrf: null,
   },
   {
-    id: '1112', numero: '1112', nome: 'MS - PONTA PORÃ - CT', cidade: 'PONTA PORÃ', estado: 'MS', cnpj: '15.048.754/0112-04',
+    id: '1112', numero: '1112', nome: 'MS - PONTA PORÃ - CT', cidade: 'PONTA PORÃ', estado: 'MS', cnpj: '15.048.754/0112-04', dataInauguracao: '12/05/2015',
     endereco: 'AV MARECHAL FLORIANO PEIXOTO, Nº 2144, BAIRRO CENTRO, PONTA PORÃ - MS', bairro: 'Centro', cep: '79904-632', regiao: 'CENTRO SUL', tipoLoja: 'RUA',
     gerenteResponsavel: 'Camila Francielle Da Motta Fernandes', ramal: '111201 | 111202', telComerciais: '(067) 98488-0015 / (067) 98120-0817', regionalResponsavel: 'Pablo Leite',
     abreDom: 'NÃO', horarioSemana: '08:00 - 18:00', horarioSabado: '08:00 - 17:30', horarioDomingo: 'Fechado',
@@ -595,7 +596,7 @@ export const INITIAL_STORES: StoreAreaRecord[] = [
     acSplit: 8, acSplitaoSelf: null, acFancoil: null, acVrf: null,
   },
   {
-    id: '1113', numero: '1113', nome: 'RR - BOA VISTA - RORAIMA GARDEN', cidade: 'BOA VISTA', estado: 'RR', cnpj: '15.048.754/0113-95',
+    id: '1113', numero: '1113', nome: 'RR - BOA VISTA - RORAIMA GARDEN', cidade: 'BOA VISTA', estado: 'RR', cnpj: '15.048.754/0113-95', dataInauguracao: '16/06/2015',
     endereco: 'AV VILLE ROY, Nº 1544, LOJAS Nº 119/120/121, PISO L1, RORAIMA GARDEN SHOPPING, BAIRRO CAÇARI - BOA VISTA - RR', bairro: 'Caçari', cep: '69307-725', regiao: 'NORTE 2', tipoLoja: 'SHOPPING',
     gerenteResponsavel: 'Karynne Barros Tobias Imagawa', ramal: '111301 | 111302', telComerciais: '(095) 98105-0231 / (095) 98109-0043', regionalResponsavel: 'Thysiana Reis',
     abreDom: 'SIM', horarioSemana: '09:30 - 22:00', horarioSabado: '09:30 - 22:00', horarioDomingo: '12:00 - 20:00',
@@ -606,7 +607,7 @@ export const INITIAL_STORES: StoreAreaRecord[] = [
     acSplit: 0, acSplitaoSelf: 0, acFancoil: 2, acVrf: null,
   },
   {
-    id: '1114', numero: '1114', nome: 'RR - BOA VISTA - PATIO RORAIMA', cidade: 'BOA VISTA', estado: 'RR', cnpj: '15.048.754/0114-76',
+    id: '1114', numero: '1114', nome: 'RR - BOA VISTA - PATIO RORAIMA', cidade: 'BOA VISTA', estado: 'RR', cnpj: '15.048.754/0114-76', dataInauguracao: '22/07/2015',
     endereco: 'AV. JOÃO ALENCAR, N 2181, SALA 206 D/E, 205B/C/F, PÁTIO RORAIMA SHOPPING, BAIRRO CAUAMÉ - BOA VISTA - RR', bairro: 'Cauamé', cep: '69311-137', regiao: 'NORTE 2', tipoLoja: 'SHOPPING',
     gerenteResponsavel: 'Rhaenny Da Silva Cavalcante', ramal: '111401 | 111401', telComerciais: '(095) 98122-0321 / (095) 98124-0349', regionalResponsavel: 'Thysiana Reis',
     abreDom: 'SIM', horarioSemana: '10:00 - 22:00', horarioSabado: '10:00 - 22:00', horarioDomingo: '12:00 - 22:00',
@@ -617,7 +618,7 @@ export const INITIAL_STORES: StoreAreaRecord[] = [
     acSplit: 1, acSplitaoSelf: 0, acFancoil: 2, acVrf: null,
   },
   {
-    id: '1115', numero: '1115', nome: 'AM - MANAUS - VIA NORTE', cidade: 'MANAUS', estado: 'AM', cnpj: '15.048.754/0115-57',
+    id: '1115', numero: '1115', nome: 'AM - MANAUS - VIA NORTE', cidade: 'MANAUS', estado: 'AM', cnpj: '15.048.754/0115-57', dataInauguracao: '24/06/2015',
     endereco: 'AV ARQUITETO JOSÉ HENRIQUE BENTO RODRIGUES, Nº 3760, LOJA 105 B/C/D, SHOPPING MANAUS VIA NORTE, BAIRRO MONTE DAS OLIVEIRAS - MANAUS - AM', bairro: 'Monte das Oliveiras', cep: '69093-149', regiao: 'NORTE 1', tipoLoja: 'SHOPPING',
     gerenteResponsavel: 'Rayany Carvalho De Lima', ramal: '111501 | 111502', telComerciais: '(092) 98104-6848 / (092) 98293-0064', regionalResponsavel: 'Kenny Gama',
     abreDom: 'SIM', horarioSemana: '10:00 - 22:00', horarioSabado: '10:00 - 22:00', horarioDomingo: '12:00 - 21:00',
@@ -628,7 +629,7 @@ export const INITIAL_STORES: StoreAreaRecord[] = [
     acSplit: 0, acSplitaoSelf: 0, acFancoil: 2, acVrf: null,
   },
   {
-    id: '1120', numero: '1120', nome: 'SC - JARAGUÁ DO SUL - PARK', cidade: 'JARAGUÁ DO SUL', estado: 'SC', cnpj: '15.048.754/0120-14',
+    id: '1120', numero: '1120', nome: 'SC - JARAGUÁ DO SUL - PARK', cidade: 'JARAGUÁ DO SUL', estado: 'SC', cnpj: '15.048.754/0120-14', dataInauguracao: '17/11/2015',
     endereco: 'AVENIDA GETÚLIO VARGAS S, Nº 268, SALA S-02, PAVIMENTO TÉRREO, BAIRRO CENTRO, JARAGUÁ DO SUL PARK SHOPPING, JARAGUÁ DO SUL - SC', bairro: 'Centro', cep: '89251-000', regiao: 'SUL 2', tipoLoja: 'SHOPPING',
     gerenteResponsavel: 'Andreilson De Almeida Matos', ramal: '112001 | 112002', telComerciais: '(048) 99187-5654 / (048) 99681-0246', regionalResponsavel: 'Ricardo Prado',
     abreDom: 'SIM', horarioSemana: '10:00 - 22:00', horarioSabado: '10:00 - 22:00', horarioDomingo: '14:00 - 20:00',
@@ -639,7 +640,7 @@ export const INITIAL_STORES: StoreAreaRecord[] = [
     acSplit: 1, acSplitaoSelf: 0, acFancoil: 2, acVrf: null,
   },
   {
-    id: '1121', numero: '1121', nome: 'SC - SÃO JOSÉ - PRES. KENNEDY', cidade: 'SÃO JOSÉ', estado: 'SC', cnpj: '15.048.754/0121-03',
+    id: '1121', numero: '1121', nome: 'SC - SÃO JOSÉ - PRES. KENNEDY', cidade: 'SÃO JOSÉ', estado: 'SC', cnpj: '15.048.754/0121-03', dataInauguracao: '12/11/2015',
     endereco: 'AV. PRESIDENTE KENNEDY, Nº 1005, GALPÃO 02, BAIRRO KOBRASOL, SÃO JOSÉ - SC', bairro: 'Kobrasol', cep: '88102-401', regiao: 'SUL 1', tipoLoja: 'RUA',
     gerenteResponsavel: 'Lailson Teixeira Da Silva', ramal: '112101 | 112102', telComerciais: '(048) 99857-0267 / (048) 99601-0418', regionalResponsavel: 'Júlia Ribeiro',
     abreDom: 'SIM', horarioSemana: '08:00 - 20:00', horarioSabado: '08:00 - 20:00', horarioDomingo: '12:00 - 18:00',
@@ -650,7 +651,7 @@ export const INITIAL_STORES: StoreAreaRecord[] = [
     acSplit: 14, acSplitaoSelf: null, acFancoil: null, acVrf: null,
   },
   {
-    id: '1123', numero: '1123', nome: 'RO - VILHENA - MAGELA', cidade: 'VILHENA', estado: 'RO', cnpj: '15.048.754/0123-67',
+    id: '1123', numero: '1123', nome: 'RO - VILHENA - MAGELA', cidade: 'VILHENA', estado: 'RO', cnpj: '15.048.754/0123-67', dataInauguracao: '25/11/2015',
     endereco: 'RUA GERALDO MAGELA, nº 204, BAIRRO: CENTRO, VILHENA-RO', bairro: 'Centro', cep: '76980-000', regiao: 'NORTE 1', tipoLoja: 'RUA',
     gerenteResponsavel: 'Deijane Rufino Monteiro', ramal: '112301 | 112302', telComerciais: '(069) 98437-0015 / (069) 98156-0489', regionalResponsavel: 'Kenny Gama',
     abreDom: 'SIM', horarioSemana: '08:30 - 18:30', horarioSabado: '08:30 - 18:30', horarioDomingo: '08:30 - 13:00',
@@ -661,7 +662,7 @@ export const INITIAL_STORES: StoreAreaRecord[] = [
     acSplit: 12, acSplitaoSelf: 0, acFancoil: null, acVrf: null,
   },
   {
-    id: '1124', numero: '1124', nome: 'FOZ DO IGUACU SHOP PALLADIUM', cidade: 'FOZ DO IGUAÇU', estado: 'PR', cnpj: '15.048.754/0124-48',
+    id: '1124', numero: '1124', nome: 'FOZ DO IGUACU SHOP PALLADIUM', cidade: 'FOZ DO IGUAÇU', estado: 'PR', cnpj: '15.048.754/0124-48', dataInauguracao: '30/05/2016',
     endereco: 'AV DAS CATARATAS, Nº 3570, BAIRRO VILA YOLANDA, COMPLEMENTO SALA 1021 ANCORA', bairro: 'Vila Yolanda', cep: '85853-000', regiao: 'CENTRO SUL', tipoLoja: 'SHOPPING',
     gerenteResponsavel: 'Raquel Lucineia Pereira', ramal: '112401 | 112402', telComerciais: '(045) 99137-9610 / (041) 99502-0326', regionalResponsavel: 'Pablo Leite',
     abreDom: 'SIM', horarioSemana: '10:00 - 22:00', horarioSabado: '10:00 - 22:00', horarioDomingo: '11:00 - 20:00',
@@ -672,7 +673,7 @@ export const INITIAL_STORES: StoreAreaRecord[] = [
     acSplit: 1, acSplitaoSelf: 3, acFancoil: null, acVrf: null,
   },
   {
-    id: '1126', numero: '1126', nome: 'AM - MANAUS - PONTA NEGRA', cidade: 'MANAUS', estado: 'AM', cnpj: '15.048.754/0126-00',
+    id: '1126', numero: '1126', nome: 'AM - MANAUS - PONTA NEGRA', cidade: 'MANAUS', estado: 'AM', cnpj: '15.048.754/0126-00', dataInauguracao: '03/06/2016',
     endereco: 'AV. CORONEL TEIXEIRA, N 5705, SALA L60.1; BAIRRO PONTA NEGRA', bairro: 'Ponta Negra', cep: '69037-000', regiao: 'NORTE 1', tipoLoja: 'SHOPPING',
     gerenteResponsavel: 'Edilam Da Silva Magalhaes', ramal: '112601 | 112602', telComerciais: '(092) 98100-0070 / (092) 98120-3553', regionalResponsavel: 'Kenny Gama',
     abreDom: 'SIM', horarioSemana: '10:00 - 22:00', horarioSabado: '10:00 - 22:00', horarioDomingo: '12:00 - 21:00',
@@ -683,7 +684,7 @@ export const INITIAL_STORES: StoreAreaRecord[] = [
     acSplit: 0, acSplitaoSelf: 0, acFancoil: 2, acVrf: null,
   },
   {
-    id: '1127', numero: '1127', nome: 'SC - TUBARÃO - FAROL', cidade: 'TUBARÃO', estado: 'SC', cnpj: '15.048.754/0127-90',
+    id: '1127', numero: '1127', nome: 'SC - TUBARÃO - FAROL', cidade: 'TUBARÃO', estado: 'SC', cnpj: '15.048.754/0127-90', dataInauguracao: '17/11/2016',
     endereco: 'Av. Marcolino Martins Cabral, 2525, Sala SA1, Bairro Aeroporto; FAROL SHOPPING CENTER', bairro: 'Aeroporto', cep: '88705-003', regiao: 'SUL 1', tipoLoja: 'SHOPPING',
     gerenteResponsavel: 'Emelly Araujo Enes', ramal: '112701 | 112702', telComerciais: '(048) 99125-6578 / (048) 99996-0982', regionalResponsavel: 'Júlia Ribeiro',
     abreDom: 'SIM', horarioSemana: '10:00 - 22:00', horarioSabado: '10:00 - 22:00', horarioDomingo: '14:00 - 21:00',
@@ -694,7 +695,7 @@ export const INITIAL_STORES: StoreAreaRecord[] = [
     acSplit: 14, acSplitaoSelf: null, acFancoil: null, acVrf: null,
   },
   {
-    id: '1128', numero: '1128', nome: 'PA - PARAUAPEBAS - PARTAGE', cidade: 'PARAUAPEBAS', estado: 'PA', cnpj: '15.048.754/0128-71',
+    id: '1128', numero: '1128', nome: 'PA - PARAUAPEBAS - PARTAGE', cidade: 'PARAUAPEBAS', estado: 'PA', cnpj: '15.048.754/0128-71', dataInauguracao: '22/11/2016',
     endereco: 'Rod. PA 275. S/N, Km 61,6, quadra comercial lote 01A, Núcleo Residencial e de Serviços Carajás, PARTAGE SHOPPING PARAUAPEBAS', bairro: 'Núcleo Residencial e de Serviços Carajás', cep: '68515-000', regiao: 'NORTE 2', tipoLoja: 'SHOPPING',
     gerenteResponsavel: 'Vitor Soltrom Nascimento Da Silva', ramal: '112801 | 112802', telComerciais: '(094) 98130-0027 / (094) 98131-0025', regionalResponsavel: 'Thysiana Reis',
     abreDom: 'SIM', horarioSemana: '10:00 - 22:00', horarioSabado: '10:00 - 22:00', horarioDomingo: '12:00 - 21:00',
@@ -705,7 +706,7 @@ export const INITIAL_STORES: StoreAreaRecord[] = [
     acSplit: 1, acSplitaoSelf: 3, acFancoil: null, acVrf: null,
   },
   {
-    id: '1129', numero: '1129', nome: 'PA - BELÉM - BOSQ GRÃO PARÁ', cidade: 'BELÉM', estado: 'PA', cnpj: '15.048.754/0129-52',
+    id: '1129', numero: '1129', nome: 'PA - BELÉM - BOSQ GRÃO PARÁ', cidade: 'BELÉM', estado: 'PA', cnpj: '15.048.754/0129-52', dataInauguracao: '09/03/2017',
     endereco: 'GRÃO PARÁ - ROD DOS TRABALHADORES, S/N, LOJA 1073 E 1073 A, BAIRRO PARQUE VERDE', bairro: 'Parque Verde', cep: '66635-894', regiao: 'NORTE 2', tipoLoja: 'SHOPPING',
     gerenteResponsavel: 'Luiz Carlos Alberto Paiva Lisboa', ramal: '112901 | 112902', telComerciais: '(091) 99113-7415 / (091) 98091-0015', regionalResponsavel: 'Thysiana Reis',
     abreDom: 'SIM', horarioSemana: '10:00 - 22:00', horarioSabado: '10:00 - 22:00', horarioDomingo: '12:00 - 21:00',
@@ -716,7 +717,7 @@ export const INITIAL_STORES: StoreAreaRecord[] = [
     acSplit: 1, acSplitaoSelf: 0, acFancoil: 2, acVrf: null,
   },
   {
-    id: '1130', numero: '1130', nome: 'PA - MARABÁ - PÁTIO MARABÁ', cidade: 'MARABÁ', estado: 'PA', cnpj: '15.048.754/0130-96',
+    id: '1130', numero: '1130', nome: 'PA - MARABÁ - PÁTIO MARABÁ', cidade: 'MARABÁ', estado: 'PA', cnpj: '15.048.754/0130-96', dataInauguracao: '11/05/2017',
     endereco: 'ROD TRANSAMAZONICA, FOLHA 30, QUADRA 15, LOTE 10 S/N LOJA 224, BAIRRO: NOVA MARABA', bairro: 'Nova Marabá', cep: '68507-445', regiao: 'NORTE 2', tipoLoja: 'SHOPPING',
     gerenteResponsavel: 'Ruberval Ribeiro Bastos', ramal: '113001 | 113002', telComerciais: '(094) 98100-0010 / (094) 98131-0032', regionalResponsavel: 'Thysiana Reis',
     abreDom: 'SIM', horarioSemana: '10:00 - 22:00', horarioSabado: '10:00 - 22:00', horarioDomingo: '13:00 - 20:00',
@@ -727,7 +728,7 @@ export const INITIAL_STORES: StoreAreaRecord[] = [
     acSplit: 1, acSplitaoSelf: 2, acFancoil: null, acVrf: null,
   },
   {
-    id: '1131', numero: '1131', nome: 'PA - ANANINDEUA - METRÓPOLE', cidade: 'ANANINDEUA', estado: 'PA', cnpj: '15.048.754/0131-77',
+    id: '1131', numero: '1131', nome: 'PA - ANANINDEUA - METRÓPOLE', cidade: 'ANANINDEUA', estado: 'PA', cnpj: '15.048.754/0131-77', dataInauguracao: '21/11/2017',
     endereco: 'ROD BR 316, KM 04 Nº 4500 LOJA 313 ABC BAIRRO: COQUEIRO', bairro: 'Coqueiro', cep: '67113-970', regiao: 'NORTE 2', tipoLoja: 'SHOPPING',
     gerenteResponsavel: 'Meriele Bezerra De Melo', ramal: '113101 | 113102', telComerciais: '(091) 98036-0012 / (091) 98014-8006', regionalResponsavel: 'Thysiana Reis',
     abreDom: 'SIM', horarioSemana: '10:00 - 22:00', horarioSabado: '10:00 - 22:00', horarioDomingo: '12:00 - 22:00',
@@ -738,7 +739,7 @@ export const INITIAL_STORES: StoreAreaRecord[] = [
     acSplit: 1, acSplitaoSelf: 2, acFancoil: null, acVrf: null,
   },
   {
-    id: '1132', numero: '1132', nome: 'PA - BELÉM - PARQUE', cidade: 'BELÉM', estado: 'PA', cnpj: '15.048.754/0132-58',
+    id: '1132', numero: '1132', nome: 'PA - BELÉM - PARQUE', cidade: 'BELÉM', estado: 'PA', cnpj: '15.048.754/0132-58', dataInauguracao: '27/04/2017',
     endereco: 'PARQUE SHOPPING - ROD AUGUSTO MONTENEGRO Nº 4300 LOJA 1031/1032 BAIRRO: PARQUE VERDE', bairro: 'Parque Verde', cep: '66635-110', regiao: 'NORTE 2', tipoLoja: 'SHOPPING',
     gerenteResponsavel: 'Francilene Cristina Nascimento Raiol', ramal: '113201 | 113202', telComerciais: '(091) 98021-3820 / (091) 98035-0088', regionalResponsavel: 'Thysiana Reis',
     abreDom: 'SIM', horarioSemana: '10:00 - 22:00', horarioSabado: '10:00 - 22:00', horarioDomingo: '12:00 - 22:00',
@@ -749,7 +750,7 @@ export const INITIAL_STORES: StoreAreaRecord[] = [
     acSplit: 1, acSplitaoSelf: 2, acFancoil: null, acVrf: null,
   },
   {
-    id: '1133', numero: '1133', nome: 'PA - BELÉM - PATIO BELÉM', cidade: 'BELÉM', estado: 'PA', cnpj: '15.048.754/0133-39',
+    id: '1133', numero: '1133', nome: 'PA - BELÉM - PATIO BELÉM', cidade: 'BELÉM', estado: 'PA', cnpj: '15.048.754/0133-39', dataInauguracao: '25/04/2017',
     endereco: 'SHOPPING PÁTIO - TV PADRE EUTIQUIO Nº 1078, COMPLEMENTO LUC Y 01 BAIRRO: BATISTA CAMPOS', bairro: 'Batista Campos', cep: '66023-710', regiao: 'NORTE 2', tipoLoja: 'SHOPPING',
     gerenteResponsavel: 'Andrey Cardoso Cook', ramal: '113301 | 113302', telComerciais: '(091) 98010-0810 / (091) 98010-0864', regionalResponsavel: 'Thysiana Reis',
     abreDom: 'SIM', horarioSemana: '10:00 - 22:00', horarioSabado: '10:00 - 22:00', horarioDomingo: '12:00 - 21:00',
@@ -760,7 +761,7 @@ export const INITIAL_STORES: StoreAreaRecord[] = [
     acSplit: 2, acSplitaoSelf: 2, acFancoil: null, acVrf: null,
   },
   {
-    id: '1134', numero: '1134', nome: 'PR - CURITIBA - ESTAÇÃO', cidade: 'CURITIBA', estado: 'PR', cnpj: '15.048.754/0134-10',
+    id: '1134', numero: '1134', nome: 'PR - CURITIBA - ESTAÇÃO', cidade: 'CURITIBA', estado: 'PR', cnpj: '15.048.754/0134-10', dataInauguracao: '23/03/2017',
     endereco: 'SHOPPING ESTAÇÃO AV SETE DE SETEMBRO 2775 - LOJA 2013 PISO L2', bairro: 'Centro', cep: '80230-010', regiao: 'SUL 2', tipoLoja: 'SHOPPING',
     gerenteResponsavel: 'Erica Regiane Rosa De Oliveira', ramal: '113401 | 113402', telComerciais: '(041) 99520-0262 / (041) 99864-0044', regionalResponsavel: 'Ricardo Prado',
     abreDom: 'SIM', horarioSemana: '10:00 - 22:00', horarioSabado: '10:00 - 22:00', horarioDomingo: '14:00 - 20:00',
@@ -771,7 +772,7 @@ export const INITIAL_STORES: StoreAreaRecord[] = [
     acSplit: 11, acSplitaoSelf: null, acFancoil: null, acVrf: null,
   },
   {
-    id: '1136', numero: '1136', nome: 'PA - BELÉM - IT CENTER', cidade: 'BELÉM', estado: 'PA', cnpj: '15.048.754/0136-81',
+    id: '1136', numero: '1136', nome: 'PA - BELÉM - IT CENTER', cidade: 'BELÉM', estado: 'PA', cnpj: '15.048.754/0136-81', dataInauguracao: '08/06/2017',
     endereco: 'IT CENTER - AV. SENADOR LEMOS, Nº 3153, COMPLEMENTO: EUC 43, BAIRRO: SACRAMENTA', bairro: 'Sacramenta', cep: '66120-000', regiao: 'NORTE 2', tipoLoja: 'SHOPPING',
     gerenteResponsavel: 'Elielson Dos Santos', ramal: '113601 | 113602', telComerciais: '(091) 98195-0241 / (067) 98445-0008', regionalResponsavel: 'Thysiana Reis',
     abreDom: 'SIM', horarioSemana: '09:00 - 21:00', horarioSabado: '09:00 - 21:00', horarioDomingo: '09:00 - 15:00',
@@ -782,7 +783,7 @@ export const INITIAL_STORES: StoreAreaRecord[] = [
     acSplit: 21, acSplitaoSelf: 0, acFancoil: null, acVrf: null,
   },
   {
-    id: '1137', numero: '1137', nome: 'PR - CURITIBA - JOCKEY', cidade: 'CURITIBA', estado: 'PR', cnpj: '15.048.754/0137-62',
+    id: '1137', numero: '1137', nome: 'PR - CURITIBA - JOCKEY', cidade: 'CURITIBA', estado: 'PR', cnpj: '15.048.754/0137-62', dataInauguracao: '06/06/2019',
     endereco: 'AVENIDA VICTOR FERREIRA DO AMARAL, 2633 SL 1048/1049 ANCORA 08 PISO TÉR. JOCKEY PLAZA SHOP, TARUMÃ, CURITIBA, PR', bairro: 'Tarumã', cep: '87502-000', regiao: 'SUL 2', tipoLoja: 'SHOPPING',
     gerenteResponsavel: 'Ariadna De Oliveira Rocha', ramal: '113701 | 113702', telComerciais: '(041) 99862-0238 / (041) 99509-3467', regionalResponsavel: 'Ricardo Prado',
     abreDom: 'SIM', horarioSemana: '10:00 - 22:00', horarioSabado: '10:00 - 22:00', horarioDomingo: '14:00 - 20:00',
@@ -793,7 +794,7 @@ export const INITIAL_STORES: StoreAreaRecord[] = [
     acSplit: 1, acSplitaoSelf: 2, acFancoil: null, acVrf: null,
   },
   {
-    id: '1138', numero: '1138', nome: 'AM - MANAUS - NOVA CIDADE', cidade: 'MANAUS', estado: 'AM', cnpj: '15.048.754/0138-43',
+    id: '1138', numero: '1138', nome: 'AM - MANAUS - NOVA CIDADE', cidade: 'MANAUS', estado: 'AM', cnpj: '15.048.754/0138-43', dataInauguracao: '12/09/2017',
     endereco: 'SH DB NOVA CIDADE - AV MARGARITA, Nº 1359, COMPLEMENTO: LOJA 11, BAIRRO: CIDADE NOVA', bairro: 'Cidade Nova', cep: '69097-207', regiao: 'NORTE 1', tipoLoja: 'SHOPPING',
     gerenteResponsavel: 'Sinara Teixeira De Oliveira', ramal: '113801 | 113802', telComerciais: '(092) 98286-0003 / (092) 98104-0020', regionalResponsavel: 'Kenny Gama',
     abreDom: 'SIM', horarioSemana: '09:00 - 21:00', horarioSabado: '09:00 - 21:00', horarioDomingo: '09:00 - 19:00',
@@ -804,7 +805,7 @@ export const INITIAL_STORES: StoreAreaRecord[] = [
     acSplit: 1, acSplitaoSelf: 2, acFancoil: null, acVrf: null,
   },
   {
-    id: '1139', numero: '1139', nome: 'AM - MANAUS - PLAZA', cidade: 'MANAUS', estado: 'AM', cnpj: '15.048.754/0139-24',
+    id: '1139', numero: '1139', nome: 'AM - MANAUS - PLAZA', cidade: 'MANAUS', estado: 'AM', cnpj: '15.048.754/0139-24', dataInauguracao: '11/09/2017',
     endereco: 'SH MANAUS PLAZA - AV DJALMA BATISTA, Nº 2100, COMPLEMENTO: LOJA SUC 07, BAIRRO: PARQUE 10 DE NOVEMBRO', bairro: 'Parque 10 de Novembro', cep: '69055-972', regiao: 'NORTE 1', tipoLoja: 'SHOPPING',
     gerenteResponsavel: 'Antonio Thiago Dos Reis Bizerra', ramal: '113901 | 113902', telComerciais: '(092) 98285-0237 / (092) 98120-1417', regionalResponsavel: 'Kenny Gama',
     abreDom: 'SIM', horarioSemana: '09:00 - 21:00', horarioSabado: '09:00 - 21:00', horarioDomingo: '13:00 - 20:00',
@@ -815,7 +816,7 @@ export const INITIAL_STORES: StoreAreaRecord[] = [
     acSplit: 1, acSplitaoSelf: 2, acFancoil: null, acVrf: null,
   },
   {
-    id: '1140', numero: '1140', nome: 'AM - MANAUS - GRANDE CIRCULAR', cidade: 'MANAUS', estado: 'AM', cnpj: '15.048.754/0140-68',
+    id: '1140', numero: '1140', nome: 'AM - MANAUS - GRANDE CIRCULAR', cidade: 'MANAUS', estado: 'AM', cnpj: '15.048.754/0140-68', dataInauguracao: '14/11/2017',
     endereco: 'SH GRANDE CIRCULAR - AV AUTAZ MIRIM, Nº 6250, COMPLEMENTO: LOJA LUC 2007/2008/2009A, BAIRRO: SÃO JOSE OPERARIO', bairro: 'São José Operário', cep: '69085-000', regiao: 'NORTE 1', tipoLoja: 'SHOPPING',
     gerenteResponsavel: 'Bruna Barros De Araujo', ramal: '114001 | 114002', telComerciais: '(092) 98173-0381 / (092) 98120-3334', regionalResponsavel: 'Kenny Gama',
     abreDom: 'SIM', horarioSemana: '10:00 - 22:00', horarioSabado: '10:00 - 22:00', horarioDomingo: '12:00 - 21:00',
@@ -826,7 +827,7 @@ export const INITIAL_STORES: StoreAreaRecord[] = [
     acSplit: 1, acSplitaoSelf: 2, acFancoil: null, acVrf: null,
   },
   {
-    id: '1142', numero: '1142', nome: 'PA - BELÉM - JOÃO ALFREDO', cidade: 'BELÉM', estado: 'PA', cnpj: '15.048.754/0142-20',
+    id: '1142', numero: '1142', nome: 'PA - BELÉM - JOÃO ALFREDO', cidade: 'BELÉM', estado: 'PA', cnpj: '15.048.754/0142-20', dataInauguracao: '26/04/2018',
     endereco: 'RUA CONSELHEIRO JOAO ALFREDO 273, BAIRRO: CAMPINA, S/N', bairro: 'Campina', cep: '66013-000', regiao: 'NORTE 2', tipoLoja: 'RUA',
     gerenteResponsavel: 'Elen Suelem Santana Praxedes', ramal: '114201 | 114202', telComerciais: '(091) 98051-0041 / (091) 98015-0058', regionalResponsavel: 'Thysiana Reis',
     abreDom: 'NÃO', horarioSemana: '08:00 - 18:00', horarioSabado: '08:00 - 18:00', horarioDomingo: 'Fechado',
@@ -837,7 +838,7 @@ export const INITIAL_STORES: StoreAreaRecord[] = [
     acSplit: 20, acSplitaoSelf: null, acFancoil: null, acVrf: null,
   },
   {
-    id: '1143', numero: '1143', nome: 'AM - MANAUS - EDUARDO RIBEIRO', cidade: 'MANAUS', estado: 'AM', cnpj: '15.048.754/0143-00',
+    id: '1143', numero: '1143', nome: 'AM - MANAUS - EDUARDO RIBEIRO', cidade: 'MANAUS', estado: 'AM', cnpj: '15.048.754/0143-00', dataInauguracao: '07/06/2018',
     endereco: 'AV EDUARDO RIBEIRO, Nº 539 BAIRRO: CENTRO', bairro: 'Centro', cep: '69010-000', regiao: 'NORTE 1', tipoLoja: 'RUA',
     gerenteResponsavel: 'Andreia Ferreira De Oliveira', ramal: '114301 | 114302', telComerciais: '(092) 98100-3563 / (097) 99979-0003', regionalResponsavel: 'Kenny Gama',
     abreDom: 'SIM', horarioSemana: '08:00 - 18:00', horarioSabado: '08:00 - 18:00', horarioDomingo: '08:00 - 14:00',
@@ -848,7 +849,7 @@ export const INITIAL_STORES: StoreAreaRecord[] = [
     acSplit: 19, acSplitaoSelf: null, acFancoil: null, acVrf: null,
   },
   {
-    id: '1144', numero: '1144', nome: 'PA - SANTARÉM - RIO TAPAJOS', cidade: 'SANTARÉM', estado: 'PA', cnpj: '15.048.754/0144-91',
+    id: '1144', numero: '1144', nome: 'PA - SANTARÉM - RIO TAPAJOS', cidade: 'SANTARÉM', estado: 'PA', cnpj: '15.048.754/0144-91', dataInauguracao: '26/10/2017',
     endereco: 'AVE ENGENHEIRO FERNANDO GUILHON BAIRRO: SANTARENZINHO', bairro: 'Santarenzinho', cep: '68035-000', regiao: 'NORTE 2', tipoLoja: 'SHOPPING',
     gerenteResponsavel: 'Odair Rodrigues Moreira', ramal: '114401 | 114402', telComerciais: '(093) 98129-0056 / (091) 98030-0054', regionalResponsavel: 'Thysiana Reis',
     abreDom: 'SIM', horarioSemana: '10:00 - 22:00', horarioSabado: '10:00 - 22:00', horarioDomingo: '16:00 - 22:00',
@@ -859,7 +860,7 @@ export const INITIAL_STORES: StoreAreaRecord[] = [
     acSplit: 1, acSplitaoSelf: 2, acFancoil: null, acVrf: null,
   },
   {
-    id: '1145', numero: '1145', nome: 'MA - SÃO LUIS - RUA GRANDE', cidade: 'SÃO LUÍS', estado: 'MA', cnpj: '15.048.754/0145-72',
+    id: '1145', numero: '1145', nome: 'MA - SÃO LUIS - RUA GRANDE', cidade: 'SÃO LUÍS', estado: 'MA', cnpj: '15.048.754/0145-72', dataInauguracao: '24/11/2017',
     endereco: 'RUA OSWALDO CRUZ 246, BAIRRO: CENTRO', bairro: 'Centro', cep: '65020-250', regiao: 'NORDESTE 1', tipoLoja: 'RUA',
     gerenteResponsavel: 'Valeria Tais Buna Castro', ramal: '114501 | 114502', telComerciais: '(098) 98149-0035 / (098) 98220-0012', regionalResponsavel: 'Adeildes Ferreira',
     abreDom: 'NÃO', horarioSemana: '08:00 - 18:30', horarioSabado: '08:00 - 16:00', horarioDomingo: 'Fechado',
@@ -870,7 +871,7 @@ export const INITIAL_STORES: StoreAreaRecord[] = [
     acSplit: 18, acSplitaoSelf: null, acFancoil: null, acVrf: null,
   },
   {
-    id: '1146', numero: '1146', nome: 'MA - SÃO LUIS - RIO ANIL', cidade: 'SÃO LUÍS', estado: 'MA', cnpj: '15.048.754/0146-53',
+    id: '1146', numero: '1146', nome: 'MA - SÃO LUIS - RIO ANIL', cidade: 'SÃO LUÍS', estado: 'MA', cnpj: '15.048.754/0146-53', dataInauguracao: '07/12/2017',
     endereco: 'AVE SAO LUIS REI DE FRANCA 8, BAIRRO: TURU, COMPLEMENTO: LOJA LUC 2143 PISO L2', bairro: 'Turu', cep: '65065-470', regiao: 'NORDESTE 1', tipoLoja: 'SHOPPING',
     gerenteResponsavel: 'Jose Expedito Montes Junior', ramal: '114601 | 114602', telComerciais: '(098) 98107-0035 / (098) 98220-0022', regionalResponsavel: 'Adeildes Ferreira',
     abreDom: 'SIM', horarioSemana: '10:00 - 22:00', horarioSabado: '10:00 - 22:00', horarioDomingo: '13:00 - 21:00',
@@ -881,7 +882,7 @@ export const INITIAL_STORES: StoreAreaRecord[] = [
     acSplit: 0, acSplitaoSelf: 0, acFancoil: 2, acVrf: null,
   },
   {
-    id: '1148', numero: '1148', nome: 'PI - TERESINA - RIO POTY', cidade: 'TERESINA', estado: 'PI', cnpj: '15.048.754/0148-15',
+    id: '1148', numero: '1148', nome: 'PI - TERESINA - RIO POTY', cidade: 'TERESINA', estado: 'PI', cnpj: '15.048.754/0148-15', dataInauguracao: '17/11/2017',
     endereco: 'AV MARECHAL CASTELO BRANCO, Nº 911, LOJA SUC 303 ABC - PISO L3, BAIRRO: PORENQUANTO', bairro: 'Porenquanto', cep: '64003-087', regiao: 'NORDESTE 1', tipoLoja: 'SHOPPING',
     gerenteResponsavel: 'Eliane Souza Da Silva', ramal: '114801 | 114801', telComerciais: '(086) 99806-4775 / (086) 99806-4960', regionalResponsavel: 'Adeildes Ferreira',
     abreDom: 'SIM', horarioSemana: '10:00 - 22:00', horarioSabado: '10:00 - 22:00', horarioDomingo: '13:00 - 21:00',
@@ -892,7 +893,7 @@ export const INITIAL_STORES: StoreAreaRecord[] = [
     acSplit: 1, acSplitaoSelf: 2, acFancoil: null, acVrf: null,
   },
   {
-    id: '1149', numero: '1149', nome: 'MA - SÃO LUIS - GOLDEN CALHAU', cidade: 'SÃO LUÍS', estado: 'MA', cnpj: '15.048.754/0149-04',
+    id: '1149', numero: '1149', nome: 'MA - SÃO LUIS - GOLDEN CALHAU', cidade: 'SÃO LUÍS', estado: 'MA', cnpj: '15.048.754/0149-04', dataInauguracao: '24/11/2017',
     endereco: 'AV DOS HOLANDESES, Nº 200, COMPLEMENTO LOJA ANCORA 1 - PISO L, BAIRRO CALHAU', bairro: 'Calhau', cep: '65071-380', regiao: 'NORDESTE 1', tipoLoja: 'SHOPPING',
     gerenteResponsavel: 'Laryssa Fernanda De Sousa Ribeiro', ramal: '114901 | 114902', telComerciais: '(098) 98284-0014 / (098) 98220-0044', regionalResponsavel: 'Adeildes Ferreira',
     abreDom: 'SIM', horarioSemana: '10:00 - 22:00', horarioSabado: '10:00 - 22:00', horarioDomingo: '13:00 - 21:00',
@@ -903,7 +904,7 @@ export const INITIAL_STORES: StoreAreaRecord[] = [
     acSplit: 0, acSplitaoSelf: 2, acFancoil: null, acVrf: null,
   },
   {
-    id: '1150', numero: '1150', nome: 'SC - FPOLIS - DEODORO', cidade: 'FLORIANÓPOLIS', estado: 'SC', cnpj: '15.048.754/0150-30',
+    id: '1150', numero: '1150', nome: 'SC - FPOLIS - DEODORO', cidade: 'FLORIANÓPOLIS', estado: 'SC', cnpj: '15.048.754/0150-30', dataInauguracao: '12/04/2018',
     endereco: 'RUA DEODORO, Nº 94/96, BAIRRO CENTRO', bairro: 'Centro', cep: '88010-020', regiao: 'SUL 1', tipoLoja: 'RUA',
     gerenteResponsavel: 'Pamela Cristina Ferreira', ramal: '115001 | 115002', telComerciais: '(048) 99600-0471 / (048) 99681-0364', regionalResponsavel: 'Júlia Ribeiro',
     abreDom: 'NÃO', horarioSemana: '08:00 - 19:00', horarioSabado: '08:00 - 15:00', horarioDomingo: 'Fechado',
@@ -914,7 +915,7 @@ export const INITIAL_STORES: StoreAreaRecord[] = [
     acSplit: 24, acSplitaoSelf: null, acFancoil: null, acVrf: null,
   },
   {
-    id: '1151', numero: '1151', nome: 'SC - PORTO BELO - OUTLET', cidade: 'PORTO BELO', estado: 'SC', cnpj: '15.048.754/0151-10',
+    id: '1151', numero: '1151', nome: 'SC - PORTO BELO - OUTLET', cidade: 'PORTO BELO', estado: 'SC', cnpj: '15.048.754/0151-10', dataInauguracao: '01/11/2018',
     endereco: 'ROD. BR 101 KM 159, COMPLEMENTO LOJA 1120, BAIRRO SANTA LUZIA', bairro: 'Santa Luzia', cep: '88210-000', regiao: 'SUL 1', tipoLoja: 'SHOPPING',
     gerenteResponsavel: 'Jaciele Silva Fonseca', ramal: '115101 | 115102', telComerciais: '(047) 99601-4848 / (047) 99610-3300', regionalResponsavel: 'Júlia Ribeiro',
     abreDom: 'SIM', horarioSemana: '10:00 - 22:00', horarioSabado: '10:00 - 22:00', horarioDomingo: '10:00 - 22:00',
@@ -925,7 +926,7 @@ export const INITIAL_STORES: StoreAreaRecord[] = [
     acSplit: 0, acSplitaoSelf: 2, acFancoil: null, acVrf: null,
   },
   {
-    id: '1152', numero: '1152', nome: 'MA - IMPERATRIZ - IMPERIAL', cidade: 'IMPERATRIZ', estado: 'MA', cnpj: '15.048.754/0152-00',
+    id: '1152', numero: '1152', nome: 'MA - IMPERATRIZ - IMPERIAL', cidade: 'IMPERATRIZ', estado: 'MA', cnpj: '15.048.754/0152-00', dataInauguracao: '08/05/2018',
     endereco: 'ROD. BR 010, Nº 100, COMPLEMENTO LOJA H 0100 PISO 1, BAIRRO JARDIM SÃO LUIS', bairro: 'Jardim São Luís', cep: '65913-015', regiao: 'NORDESTE 1', tipoLoja: 'SHOPPING',
     gerenteResponsavel: 'Ana Maria Araujo Tome', ramal: '115201 | 115401', telComerciais: '(099) 98177-4246 / (099) 98177-4394', regionalResponsavel: 'Adeildes Ferreira',
     abreDom: 'SIM', horarioSemana: '10:00 - 22:00', horarioSabado: '10:00 - 22:00', horarioDomingo: '13:00 - 20:00',
@@ -936,7 +937,7 @@ export const INITIAL_STORES: StoreAreaRecord[] = [
     acSplit: 1, acSplitaoSelf: 2, acFancoil: null, acVrf: null,
   },
   {
-    id: '1153', numero: '1153', nome: 'CACOAL SHOPPING', cidade: 'CACOAL', estado: 'RO', cnpj: '15.048.754/0153-82',
+    id: '1153', numero: '1153', nome: 'CACOAL SHOPPING', cidade: 'CACOAL', estado: 'RO', cnpj: '15.048.754/0153-82', dataInauguracao: '02/10/2019',
     endereco: 'R. ANTONIO DEODATO DURCE, 3500 - LOJA E 201 - BAIRRO FLORESTA', bairro: 'Floresta', cep: '76965-740', regiao: 'NORTE 1', tipoLoja: 'SHOPPING',
     gerenteResponsavel: 'Valeria Da Silva Rodrigues', ramal: '115301 | 115302', telComerciais: '(069) 98100-0070 / (069) 98102-4022', regionalResponsavel: 'Kenny Gama',
     abreDom: 'SIM', horarioSemana: '10:00 - 22:00', horarioSabado: '10:00 - 22:00', horarioDomingo: '13:00 - 20:00',
@@ -947,7 +948,7 @@ export const INITIAL_STORES: StoreAreaRecord[] = [
     acSplit: 1, acSplitaoSelf: 2, acFancoil: null, acVrf: null,
   },
   {
-    id: '1154', numero: '1154', nome: 'MA - SJ DE RIBAMAR - PATIO NORTE', cidade: 'SÃO JOSÉ DE RIBAMAR', estado: 'MA', cnpj: '15.048.754/0154-63',
+    id: '1154', numero: '1154', nome: 'MA - SJ DE RIBAMAR - PATIO NORTE', cidade: 'SÃO JOSÉ DE RIBAMAR', estado: 'MA', cnpj: '15.048.754/0154-63', dataInauguracao: '22/05/2019',
     endereco: 'ESTRADA MA 201 KM 05 - BAIRRO SARAMANTA', bairro: 'Saramanta', cep: '65110-000', regiao: 'NORDESTE 1', tipoLoja: 'SHOPPING',
     gerenteResponsavel: 'Antonio Wando Silva Lima', ramal: '115401 | 115402', telComerciais: '(098) 98278-0014 / (098) 98220-0505', regionalResponsavel: 'Adeildes Ferreira',
     abreDom: 'SIM', horarioSemana: '10:00 - 22:00', horarioSabado: '10:00 - 22:00', horarioDomingo: '13:00 - 21:00',
@@ -958,7 +959,7 @@ export const INITIAL_STORES: StoreAreaRecord[] = [
     acSplit: 1, acSplitaoSelf: 2, acFancoil: null, acVrf: null,
   },
   {
-    id: '1155', numero: '1155', nome: 'PE - CARUARU - SH NORTH', cidade: 'CARUARU', estado: 'PE', cnpj: '15.048.754/0155-44',
+    id: '1155', numero: '1155', nome: 'PE - CARUARU - SH NORTH', cidade: 'CARUARU', estado: 'PE', cnpj: '15.048.754/0155-44', dataInauguracao: '18/07/2019',
     endereco: 'Av. ADJAR DA SILVA CASE, 800 - B. INDIANOPOLIS - CARUARU - PE', bairro: 'Indianópolis', cep: '55024-740', regiao: 'NORDESTE 2', tipoLoja: 'SHOPPING',
     gerenteResponsavel: 'Sissa Raphaela Souza Feio', ramal: '115501 | 115502', telComerciais: '(081) 97907-0154 / (081) 99638-0217', regionalResponsavel: 'Adalto da Silva',
     abreDom: 'SIM', horarioSemana: '10:00 - 22:00', horarioSabado: '10:00 - 22:00', horarioDomingo: '12:00 - 21:00',
@@ -969,7 +970,7 @@ export const INITIAL_STORES: StoreAreaRecord[] = [
     acSplit: 2, acSplitaoSelf: 3, acFancoil: null, acVrf: null,
   },
   {
-    id: '1157', numero: '1157', nome: 'MANGABEIRA SHOPPING', cidade: 'JOÃO PESSOA', estado: 'PB', cnpj: '15.048.754/0157-06',
+    id: '1157', numero: '1157', nome: 'MANGABEIRA SHOPPING', cidade: 'JOÃO PESSOA', estado: 'PB', cnpj: '15.048.754/0157-06', dataInauguracao: '19/09/2019',
     endereco: 'Av. Hilton Souto Maior, 3901 - Loja P2 028; Loja P2 029; Loja P2 030; Loja P2 031 - Mangabeira', bairro: 'Mangabeira', cep: '58055-018', regiao: 'NORDESTE 2', tipoLoja: 'SHOPPING',
     gerenteResponsavel: 'Laiane Cavalcante Dias', ramal: '115701 | 115702', telComerciais: '(083) 99961-0031 / (083) 99938-0009', regionalResponsavel: 'Adalto da Silva',
     abreDom: 'SIM', horarioSemana: '10:00 - 22:00', horarioSabado: '10:00 - 22:00', horarioDomingo: '12:00 - 22:00',
@@ -980,7 +981,7 @@ export const INITIAL_STORES: StoreAreaRecord[] = [
     acSplit: 1, acSplitaoSelf: 0, acFancoil: 2, acVrf: null,
   },
   {
-    id: '1158', numero: '1158', nome: 'TERESINA CENTRO', cidade: 'TERESINA', estado: 'PI', cnpj: '15.048.754/0158-97',
+    id: '1158', numero: '1158', nome: 'TERESINA CENTRO', cidade: 'TERESINA', estado: 'PI', cnpj: '15.048.754/0158-97', dataInauguracao: '24/10/2019',
     endereco: 'R. ALVARO MENDES, 948 - CENTRO', bairro: 'Centro', cep: '64000-060', regiao: 'NORDESTE 1', tipoLoja: 'RUA',
     gerenteResponsavel: 'Ana Barbara Leite Do Nascimento', ramal: '115801 | 115802', telComerciais: '(086) 99800-0022 / (086) 99800-0056', regionalResponsavel: 'Adeildes Ferreira',
     abreDom: 'NÃO', horarioSemana: '08:00 - 18:00', horarioSabado: '08:00 - 14:00', horarioDomingo: 'Fechado',
@@ -991,7 +992,7 @@ export const INITIAL_STORES: StoreAreaRecord[] = [
     acSplit: 2, acSplitaoSelf: 2, acFancoil: null, acVrf: null,
   },
   {
-    id: '1159', numero: '1159', nome: 'SALVADOR SHOPPING', cidade: 'SALVADOR', estado: 'BA', cnpj: '15.048.754/0159-78',
+    id: '1159', numero: '1159', nome: 'SALVADOR SHOPPING', cidade: 'SALVADOR', estado: 'BA', cnpj: '15.048.754/0159-78', dataInauguracao: '10/10/2019',
     endereco: 'Av. TANCREDO NEVES, 3133 - BAIRRO: CAMINHO DAS ARVORES', bairro: 'Caminho das Árvores', cep: '41820-910', regiao: 'NORDESTE 1', tipoLoja: 'SHOPPING',
     gerenteResponsavel: 'Shirlei Bezerra De Souza Cardoso', ramal: '115901 | 115902', telComerciais: '(071) 99100-5448 / (071) 99195-0898', regionalResponsavel: 'Adeildes Ferreira',
     abreDom: 'SIM', horarioSemana: '09:00 - 22:00', horarioSabado: '09:00 - 22:00', horarioDomingo: '12:00 - 21:00',
@@ -1002,7 +1003,7 @@ export const INITIAL_STORES: StoreAreaRecord[] = [
     acSplit: 1, acSplitaoSelf: 2, acFancoil: null, acVrf: null,
   },
   {
-    id: '1160', numero: '1160', nome: 'SHOPPING BELA VISTA', cidade: 'SALVADOR', estado: 'BA', cnpj: '15.048.754/0160-01',
+    id: '1160', numero: '1160', nome: 'SHOPPING BELA VISTA', cidade: 'SALVADOR', estado: 'BA', cnpj: '15.048.754/0160-01', dataInauguracao: '18/09/2019',
     endereco: 'Al. EUVALDO LUZ, 92 - BAIRRO: HORTO BELA VISTA', bairro: 'Horto Bela Vista', cep: '41098-020', regiao: 'NORDESTE 1', tipoLoja: 'SHOPPING',
     gerenteResponsavel: 'Niele Costa De Almeida', ramal: '116001 | 116002', telComerciais: '(081) 97900-0404 / (081) 99557-0103', regionalResponsavel: 'Adeildes Ferreira',
     abreDom: 'SIM', horarioSemana: '09:00 - 22:00', horarioSabado: '09:00 - 22:00', horarioDomingo: '12:00 - 21:00',
@@ -1013,7 +1014,7 @@ export const INITIAL_STORES: StoreAreaRecord[] = [
     acSplit: 1, acSplitaoSelf: null, acFancoil: 2, acVrf: null,
   },
   {
-    id: '1161', numero: '1161', nome: 'RIO MAR RECIFE', cidade: 'RECIFE', estado: 'PE', cnpj: '15.048.754/0161-92',
+    id: '1161', numero: '1161', nome: 'RIO MAR RECIFE', cidade: 'RECIFE', estado: 'PE', cnpj: '15.048.754/0161-92', dataInauguracao: '01/11/2019',
     endereco: 'Av. REPUBLICA DO LIBANO, 251 - LOJA 114 SHOPPING RIOMAR SALA 1050', bairro: 'São Geraldo', cep: '51110-160', regiao: 'NORDESTE 2', tipoLoja: 'SHOPPING',
     gerenteResponsavel: 'Antonia Elaine De Sousa Sousa', ramal: '116101 | 116102', telComerciais: '(081) 97904-4175 / (081) 99998-0126', regionalResponsavel: 'Adalto da Silva',
     abreDom: 'SIM', horarioSemana: '09:00 - 22:00', horarioSabado: '09:00 - 22:00', horarioDomingo: '12:00 - 21:00',
@@ -1024,7 +1025,7 @@ export const INITIAL_STORES: StoreAreaRecord[] = [
     acSplit: 1, acSplitaoSelf: 0, acFancoil: 2, acVrf: null,
   },
   {
-    id: '1162', numero: '1162', nome: 'SHOPPING PATTEO OLINDA', cidade: 'OLINDA', estado: 'PE', cnpj: '15.048.754/0162-73',
+    id: '1162', numero: '1162', nome: 'SHOPPING PATTEO OLINDA', cidade: 'OLINDA', estado: 'PE', cnpj: '15.048.754/0162-73', dataInauguracao: '07/11/2019',
     endereco: 'R CARMELITA MUNIZ DE ARAUJO, 225', bairro: 'Boa Viagem', cep: '53130-645', regiao: 'NORDESTE 2', tipoLoja: 'SHOPPING',
     gerenteResponsavel: 'Cristiane Aparecida Vanzan Fernandes', ramal: '116201 | 116202', telComerciais: '(081) 99565-5580 / (081) 99550-0355', regionalResponsavel: 'Adalto da Silva',
     abreDom: 'SIM', horarioSemana: '09:00 - 22:00', horarioSabado: '09:00 - 22:00', horarioDomingo: '12:00 - 21:00',
@@ -1035,7 +1036,7 @@ export const INITIAL_STORES: StoreAreaRecord[] = [
     acSplit: 1, acSplitaoSelf: 0, acFancoil: null, acVrf: 2,
   },
   {
-    id: '1163', numero: '1163', nome: 'AVENIDA DOS ESTADOS', cidade: 'BALNEÁRIO CAMB.', estado: 'SC', cnpj: '15.048.754/0163-54',
+    id: '1163', numero: '1163', nome: 'AVENIDA DOS ESTADOS', cidade: 'BALNEÁRIO CAMB.', estado: 'SC', cnpj: '15.048.754/0163-54', dataInauguracao: '29/11/2019',
     endereco: 'AV. DOS ESTADOS DALMO VIEIRA, 4640', bairro: 'Praia Brava', cep: '88339-060', regiao: 'SUL 1', tipoLoja: 'RUA',
     gerenteResponsavel: 'Fabiane Maria Lima De Souza', ramal: '116301 | 116302', telComerciais: '(047) 99623-0756 / (047) 99600-1753', regionalResponsavel: 'Júlia Ribeiro',
     abreDom: 'SIM', horarioSemana: '08:30 - 22:00', horarioSabado: '08:30 - 22:00', horarioDomingo: '10:00 - 21:00',
@@ -1046,7 +1047,7 @@ export const INITIAL_STORES: StoreAreaRecord[] = [
     acSplit: null, acSplitaoSelf: null, acFancoil: null, acVrf: null,
   },
   {
-    id: '1164', numero: '1164', nome: 'OUTLET SALVADOR', cidade: 'CAMAÇARI', estado: 'BA', cnpj: '',
+    id: '1164', numero: '1164', nome: 'OUTLET SALVADOR', cidade: 'CAMAÇARI', estado: 'BA', cnpj: '', dataInauguracao: '22/01/2020',
     endereco: 'Estrada do Coco, Km 12,5 - Loja 1021/1022/1023/1024', bairro: 'Abrantes', regiao: 'NORDESTE 1', tipoLoja: 'SHOPPING',
     areaTotal: 1331.33, areaVendas: 1080.83, copa: 22.48, salaTi: 5.42, salaVm: 6.25, almox: 6.19, casaMaq: 16.74, subestacao: null, deposito: 117.30,
     sanitFem: null, sanitMasc: null, sanitPne: null, areaTecnica: 174.38,
@@ -1056,7 +1057,7 @@ export const INITIAL_STORES: StoreAreaRecord[] = [
     observacoes: 'Unidade incluída via planta 01/01 (Layout Existente 1.331,33 m²; Proposto Redução -305,00 m² -> Área Total 1.026,33 m²)',
   },
   {
-    id: '1165', numero: '1165', nome: 'SHOPPING VENTURA', cidade: 'CURITIBA', estado: 'PR', cnpj: '15.048.754/0165-16',
+    id: '1165', numero: '1165', nome: 'SHOPPING VENTURA', cidade: 'CURITIBA', estado: 'PR', cnpj: '15.048.754/0165-16', dataInauguracao: '30/10/2019',
     endereco: 'R ITACOLOMI, 292', bairro: 'Curitiba', cep: '81070-150', regiao: 'SUL 2', tipoLoja: 'SHOPPING',
     gerenteResponsavel: 'Samara Braga Gomes', ramal: '116501 | 116502', telComerciais: '(041) 99699-3253 / (041) 99500-0378', regionalResponsavel: 'Ricardo Prado',
     abreDom: 'SIM', horarioSemana: '10:00 - 22:00', horarioSabado: '10:00 - 22:00', horarioDomingo: '14:00 - 20:00',
@@ -1067,7 +1068,7 @@ export const INITIAL_STORES: StoreAreaRecord[] = [
     acSplit: 1, acSplitaoSelf: 0, acFancoil: 2, acVrf: null,
   },
   {
-    id: '1166', numero: '1166', nome: 'SHOPPING CATUAÍ', cidade: 'CASCAVEL', estado: 'PR', cnpj: '15.048.754/0166-05',
+    id: '1166', numero: '1166', nome: 'SHOPPING CATUAÍ', cidade: 'CASCAVEL', estado: 'PR', cnpj: '15.048.754/0166-05', dataInauguracao: '18/10/2019',
     endereco: 'Avenida Brasil, 3545 - Região do Lago, Cascavel - PR', bairro: 'Região do Lago', cep: '85812-500', regiao: 'CENTRO SUL', tipoLoja: 'SHOPPING',
     gerenteResponsavel: 'Nastassia De Souza Evangelista', ramal: '116601 - 116602', telComerciais: '(045) 99810-0265 / (045) 99810-0310', regionalResponsavel: 'Pablo Leite',
     abreDom: 'SIM', horarioSemana: '10:00 - 22:00', horarioSabado: '10:00 - 22:00', horarioDomingo: '13:00 - 21:00',
@@ -1078,7 +1079,7 @@ export const INITIAL_STORES: StoreAreaRecord[] = [
     acSplit: 15, acSplitaoSelf: null, acFancoil: null, acVrf: null,
   },
   {
-    id: '1168', numero: '1168', nome: 'SALVADOR NORTE SHOPPING', cidade: 'SALVADOR', estado: 'BA', cnpj: '15.048.754/0168-69',
+    id: '1168', numero: '1168', nome: 'SALVADOR NORTE SHOPPING', cidade: 'SALVADOR', estado: 'BA', cnpj: '15.048.754/0168-69', dataInauguracao: '10/09/2020',
     endereco: 'RODOVIA BA 526, 305 - NORTE SHOPPING 1004 - SALA 1005 PAVIMENTO/ANDAR PISO L1', bairro: 'Granjas Rurais Presidente Vargas', cep: '41510-000', regiao: 'NORDESTE 1', tipoLoja: 'SHOPPING',
     gerenteResponsavel: 'Admari Menezes Da Silva', ramal: '116801 | 116802', telComerciais: '(071) 99218-0091 / (071) 99101-0819', regionalResponsavel: 'Adeildes Ferreira',
     abreDom: 'SIM', horarioSemana: '09:00 - 22:00', horarioSabado: '09:00 - 22:00', horarioDomingo: '12:00 - 21:00',
@@ -1089,7 +1090,7 @@ export const INITIAL_STORES: StoreAreaRecord[] = [
     acSplit: 1, acSplitaoSelf: null, acFancoil: 2, acVrf: null,
   },
   {
-    id: '1169', numero: '1169', nome: 'PARQUE SHOPPING BAHIA', cidade: 'LAURO DE FREITAS', estado: 'BA', cnpj: '15.048.754/0169-40',
+    id: '1169', numero: '1169', nome: 'PARQUE SHOPPING BAHIA', cidade: 'LAURO DE FREITAS', estado: 'BA', cnpj: '15.048.754/0169-40', dataInauguracao: '17/03/2020',
     endereco: 'AV. SANTOS DUMONT, 4360 - LOJA 2006 ANDAR PISO L2', bairro: 'São Conrado', cep: '42702-400', regiao: 'NORDESTE 1', tipoLoja: 'SHOPPING',
     gerenteResponsavel: 'Edilton Saturnino Silva', ramal: '116901 | 116902', telComerciais: '(071) 99209-0411 / (071) 99117-7900', regionalResponsavel: 'Adeildes Ferreira',
     abreDom: 'SIM', horarioSemana: '10:00 - 22:00', horarioSabado: '10:00 - 22:00', horarioDomingo: '12:00 - 21:00',
@@ -1100,7 +1101,7 @@ export const INITIAL_STORES: StoreAreaRecord[] = [
     acSplit: 1, acSplitaoSelf: 0, acFancoil: null, acVrf: 2,
   },
   {
-    id: '1170', numero: '1170', nome: 'MT - SINOP - SHOPPING', cidade: 'SINOP', estado: 'MT', cnpj: '15.048.754/0170-83',
+    id: '1170', numero: '1170', nome: 'MT - SINOP - SHOPPING', cidade: 'SINOP', estado: 'MT', cnpj: '15.048.754/0170-83', dataInauguracao: '18/10/2019',
     endereco: 'AV. ALEXANDRO FERRONATO, 800 - SETOR INDUSTRIAL', bairro: 'Setor Industrial', cep: '78557-267', regiao: 'CENTRO OESTE', tipoLoja: 'SHOPPING',
     gerenteResponsavel: 'Vanessa Janaina Ferreira Santana', ramal: '117001 | 117002', telComerciais: '(066) 98104-0049 / (066) 98100-0034', regionalResponsavel: 'Anisvaldo Alves',
     abreDom: 'SIM', horarioSemana: '10:00 - 22:00', horarioSabado: '10:00 - 22:20', horarioDomingo: '13:00 - 20:00',
@@ -1111,7 +1112,7 @@ export const INITIAL_STORES: StoreAreaRecord[] = [
     acSplit: 0, acSplitaoSelf: 2, acFancoil: null, acVrf: null,
   },
   {
-    id: '1172', numero: '1172', nome: 'SHOPPING MARACANAÚ', cidade: 'MARACANAÚ', estado: 'CE', cnpj: '15.048.754/0172-45',
+    id: '1172', numero: '1172', nome: 'SHOPPING MARACANAÚ', cidade: 'MARACANAÚ', estado: 'CE', cnpj: '15.048.754/0172-45', dataInauguracao: '22/04/2021',
     endereco: 'Av. CARLOS JEREISSATI, 100 - LOJA 102, 103, 116, 125, 304 - BAIRRO: JEREISSATI I', bairro: 'Jereissati I', cep: '61900-225', regiao: 'NORDESTE 2', tipoLoja: 'SHOPPING',
     gerenteResponsavel: 'Janaina De Fatima Mendonca A Leite', ramal: '117201 | 117202', telComerciais: '(085) 99827-0013 / (085) 99621-1971', regionalResponsavel: 'Adalto da Silva',
     abreDom: 'SIM', horarioSemana: '10:00 - 22:00', horarioSabado: '10:00 - 22:00', horarioDomingo: '13:00 - 21:00',
@@ -1122,7 +1123,7 @@ export const INITIAL_STORES: StoreAreaRecord[] = [
     acSplit: 1, acSplitaoSelf: 2, acFancoil: null, acVrf: null,
   },
   {
-    id: '1173', numero: '1173', nome: 'NORTH SHP JOQUEI', cidade: 'FORTALEZA', estado: 'CE', cnpj: '15.048.754/0173-26',
+    id: '1173', numero: '1173', nome: 'NORTH SHP JOQUEI', cidade: 'FORTALEZA', estado: 'CE', cnpj: '15.048.754/0173-26', dataInauguracao: '08/10/2020',
     endereco: 'AV. LINEU MACHADO, 419 - JOQUEI CLUBE - LOJA 2001', bairro: 'Joquei Clube', cep: '60520-101', regiao: 'NORDESTE 2', tipoLoja: 'SHOPPING',
     gerenteResponsavel: 'Luziney Vieira De Sousa Silva', ramal: '117301 | 117302', telComerciais: '(085) 99750-0201 / (085) 99602-1504', regionalResponsavel: 'Adalto da Silva',
     abreDom: 'SIM', horarioSemana: '10:00 - 22:00', horarioSabado: '10:00 - 22:00', horarioDomingo: '13:00 - 21:00',
@@ -1133,7 +1134,7 @@ export const INITIAL_STORES: StoreAreaRecord[] = [
     acSplit: 1, acSplitaoSelf: 2, acFancoil: null, acVrf: null,
   },
   {
-    id: '1174', numero: '1174', nome: 'NORTH SHP FORTALEZA', cidade: 'FORTALEZA', estado: 'CE', cnpj: '15.048.754/0174-07',
+    id: '1174', numero: '1174', nome: 'NORTH SHP FORTALEZA', cidade: 'FORTALEZA', estado: 'CE', cnpj: '15.048.754/0174-07', dataInauguracao: '26/11/2020',
     endereco: 'AV. BEZERRA DE MENEZES, 2450 - LOJA 660/660A, LOJA 651A, LOJA 820/820A', bairro: 'Parquelândia', cep: '60325-001', regiao: 'NORDESTE 2', tipoLoja: 'SHOPPING',
     gerenteResponsavel: 'Ismael Marques De Lima', ramal: '117401 | 117402', telComerciais: '(085) 99601-6499 / (085) 99698-0375', regionalResponsavel: 'Adalto da Silva',
     abreDom: 'SIM', horarioSemana: '10:00 - 22:00', horarioSabado: '10:00 - 22:00', horarioDomingo: '13:00 - 21:00',
@@ -1144,7 +1145,7 @@ export const INITIAL_STORES: StoreAreaRecord[] = [
     acSplit: 1, acSplitaoSelf: 0, acFancoil: 2, acVrf: null,
   },
   {
-    id: '1175', numero: '1175', nome: 'RIO MAR FORTALEZA', cidade: 'FORTALEZA', estado: 'CE', cnpj: '15.048.754/0175-98',
+    id: '1175', numero: '1175', nome: 'RIO MAR FORTALEZA', cidade: 'FORTALEZA', estado: 'CE', cnpj: '15.048.754/0175-98', dataInauguracao: '12/12/2020',
     endereco: 'R. DESEMBARGADOR LAURO NOGUEIRA, 1500 - B. PAPICU - PA LOJA 1011/1012-L1 LOJA 1013-L1', bairro: 'Papicu', cep: '60176-065', regiao: 'NORDESTE 2', tipoLoja: 'SHOPPING',
     gerenteResponsavel: 'Ana Nadja Holanda Dos Santos', ramal: '117501 | 117502', telComerciais: '(085) 99600-0533 / (085) 99698-0036', regionalResponsavel: 'Adalto da Silva',
     abreDom: 'SIM', horarioSemana: '10:00 - 22:00', horarioSabado: '10:00 - 22:00', horarioDomingo: '13:00 - 21:00',
@@ -1155,7 +1156,7 @@ export const INITIAL_STORES: StoreAreaRecord[] = [
     acSplit: 1, acSplitaoSelf: 0, acFancoil: 3, acVrf: null,
   },
   {
-    id: '1178', numero: '1178', nome: 'IGUATEMI - FORTALEZA', cidade: 'FORTALEZA', estado: 'CE', cnpj: '15.048.754/0178-30',
+    id: '1178', numero: '1178', nome: 'IGUATEMI - FORTALEZA', cidade: 'FORTALEZA', estado: 'CE', cnpj: '15.048.754/0178-30', dataInauguracao: '17/12/2019',
     endereco: 'Av. Washington Soares, 85 - Edson Queiroz, Fortaleza - Piso inferior - L1', bairro: 'Edson Queiroz', cep: '60810-350', regiao: 'NORDESTE 2', tipoLoja: 'SHOPPING',
     gerenteResponsavel: 'Felipe Rodrigues Santos', ramal: '117801 | 117802', telComerciais: '(085) 99993-0727 / (085) 99993-0748', regionalResponsavel: 'Adalto da Silva',
     abreDom: 'SIM', horarioSemana: '10:00 - 22:00', horarioSabado: '10:00 - 22:00', horarioDomingo: '13:00 - 21:00',
@@ -1166,7 +1167,7 @@ export const INITIAL_STORES: StoreAreaRecord[] = [
     acSplit: 18, acSplitaoSelf: null, acFancoil: null, acVrf: null,
   },
   {
-    id: '1180', numero: '1180', nome: 'CONDE DA BOA VISTA - RECIFE', cidade: 'RECIFE', estado: 'PE', cnpj: '15.048.754/0180-55',
+    id: '1180', numero: '1180', nome: 'CONDE DA BOA VISTA - RECIFE', cidade: 'RECIFE', estado: 'PE', cnpj: '15.048.754/0180-55', dataInauguracao: '24/09/2020',
     endereco: 'AV CONDE DA BOA VISTA, 770 - loja 01 - BAIRRO: SOLEDADE', bairro: 'Soledade', cep: '50060-001', regiao: 'NORDESTE 2', tipoLoja: 'RUA',
     gerenteResponsavel: 'Orlando Marcos C De Oliveira Junior', ramal: '118001 | 118002', telComerciais: '(081) 99999-0129 / (081) 99961-0772', regionalResponsavel: 'Adalto da Silva',
     abreDom: 'NÃO', horarioSemana: '08:00 - 20:00', horarioSabado: '08:00 - 18:00', horarioDomingo: 'Fechado',
@@ -1177,7 +1178,7 @@ export const INITIAL_STORES: StoreAreaRecord[] = [
     acSplit: null, acSplitaoSelf: null, acFancoil: null, acVrf: null,
   },
   {
-    id: '1182', numero: '1182', nome: 'AV CENTRAL', cidade: 'BALNEÁRIO CAMBORIÚ', estado: 'SC', cnpj: '15.048.754/0182-17',
+    id: '1182', numero: '1182', nome: 'AV CENTRAL', cidade: 'BALNEÁRIO CAMBORIÚ', estado: 'SC', cnpj: '15.048.754/0182-17', dataInauguracao: '07/04/2021',
     endereco: 'Av. Central, 170 - Centro, Balneário Camboriú - SC', bairro: 'Centro', cep: '88330-666', regiao: 'SUL 1', tipoLoja: 'RUA',
     gerenteResponsavel: 'Dario Jose De Sousa Campos', ramal: '118201 | 118202', telComerciais: '(047) 99620-1413 / (047) 99613-5602', regionalResponsavel: 'Júlia Ribeiro',
     abreDom: 'SIM', horarioSemana: '09:00 - 22:00', horarioSabado: '09:00 - 22:00', horarioDomingo: '11:00 - 21:00',
@@ -1188,7 +1189,7 @@ export const INITIAL_STORES: StoreAreaRecord[] = [
     acSplit: null, acSplitaoSelf: null, acFancoil: null, acVrf: null,
   },
   {
-    id: '1183', numero: '1183', nome: 'SHOPPING TACARUNA', cidade: 'RECIFE', estado: 'PE', cnpj: '15.048.754/0183-06',
+    id: '1183', numero: '1183', nome: 'SHOPPING TACARUNA', cidade: 'RECIFE', estado: 'PE', cnpj: '15.048.754/0183-06', dataInauguracao: '05/08/2021',
     endereco: 'Condomínio Shopping Center Tacaruna - Av. Gov. Agamenon Magalhães, 153 - Santo Amaro, Recife - PE, 50110-900', bairro: 'Santo Amaro', cep: '50110-900', regiao: 'NORDESTE 2', tipoLoja: 'SHOPPING',
     gerenteResponsavel: 'Karolinne Pereira Da Silva', ramal: '118301 | 118301', telComerciais: '(081) 97900-0250 / (081) 97907-8589', regionalResponsavel: 'Adalto da Silva',
     abreDom: 'SIM', horarioSemana: '09:00 - 22:00', horarioSabado: '09:00 - 22:00', horarioDomingo: '12:00 - 21:00',
@@ -1199,7 +1200,7 @@ export const INITIAL_STORES: StoreAreaRecord[] = [
     acSplit: 1, acSplitaoSelf: 0, acFancoil: 1, acVrf: null,
   },
   {
-    id: '1187', numero: '1187', nome: 'SH. DA BAHIA', cidade: 'SALVADOR', estado: 'BA', cnpj: '15.048.754/0187-21',
+    id: '1187', numero: '1187', nome: 'SH. DA BAHIA', cidade: 'SALVADOR', estado: 'BA', cnpj: '15.048.754/0187-21', dataInauguracao: '30/03/2023',
     endereco: 'Avenida Tancredo Neves, 148, Caminho das Árvores, Salvador, Bahia', bairro: 'Caminho das Árvores', cep: '41820-020', regiao: 'NORDESTE 1', tipoLoja: 'SHOPPING',
     gerenteResponsavel: 'Nerci Jesus Cardoso', ramal: '118701 | 118702', telComerciais: '(071) 99411-0025 / (071) 99411-0031', regionalResponsavel: 'Adeildes Ferreira',
     abreDom: 'SIM', horarioSemana: '10:00 - 22:00', horarioSabado: '10:00 - 22:00', horarioDomingo: '13:00 - 21:00',
@@ -1221,7 +1222,7 @@ export const INITIAL_STORES: StoreAreaRecord[] = [
     acSplit: 1, acSplitaoSelf: null, acFancoil: 2, acVrf: null,
   },
   {
-    id: '1189', numero: '1189', nome: 'SH. PARTAGE - CAMPINA GRANDE', cidade: 'CAMPINA GRANDE', estado: 'PB', cnpj: '15.048.754/0189-93',
+    id: '1189', numero: '1189', nome: 'SH. PARTAGE - CAMPINA GRANDE', cidade: 'CAMPINA GRANDE', estado: 'PB', cnpj: '15.048.754/0189-93', dataInauguracao: '02/07/2025',
     endereco: 'Av. Pref. Severino Bezerra Cabral, 1050 - Catolé, Campina Grande - Partage Shopping', bairro: 'Catolé', cep: '58410-900', regiao: 'NORDESTE 2', tipoLoja: 'SHOPPING',
     gerenteResponsavel: 'Rute Macedo Lima Pereira', ramal: '118901 | 118902', telComerciais: '(083) 99879-0207 / (083) 99879-0209', regionalResponsavel: 'Adalto da Silva',
     abreDom: 'SIM', horarioSemana: '10:00 - 22:00', horarioSabado: '10:00 - 22:00', horarioDomingo: '12:00 - 22:00',
@@ -1232,7 +1233,7 @@ export const INITIAL_STORES: StoreAreaRecord[] = [
     acSplit: 18, acSplitaoSelf: null, acFancoil: null, acVrf: null,
   },
   {
-    id: '1190', numero: '1190', nome: 'SH. PLAZA CAMPOS', cidade: 'PONTA GROSSA', estado: 'PR', cnpj: '15.048.754/0190-27',
+    id: '1190', numero: '1190', nome: 'SH. PLAZA CAMPOS', cidade: 'PONTA GROSSA', estado: 'PR', cnpj: '15.048.754/0190-27', dataInauguracao: '02/07/2025',
     endereco: 'Av. Visc. de Taunay, 2023 - Ronda, Ponta Grossa', bairro: 'Ronda', cep: '84051-065', regiao: 'SUL 2', tipoLoja: 'SHOPPING',
     gerenteResponsavel: 'Antoniele Vitoria Rodrigues', ramal: '119001 | 110102', telComerciais: '(042) 99999-0913 / (042) 99999-1374', regionalResponsavel: 'Ricardo Prado',
     abreDom: 'SIM', horarioSemana: '10:00 - 22:00', horarioSabado: '10:00 - 22:00', horarioDomingo: '14:00 - 20:00',
@@ -1254,7 +1255,7 @@ export const INITIAL_STORES: StoreAreaRecord[] = [
     acSplit: 1, acSplitaoSelf: null, acFancoil: 2, acVrf: null,
   },
   {
-    id: '1192', numero: '1192', nome: 'JOINVILLE - RUA', cidade: 'JOINVILLE', estado: 'SC', cnpj: '15.048.754/0192-99',
+    id: '1192', numero: '1192', nome: 'JOINVILLE - RUA', cidade: 'JOINVILLE', estado: 'SC', cnpj: '15.048.754/0192-99', dataInauguracao: '04/02/2026',
     endereco: 'Rua Doutor João Colin, 475 – Centro', bairro: 'Centro', cep: '89201-300', regiao: 'SUL 2', tipoLoja: 'RUA',
     gerenteResponsavel: 'Andre Luiz Da Silva', ramal: '109201 | 109202', telComerciais: '(047) 99986-1380 / (047) 99986-3678', regionalResponsavel: 'Ricardo Prado',
     abreDom: 'NÃO', horarioSemana: '08:00 - 19:00', horarioSabado: '08:00 - 15:00', horarioDomingo: 'Fechado',
@@ -1278,7 +1279,7 @@ export const INITIAL_STORES: StoreAreaRecord[] = [
   },
   // Centros de Distribuição (CD) e Escritórios adicionados na LISTA_STZ_10
   {
-    id: '1075', numero: '1075', nome: 'CD - PALHOÇA', cidade: 'PALHOÇA', estado: 'SC', cnpj: '15.048.754/0075-25',
+    id: '1075', numero: '1075', nome: 'CD - PALHOÇA', cidade: 'PALHOÇA', estado: 'SC', cnpj: '15.048.754/0075-25', dataInauguracao: '08/07/2008',
     endereco: 'RUA RONEY HENRIQUE HEIDRSCHEIDT, S/N, QUADRA D E, BAIRRO: BREJARU, PALHOÇA - SC', tipoLoja: 'CD',
     areaTotal: 14329.40, areaVendas: 0, copa: null, salaTi: null, salaVm: null, almox: null, casaMaq: null, subestacao: null, deposito: null,
     sanitFem: null, sanitMasc: null, sanitPne: null, areaTecnica: null,
@@ -1287,7 +1288,7 @@ export const INITIAL_STORES: StoreAreaRecord[] = [
     acSplit: null, acSplitaoSelf: null, acFancoil: null, acVrf: null,
   },
   {
-    id: '1117', numero: '1117', nome: 'CD - MANAUS', cidade: 'MANAUS', estado: 'AM', cnpj: '15.048.754/0117-19',
+    id: '1117', numero: '1117', nome: 'CD - MANAUS', cidade: 'MANAUS', estado: 'AM', cnpj: '15.048.754/0117-19', dataInauguracao: '15/07/2015',
     endereco: 'R. DONA BENEDITA CASTELO BRANCO, N 1 - BAIRRO: FLORES - BLOCO 5', tipoLoja: 'CD',
     areaTotal: 3650.55, areaVendas: 0, copa: null, salaTi: null, salaVm: null, almox: null, casaMaq: null, subestacao: null, deposito: null,
     sanitFem: null, sanitMasc: null, sanitPne: null, areaTecnica: null,
@@ -1296,7 +1297,7 @@ export const INITIAL_STORES: StoreAreaRecord[] = [
     acSplit: null, acSplitaoSelf: null, acFancoil: null, acVrf: null,
   },
   {
-    id: '1156', numero: '1156', nome: 'CD - RECIFE', cidade: 'RECIFE', estado: 'PE', cnpj: '15.048.754/0156-25',
+    id: '1156', numero: '1156', nome: 'CD - RECIFE', cidade: 'RECIFE', estado: 'PE', cnpj: '15.048.754/0156-25', dataInauguracao: '06/05/2019',
     endereco: 'AV. GOVERNADOR MIGUEL ARRAES DE ALENCAR, 1380 - GALPAO 3 M23 - PONTE DOS CARVALHOS', tipoLoja: 'CD',
     areaTotal: 5700.96, areaVendas: 0, copa: null, salaTi: null, salaVm: null, almox: null, casaMaq: null, subestacao: null, deposito: null,
     sanitFem: null, sanitMasc: null, sanitPne: null, areaTecnica: null,
@@ -1305,7 +1306,7 @@ export const INITIAL_STORES: StoreAreaRecord[] = [
     acSplit: null, acSplitaoSelf: null, acFancoil: null, acVrf: null,
   },
   {
-    id: '1122-itc', numero: '1122', nome: 'ITC - ESCRITORIO', cidade: 'SÃO JOSÉ', estado: 'SC', cnpj: '15.048.754/0122-86',
+    id: '1122-itc', numero: '1122', nome: 'ITC - ESCRITORIO', cidade: 'SÃO JOSÉ', estado: 'SC', cnpj: '15.048.754/0122-86', dataInauguracao: '21/08/2015',
     endereco: 'R SEBASTIAO FURTADO PEREIRA, 60 - SALA 02 - BAIRRO BARREIROS', tipoLoja: 'ESCRITÓRIO',
     areaTotal: 1524.05, areaVendas: 0, copa: null, salaTi: null, salaVm: null, almox: null, casaMaq: null, subestacao: null, deposito: null,
     sanitFem: null, sanitMasc: null, sanitPne: null, areaTecnica: null,
@@ -1314,7 +1315,7 @@ export const INITIAL_STORES: StoreAreaRecord[] = [
     acSplit: null, acSplitaoSelf: null, acFancoil: null, acVrf: null,
   },
   {
-    id: '1122-gabriela', numero: '1122', nome: 'ESPAÇO GABRIELA', cidade: 'SÃO JOSÉ', estado: 'SC', cnpj: '15.048.754/0122-86',
+    id: '1122-gabriela', numero: '1122', nome: 'ESPAÇO GABRIELA', cidade: 'SÃO JOSÉ', estado: 'SC', cnpj: '15.048.754/0122-86', dataInauguracao: '21/08/2015',
     endereco: 'R SEBASTIAO FURTADO PEREIRA, 60 - SALA 02 - BAIRRO BARREIROS', tipoLoja: 'ESCRITÓRIO',
     areaTotal: 1030.45, areaVendas: 0, copa: null, salaTi: null, salaVm: null, almox: null, casaMaq: null, subestacao: null, deposito: null,
     sanitFem: null, sanitMasc: null, sanitPne: null, areaTecnica: null,

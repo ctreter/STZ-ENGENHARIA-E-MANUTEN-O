@@ -4,7 +4,7 @@ import path from 'path';
 import { INITIAL_STORES } from '../data/initialStores';
 import type { StoreAreaRecord, TipoLoja } from '../types/store';
 
-const CURRENT_DATA_VERSION = 7;
+const CURRENT_DATA_VERSION = 10;
 
 interface StoreDatabase {
   dataVersion?: number;
@@ -169,6 +169,7 @@ function sanitizeStorePayload(
     cep: body.cep ? String(body.cep).trim().slice(0, 20) : undefined,
     regiao: body.regiao ? String(body.regiao).trim().slice(0, 60) : undefined,
     cnpj,
+    dataInauguracao: body.dataInauguracao ? String(body.dataInauguracao).trim().slice(0, 20) : undefined,
     tipoLoja,
     gerenteResponsavel: body.gerenteResponsavel ? String(body.gerenteResponsavel).trim().slice(0, 120) : undefined,
     ramal: body.ramal ? String(body.ramal).trim().slice(0, 40) : undefined,

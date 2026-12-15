@@ -76,7 +76,7 @@ export function HomeLauncherView({
   ];
 
   return (
-    <main className="min-h-screen w-full bg-[#151515] text-white flex flex-col items-center justify-center px-4 sm:px-6 py-6 sm:py-10 overflow-x-hidden">
+    <main className="min-h-screen w-full bg-[#151515] text-white flex flex-col items-center justify-center px-4 sm:px-6 pt-[calc(1.5rem+env(safe-area-inset-top))] pb-[calc(4.75rem+env(safe-area-inset-bottom))] md:py-10 overflow-x-hidden">
       <div className="w-full max-w-3xl flex flex-col items-center gap-6 sm:gap-9">
         {/* Logo oficial STZ Engenharia e Manutenção integrada perfeitamente ao fundo preto */}
         <div className="flex items-center justify-center">

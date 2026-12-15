@@ -33,6 +33,7 @@ import {
 } from '../data/acTechnicalGuide.ts';
 import { getStoreFacades } from '../data/storeFacades.ts';
 import { formatCount, getStoreAcTotal, normalizeText } from '../services/storeApi.ts';
+import { MobileBackButton } from './MobileBackButton.tsx';
 import type { StoreAreaRecord } from '../types/store.ts';
 
 interface AirConditioningGuideViewProps {
@@ -388,41 +389,43 @@ export function AirConditioningGuideView({
           aria-labelledby="ac-system-window-title"
         >
           {/* Barra superior slim da janela */}
-          <header className="h-14 bg-white/95 backdrop-blur-sm border-b border-slate-200 px-3 sm:px-6 flex items-center justify-between gap-2 shrink-0">
-            <div className="flex items-center gap-2 min-w-0">
+          <header className="pt-[env(safe-area-inset-top)] bg-white/95 backdrop-blur-sm border-b border-slate-200 shrink-0">
+            <div className="h-14 px-3 sm:px-6 flex items-center justify-between gap-2">
+              <div className="flex items-center gap-2 min-w-0">
+                <button
+                  type="button"
+                  onClick={closeSystemWindow}
+                  aria-label="Voltar para a tela anterior"
+                  className="hidden md:inline-flex items-center gap-1 min-h-[34px] px-2 -ml-1 text-xs font-medium text-slate-500 hover:text-slate-900 hover:bg-slate-100/80 rounded-md transition-colors cursor-pointer shrink-0"
+                >
+                  <ArrowLeft className="w-3.5 h-3.5" />
+                  <span>Voltar</span>
+                </button>
+                <span className="hidden md:inline text-slate-200" aria-hidden="true">|</span>
+                <span className="text-xs sm:text-sm font-bold text-blue-700 truncate">
+                  {selectedSystem.nome}
+                </span>
+              </div>
+
               <button
                 type="button"
-                onClick={closeSystemWindow}
-                aria-label="Voltar para a tela anterior"
-                className="inline-flex items-center gap-1 min-h-[34px] px-2 -ml-1 text-xs font-medium text-slate-500 hover:text-slate-900 hover:bg-slate-100/80 rounded-md transition-colors cursor-pointer shrink-0"
+                onClick={() => {
+                  setEvalSystemId(selectedSystem.id);
+                  setOpenedSystemId(null);
+                  setSubView('avaliacao');
+                }}
+                className="inline-flex items-center gap-1.5 min-h-[38px] px-3 text-xs font-semibold text-white bg-blue-700 hover:bg-blue-800 rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer"
               >
-                <ArrowLeft className="w-3.5 h-3.5" />
-                <span>Voltar</span>
+                <ClipboardCheck className="w-3.5 h-3.5" />
+                <span>Avaliar</span>
               </button>
-              <span className="text-slate-200" aria-hidden="true">|</span>
-              <span className="text-xs sm:text-sm font-bold text-blue-700 truncate">
-                {selectedSystem.nome}
-              </span>
             </div>
-
-            <button
-              type="button"
-              onClick={() => {
-                setEvalSystemId(selectedSystem.id);
-                setOpenedSystemId(null);
-                setSubView('avaliacao');
-              }}
-              className="inline-flex items-center gap-1.5 min-h-[38px] px-3 text-xs font-semibold text-white bg-blue-700 hover:bg-blue-800 rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer"
-            >
-              <ClipboardCheck className="w-3.5 h-3.5" />
-              <span>Avaliar</span>
-            </button>
           </header>
 
           {/* Conteúdo rolável na vertical */}
           <div
             ref={systemScrollRef}
-            className="flex-1 overflow-y-auto overflow-x-hidden"
+            className="flex-1 overflow-y-auto overflow-x-hidden pb-[calc(4.75rem+env(safe-area-inset-bottom))] md:pb-0"
           >
             <div className="max-w-2xl mx-auto w-full px-3 sm:px-6 py-4 sm:py-6 space-y-4">
               {/* Identificação e funcionamento */}
@@ -683,6 +686,11 @@ export function AirConditioningGuideView({
               </section>
             </div>
           </div>
+          <MobileBackButton
+            onClick={closeSystemWindow}
+            ariaLabel="Voltar para a tela anterior"
+            zIndexClass="z-[42]"
+          />
         </div>
       )}
 
