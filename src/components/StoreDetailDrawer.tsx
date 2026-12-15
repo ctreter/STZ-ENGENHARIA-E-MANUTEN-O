@@ -37,7 +37,6 @@ interface StoreDetailDrawerProps {
   store: StoreAreaRecord | null;
   onClose: () => void;
   onEdit: (store: StoreAreaRecord) => void;
-  onDelete: (numero: string) => Promise<void>;
   onAddToCompare: (numero: string) => void;
 }
 
@@ -98,11 +97,8 @@ export function StoreDetailDrawer({
   store,
   onClose,
   onEdit,
-  onDelete,
   onAddToCompare,
 }: StoreDetailDrawerProps) {
-  const [confirmDelete, setConfirmDelete] = useState(false);
-  const [isDeleting, setIsDeleting] = useState(false);
   const [targetWhatsapp, setTargetWhatsapp] = useState('');
   const [includeExtraDetails, setIncludeExtraDetails] = useState(false);
   const [failedImages, setFailedImages] = useState<Record<string, boolean>>({});
@@ -132,7 +128,6 @@ export function StoreDetailDrawer({
 
   useEffect(() => {
     if (!store) return;
-    setConfirmDelete(false);
     setFailedImages({});
     setZoomedPhoto(null);
     setProjectUploadError(null);
@@ -287,16 +282,6 @@ export function StoreDetailDrawer({
       if (target) URL.revokeObjectURL(target.objectUrl);
       return prev.filter((p) => p.id !== id);
     });
-  };
-
-  const handleConfirmDelete = async () => {
-    setIsDeleting(true);
-    try {
-      await onDelete(storeKey);
-      setConfirmDelete(false);
-    } finally {
-      setIsDeleting(false);
-    }
   };
 
   const composedFullAddress = [
@@ -1040,7 +1025,7 @@ export function StoreDetailDrawer({
               </div>
             )}
 
-            {/* Ações secundárias ao final da ficha */}
+            {/* Ação secundária ao final da ficha */}
             <div className="pt-2 pb-6 flex flex-col sm:flex-row gap-2">
               <button
                 type="button"
@@ -1050,38 +1035,6 @@ export function StoreDetailDrawer({
                 <ArrowLeftRight className="w-3.5 h-3.5" />
                 <span>Comparar Unidade</span>
               </button>
-
-              {!confirmDelete ? (
-                <button
-                  type="button"
-                  onClick={() => setConfirmDelete(true)}
-                  className="inline-flex items-center justify-center gap-1.5 min-h-[44px] px-4 text-xs font-semibold text-rose-700 bg-rose-50 hover:bg-rose-100 rounded-lg transition-colors cursor-pointer"
-                >
-                  <Trash2 className="w-3.5 h-3.5" />
-                  <span>Excluir Unidade</span>
-                </button>
-              ) : (
-                <div className="flex-1 flex flex-wrap items-center justify-between gap-2 p-2.5 bg-rose-50 border border-rose-200 rounded-lg">
-                  <span className="text-xs font-semibold text-rose-800">Confirmar exclusão?</span>
-                  <div className="flex items-center gap-2">
-                    <button
-                      type="button"
-                      disabled={isDeleting}
-                      onClick={handleConfirmDelete}
-                      className="min-h-[36px] px-3 text-xs font-semibold text-white bg-rose-700 hover:bg-rose-800 rounded cursor-pointer disabled:opacity-50"
-                    >
-                      {isDeleting ? 'Removendo...' : 'Sim, excluir'}
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => setConfirmDelete(false)}
-                      className="min-h-[36px] px-3 text-xs font-medium text-slate-700 hover:text-slate-900 cursor-pointer"
-                    >
-                      Cancelar
-                    </button>
-                  </div>
-                </div>
-              )}
             </div>
           </section>
         </div>

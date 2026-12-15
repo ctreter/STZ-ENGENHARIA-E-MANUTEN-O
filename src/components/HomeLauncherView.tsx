@@ -2,8 +2,8 @@ import {
   ArrowLeftRight,
   ArrowRight,
   BarChart3,
-  Plus,
   QrCode,
+  RefreshCw,
   Snowflake,
   Table2,
 } from 'lucide-react';
@@ -15,7 +15,7 @@ interface HomeLauncherViewProps {
   stores: StoreAreaRecord[];
   statesCount: number;
   onNavigate: (tab: ActiveTab) => void;
-  onAddStore: () => void;
+  onOpenCadastroSync: () => void;
   onOpenQr: () => void;
 }
 
@@ -23,7 +23,7 @@ export function HomeLauncherView({
   stores,
   statesCount,
   onNavigate,
-  onAddStore,
+  onOpenCadastroSync,
   onOpenQr,
 }: HomeLauncherViewProps) {
   const totalAcEquip = stores.reduce((acc, s) => acc + (getStoreAcTotal(s) ?? 0), 0);
@@ -67,11 +67,11 @@ export function HomeLauncherView({
       onClick: () => onNavigate('comparativo'),
     },
     {
-      id: 'nova',
-      label: 'Nova Unidade',
-      sublabel: 'Cadastrar nova loja',
-      icon: <Plus className="w-4 h-4 text-orange-500" />,
-      onClick: onAddStore,
+      id: 'atualizarCadastro',
+      label: 'Atualizar Cadastro',
+      sublabel: 'Sincronizar via JoinIn',
+      icon: <RefreshCw className="w-4 h-4 text-orange-500" />,
+      onClick: onOpenCadastroSync,
     },
   ];
 

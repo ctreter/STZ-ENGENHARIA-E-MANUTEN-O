@@ -4,7 +4,7 @@ import path from 'path';
 import { INITIAL_STORES } from '../data/initialStores';
 import type { StoreAreaRecord, TipoLoja } from '../types/store';
 
-const CURRENT_DATA_VERSION = 10;
+const CURRENT_DATA_VERSION = 11;
 
 interface StoreDatabase {
   dataVersion?: number;
@@ -330,6 +330,211 @@ export function createApiApp(): Express {
     } catch (error) {
       console.error('Error resetting stores:', error);
       res.status(500).json({ error: 'Erro ao restaurar base original.' });
+    }
+  });
+
+  const ALLOWED_SYNC_HOSTS = new Set([
+    'redirect.joinin.com.br',
+    'joinin.stz.com.br',
+    'docs.google.com',
+    'sheets.googleapis.com',
+  ]);
+
+  function parseAllowedHttpsUrl(rawUrl: string): URL | null {
+    try {
+      const parsed = new URL(rawUrl.trim());
+      if (parsed.protocol !== 'https:') return null;
+      if (parsed.username || parsed.password) return null;
+      if (!ALLOWED_SYNC_HOSTS.has(parsed.hostname.toLowerCase())) return null;
+      return parsed;
+    } catch {
+      return null;
+    }
+  }
+
+  function rewriteGoogleSheetCsvUrl(urlObj: URL): string {
+    if (urlObj.hostname.toLowerCase() !== 'docs.google.com') {
+      return urlObj.toString();
+    }
+    const match = urlObj.pathname.match(/\/spreadsheets\/d\/([a-zA-Z0-9_-]+)/);
+    if (!match) return urlObj.toString();
+    const gid = urlObj.searchParams.get('gid');
+    const exportUrl = new URL(`https://docs.google.com/spreadsheets/d/${match[1]}/export`);
+    exportUrl.searchParams.set('format', 'csv');
+    if (gid && /^\d+$/.test(gid)) {
+      exportUrl.searchParams.set('gid', gid);
+    }
+    return exportUrl.toString();
+  }
+
+  app.post('/api/stores/fetch-cadastro-link', async (req, res) => {
+    try {
+      const rawUrl = String((req.body as { url?: unknown })?.url ?? '');
+      const initialUrl = parseAllowedHttpsUrl(rawUrl);
+      if (!initialUrl) {
+        res.status(400).json({
+          ok: false,
+          error: 'Link inválido. Utilize apenas o link oficial do JoinIn ou Google Sheets (HTTPS).',
+        });
+        return;
+      }
+
+      let currentUrl = rewriteGoogleSheetCsvUrl(initialUrl);
+      let finalRes: globalThis.Response | null = null;
+
+      for (let hop = 0; hop < 5; hop++) {
+        const controller = new AbortController();
+        const timeout = setTimeout(() => controller.abort(), 10000);
+        try {
+          const upstream = await fetch(currentUrl, {
+            method: 'GET',
+            redirect: 'manual',
+            signal: controller.signal,
+            headers: {
+              'User-Agent':
+                'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36',
+              Accept: 'text/csv,application/pdf,text/html,application/xhtml+xml;q=0.9,*/*;q=0.8',
+            },
+          });
+
+          if (upstream.status >= 300 && upstream.status < 400) {
+            const loc = upstream.headers.get('location');
+            if (!loc) break;
+            const nextParsed = parseAllowedHttpsUrl(new URL(loc, currentUrl).toString());
+            if (!nextParsed) {
+              res.status(400).json({
+                ok: false,
+                error: 'O redirecionamento do link aponta para um domínio não autorizado.',
+              });
+              return;
+            }
+            currentUrl = rewriteGoogleSheetCsvUrl(nextParsed);
+            continue;
+          }
+
+          finalRes = upstream;
+          break;
+        } finally {
+          clearTimeout(timeout);
+        }
+      }
+
+      if (!finalRes) {
+        res.status(502).json({ ok: false, error: 'Não foi possível concluir o redirecionamento do link.' });
+        return;
+      }
+
+      const contentType = (finalRes.headers.get('content-type') || '').toLowerCase();
+      const buffer = Buffer.from(await finalRes.arrayBuffer());
+      if (buffer.byteLength > 8 * 1024 * 1024) {
+        res.status(413).json({ ok: false, error: 'Arquivo retornado excede o limite de 8 MB.' });
+        return;
+      }
+
+      if (contentType.includes('application/pdf') || buffer.subarray(0, 5).toString('ascii') === '%PDF-') {
+        res.json({
+          ok: true,
+          format: 'pdf',
+          base64: buffer.toString('base64'),
+          resolvedUrl: currentUrl,
+        });
+        return;
+      }
+
+      const textBody = buffer.toString('utf-8');
+      if (
+        contentType.includes('text/csv') ||
+        contentType.includes('text/tab-separated-values') ||
+        (textBody.includes('CNPJ') && textBody.includes('Loja'))
+      ) {
+        res.json({
+          ok: true,
+          format: 'csv',
+          csvText: textBody,
+          resolvedUrl: currentUrl,
+        });
+        return;
+      }
+
+      // JoinIn redireciona para o portal Angular protegido por login corporativo (SSO)
+      const isJoininPortal =
+        currentUrl.includes('joinin.stz.com.br') ||
+        textBody.includes('<ji-app>') ||
+        finalRes.status === 401 ||
+        finalRes.status === 403;
+
+      if (isJoininPortal) {
+        res.json({
+          ok: false,
+          requiresAuth: true,
+          resolvedUrl: currentUrl,
+          message:
+            'O link do JoinIn exige sessão autenticada da intranet corporativa. Abra o link com seu login, exporte o PDF ou CSV da planilha e importe aqui, ou informe o link direto de exportação da planilha.',
+        });
+        return;
+      }
+
+      res.status(422).json({
+        ok: false,
+        resolvedUrl: currentUrl,
+        error: 'O link respondeu, mas não retornou uma tabela PDF ou CSV de cadastro de lojas.',
+      });
+    } catch (error) {
+      console.error('Error fetching cadastro link:', error);
+      res.status(502).json({
+        ok: false,
+        error: 'Falha ao consultar o link informado. Verifique sua conexão ou importe o PDF/CSV exportado.',
+      });
+    }
+  });
+
+  app.post('/api/stores/sync-batch', (req, res) => {
+    try {
+      const incoming = (req.body as { stores?: unknown })?.stores;
+      if (!Array.isArray(incoming) || incoming.length === 0) {
+        res.status(400).json({ error: 'Lista de unidades inválida para sincronização.' });
+        return;
+      }
+
+      const db = ensureDatabase();
+      const existingByKey = new Map(db.stores.map((s) => [getStoreKey(s), s]));
+      const sanitizedList: StoreAreaRecord[] = [];
+      const seenKeys = new Set<string>();
+
+      for (const rawItem of incoming) {
+        if (!rawItem || typeof rawItem !== 'object') continue;
+        const item = rawItem as Record<string, unknown>;
+        const rawKey = String(item.id ?? item.numero ?? '').trim();
+        const existing = existingByKey.get(rawKey);
+        if (existing && item.updatedBy !== 'Sincronização JoinIn') {
+          const key = getStoreKey(existing);
+          if (!seenKeys.has(key)) {
+            seenKeys.add(key);
+            sanitizedList.push(existing);
+          }
+          continue;
+        }
+        const parsed = sanitizeStorePayload(item, existing);
+        if (parsed.error || !parsed.data) {
+          res.status(400).json({ error: parsed.error ?? 'Registro de unidade inválido na importação.' });
+          return;
+        }
+        const key = getStoreKey(parsed.data);
+        if (!seenKeys.has(key)) {
+          seenKeys.add(key);
+          sanitizedList.push(parsed.data);
+        }
+      }
+
+      sanitizedList.sort((a, b) => a.numero.localeCompare(b.numero, 'pt-BR', { numeric: true }));
+      db.stores = sanitizedList;
+      db.lastModified = new Date().toISOString();
+      saveDatabase(db);
+
+      res.json({ stores: db.stores, lastModified: db.lastModified });
+    } catch (error) {
+      console.error('Error syncing batch stores:', error);
+      res.status(500).json({ error: 'Erro ao salvar atualização cadastral em lote.' });
     }
   });
 

@@ -6,51 +6,54 @@ export interface StoresApiResponse {
   lastModified: string;
 }
 
-const LOCAL_STORAGE_KEY = 'stz_stores_local_v10';
-const PREVIOUS_LOCAL_STORAGE_KEY = 'stz_stores_local_v9';
+const LOCAL_STORAGE_KEY = 'stz_stores_local_v11';
+const PREVIOUS_LOCAL_STORAGE_KEY = 'stz_stores_local_v10';
 
 const INITIAL_BY_NUMERO = new Map(
   INITIAL_STORES.map((s) => [s.numero, s]),
 );
 
-const PROJECT_UPDATED_NUMEROS = new Set(['1071', '1090', '1101']);
+const INITIAL_BY_ID = new Map(
+  INITIAL_STORES.map((s) => [s.id ?? s.numero, s]),
+);
+
+const CADASTRO_UPDATED_NUMEROS = new Set(['1058', '1128', '1137', '1174', '1175', '1178', '1182', '1188']);
 
 function hydrateStoresOpeningDates(
   stores: StoreAreaRecord[],
-  refreshUpdatedProjects = false,
+  refreshUpdatedCatalog = false,
 ): StoreAreaRecord[] {
-  return stores.map((store) => {
-    const baseline = INITIAL_BY_NUMERO.get(store.numero);
+  const hydrated = stores.map((store) => {
+    const baseline = INITIAL_BY_ID.get(store.id ?? store.numero) ?? INITIAL_BY_NUMERO.get(store.numero);
     if (!baseline) return store;
 
     let next = store;
     if (!next.dataInauguracao && baseline.dataInauguracao) {
       next = { ...next, dataInauguracao: baseline.dataInauguracao };
     }
-    if (refreshUpdatedProjects && PROJECT_UPDATED_NUMEROS.has(store.numero)) {
+    if (refreshUpdatedCatalog && CADASTRO_UPDATED_NUMEROS.has(store.numero)) {
       next = {
         ...next,
-        areaTotal: baseline.areaTotal,
-        areaVendas: baseline.areaVendas,
-        copa: baseline.copa,
-        salaTi: baseline.salaTi,
-        salaVm: baseline.salaVm,
-        almox: baseline.almox,
-        casaMaq: baseline.casaMaq,
-        deposito: baseline.deposito,
-        sanitFem: baseline.sanitFem,
-        sanitMasc: baseline.sanitMasc,
-        sanitPne: baseline.sanitPne,
-        areaTecnica: baseline.areaTecnica,
-        areaTerreo: baseline.areaTerreo,
-        areaMezanino: baseline.areaMezanino,
-        areaTotalConstruida: baseline.areaTotalConstruida,
-        estacionamento: baseline.estacionamento,
-        estacionamentoObs: baseline.estacionamentoObs,
+        gerenteResponsavel: baseline.gerenteResponsavel,
+        endereco: baseline.endereco,
+        cep: baseline.cep,
       };
     }
     return next;
   });
+
+  if (refreshUpdatedCatalog) {
+    const existingKeys = new Set(hydrated.map((s) => s.id ?? s.numero));
+    for (const baseline of INITIAL_STORES) {
+      const key = baseline.id ?? baseline.numero;
+      if (!existingKeys.has(key)) {
+        hydrated.push({ ...baseline });
+      }
+    }
+    hydrated.sort((a, b) => a.numero.localeCompare(b.numero, 'pt-BR', { numeric: true }));
+  }
+
+  return hydrated;
 }
 
 function isJsonResponse(res: Response): boolean {
@@ -234,6 +237,69 @@ export async function resetStoresBaseline(): Promise<StoresApiResponse> {
   const baseline = getBaselineLocalDb();
   writeLocalDb(baseline);
   return baseline;
+}
+
+export interface FetchCadastroLinkResult {
+  ok: boolean;
+  requiresAuth?: boolean;
+  format?: 'pdf' | 'csv';
+  base64?: string;
+  csvText?: string;
+  resolvedUrl?: string;
+  message?: string;
+  error?: string;
+}
+
+export async function fetchCadastroFromLink(url: string): Promise<FetchCadastroLinkResult> {
+  try {
+    const res = await fetch('/api/stores/fetch-cadastro-link', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ url }),
+    });
+    if (isJsonResponse(res)) {
+      return (await res.json()) as FetchCadastroLinkResult;
+    }
+  } catch {
+    // Backend indisponível
+  }
+  return {
+    ok: false,
+    requiresAuth: true,
+    message:
+      'Não foi possível consultar o link diretamente pelo servidor neste ambiente. Abra o link autenticado no JoinIn e importe o arquivo PDF ou CSV exportado.',
+  };
+}
+
+export async function syncStoresBatch(stores: StoreAreaRecord[]): Promise<StoresApiResponse> {
+  try {
+    const res = await fetch('/api/stores/sync-batch', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ stores }),
+    });
+    if (res.ok && isJsonResponse(res)) {
+      const data = (await res.json()) as StoresApiResponse;
+      writeLocalDb(data);
+      return data;
+    }
+    if (res.status >= 400 && res.status < 500 && res.status !== 404 && isJsonResponse(res)) {
+      const err = await res.json().catch(() => ({}));
+      throw new ApiValidationError(err.error || 'Falha ao salvar atualização em lote.');
+    }
+  } catch (err) {
+    if (err instanceof ApiValidationError) {
+      throw err;
+    }
+  }
+
+  const sorted = [...stores].sort((a, b) => a.numero.localeCompare(b.numero, 'pt-BR', { numeric: true }));
+  const payload: StoresApiResponse = {
+    stores: sorted,
+    lastModified: new Date().toISOString(),
+  };
+  writeLocalDb(payload);
+  return payload;
 }
 
 export function formatArea(val: number | null | undefined, includeUnit = false): string {

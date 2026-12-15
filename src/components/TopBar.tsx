@@ -1,4 +1,4 @@
-import { ArrowLeft, Menu, Plus, QrCode, X } from 'lucide-react';
+import { ArrowLeft, Menu, QrCode, X } from 'lucide-react';
 import { useState } from 'react';
 import type { ActiveTab } from '../types/store.ts';
 import { MobileBackButton } from './MobileBackButton.tsx';
@@ -8,7 +8,6 @@ interface TopBarProps {
   activeTab: ActiveTab;
   onTabChange: (tab: ActiveTab) => void;
   onBack: () => void;
-  onAddStore: () => void;
   onOpenQr: () => void;
 }
 
@@ -20,7 +19,7 @@ const NAV_ITEMS: { id: ActiveTab; label: string }[] = [
   { id: 'comparativo', label: 'Comparativo' },
 ];
 
-export function TopBar({ activeTab, onTabChange, onBack, onAddStore, onOpenQr }: TopBarProps) {
+export function TopBar({ activeTab, onTabChange, onBack, onOpenQr }: TopBarProps) {
   const [menuOpen, setMenuOpen] = useState(false);
   const currentLabel = NAV_ITEMS.find((i) => i.id === activeTab)?.label ?? 'STZ';
 
@@ -115,15 +114,6 @@ export function TopBar({ activeTab, onTabChange, onBack, onAddStore, onOpenQr }:
             className="min-w-[36px] min-h-[36px] inline-flex items-center justify-center rounded-lg text-neutral-300 hover:text-white hover:bg-white/10 transition-colors cursor-pointer shrink-0"
           >
             <QrCode className="w-4 h-4" />
-          </button>
-          <button
-            type="button"
-            onClick={onAddStore}
-            className="inline-flex items-center justify-center gap-1.5 px-2.5 sm:px-3.5 min-h-[38px] text-xs sm:text-sm font-semibold text-white bg-orange-600 hover:bg-orange-500 active:bg-orange-700 rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-500"
-          >
-            <Plus className="w-4 h-4 shrink-0" />
-            <span className="sm:hidden">Nova</span>
-            <span className="hidden sm:inline">Nova Unidade</span>
           </button>
 
           <button

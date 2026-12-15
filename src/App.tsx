@@ -1,6 +1,7 @@
 import { RotateCcw } from 'lucide-react';
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { AirConditioningGuideView } from './components/AirConditioningGuideView.tsx';
+import { CadastroSyncModal } from './components/CadastroSyncModal.tsx';
 import { FilterToolbar } from './components/FilterToolbar.tsx';
 import { HomeLauncherView } from './components/HomeLauncherView.tsx';
 import { IndicatorsAnalyticsView } from './components/IndicatorsAnalyticsView.tsx';
@@ -16,8 +17,6 @@ import { TopBar } from './components/TopBar.tsx';
 import { INITIAL_STORES } from './data/initialStores.ts';
 import { hasStoreCatalogProject } from './data/storeProjects.ts';
 import {
-  createStore,
-  deleteStore,
   exportStoresToCsv,
   fetchStores,
   getOpeningDateTimestamp,
@@ -26,6 +25,7 @@ import {
   getStoreKey,
   normalizeText,
   resetStoresBaseline,
+  syncStoresBatch,
   updateStore,
 } from './services/storeApi.ts';
 import type {
@@ -60,6 +60,7 @@ export default function App() {
 
   const [selectedStore, setSelectedStore] = useState<StoreAreaRecord | null>(null);
   const [formOpen, setFormOpen] = useState(false);
+  const [syncModalOpen, setSyncModalOpen] = useState(false);
   const [qrOpen, setQrOpen] = useState(false);
   const [editingStore, setEditingStore] = useState<StoreAreaRecord | null>(null);
   const [compareIds, setCompareIds] = useState<string[]>(['1085', '1029', '1180']);
@@ -309,48 +310,36 @@ export default function App() {
     }
   };
 
-  const handleOpenAdd = () => {
-    setEditingStore(null);
-    setFormOpen(true);
-  };
-
   const handleOpenEdit = (store: StoreAreaRecord) => {
     setEditingStore(store);
     setFormOpen(true);
   };
 
   const handleSaveStore = async (payload: StoreAreaRecord, isEdit: boolean) => {
-    if (isEdit) {
-      const key = getStoreKey(payload);
-      const res = await updateStore(key, payload);
-      const savedKey = getStoreKey(res.store);
-      setStores((prev) =>
-        prev.map((item) => (getStoreKey(item) === savedKey ? res.store : item)),
-      );
-      setLastModified(res.lastModified);
-      if (selectedStore && getStoreKey(selectedStore) === savedKey) {
-        setSelectedStore(res.store);
-      }
-      setFeedbackMessage(`Unidade ${res.store.numero} (${res.store.nome}) atualizada.`);
-    } else {
-      const res = await createStore(payload);
-      setStores((prev) =>
-        [...prev, res.store].sort((a, b) =>
-          a.numero.localeCompare(b.numero, 'pt-BR', { numeric: true }),
-        ),
-      );
-      setLastModified(res.lastModified);
-      setFeedbackMessage(`Unidade ${res.store.numero} (${res.store.nome}) cadastrada.`);
+    if (!isEdit) return;
+    const key = getStoreKey(payload);
+    const res = await updateStore(key, payload);
+    const savedKey = getStoreKey(res.store);
+    setStores((prev) =>
+      prev.map((item) => (getStoreKey(item) === savedKey ? res.store : item)),
+    );
+    setLastModified(res.lastModified);
+    if (selectedStore && getStoreKey(selectedStore) === savedKey) {
+      setSelectedStore(res.store);
     }
+    setFeedbackMessage(`Unidade ${res.store.numero} (${res.store.nome}) atualizada.`);
   };
 
-  const handleDeleteStore = async (storeKey: string) => {
-    const res = await deleteStore(storeKey);
-    setStores((prev) => prev.filter((s) => getStoreKey(s) !== storeKey));
+  const handleApplyCadastroSync = async (
+    nextStores: StoreAreaRecord[],
+    summary: { created: number; updated: number },
+  ) => {
+    const res = await syncStoresBatch(nextStores);
+    setStores(res.stores);
     setLastModified(res.lastModified);
-    setSelectedStore(null);
-    setCompareIds((prev) => prev.filter((id) => id !== storeKey));
-    setFeedbackMessage(`Unidade ${storeKey} removida da base.`);
+    setFeedbackMessage(
+      `Cadastro atualizado: ${summary.updated} loja(s) atualizada(s) e ${summary.created} nova(s) cadastrada(s).`,
+    );
   };
 
   const handleResetBaseline = async () => {
@@ -375,22 +364,35 @@ export default function App() {
   if (activeTab === 'inicio') {
     return (
       <>
+        {feedbackMessage && (
+          <div
+            role="status"
+            className="fixed top-4 left-1/2 -translate-x-1/2 z-40 px-4 py-2.5 bg-emerald-950/95 border border-emerald-500/40 rounded-lg text-xs font-medium text-emerald-100 shadow-lg flex items-center gap-3 max-w-[92vw]"
+          >
+            <span>{feedbackMessage}</span>
+            <button
+              type="button"
+              onClick={() => setFeedbackMessage(null)}
+              className="text-emerald-300 hover:text-white font-semibold cursor-pointer shrink-0"
+            >
+              Fechar
+            </button>
+          </div>
+        )}
+
         <HomeLauncherView
           stores={stores}
           statesCount={availableStates.length}
           onNavigate={navigateToTab}
-          onAddStore={handleOpenAdd}
+          onOpenCadastroSync={() => setSyncModalOpen(true)}
           onOpenQr={() => setQrOpen(true)}
         />
 
-        <StoreFormModal
-          isOpen={formOpen}
-          editingStore={editingStore}
-          onClose={() => {
-            setFormOpen(false);
-            setEditingStore(null);
-          }}
-          onSubmit={handleSaveStore}
+        <CadastroSyncModal
+          isOpen={syncModalOpen}
+          stores={stores}
+          onClose={() => setSyncModalOpen(false)}
+          onApplySync={handleApplyCadastroSync}
         />
 
         <MobileQrModal isOpen={qrOpen} onClose={() => setQrOpen(false)} />
@@ -399,7 +401,7 @@ export default function App() {
           filePrefix="stz-inicio"
           titleLabel="STZ Manutenção — Tela Inicial"
           backgroundColor="#151515"
-          hidden={formOpen || qrOpen}
+          hidden={syncModalOpen || qrOpen}
         />
 
         <OfflineIndicator />
@@ -413,7 +415,6 @@ export default function App() {
         activeTab={activeTab}
         onTabChange={navigateToTab}
         onBack={handleGoBack}
-        onAddStore={handleOpenAdd}
         onOpenQr={() => setQrOpen(true)}
       />
 
@@ -570,7 +571,6 @@ export default function App() {
           handleCloseStoreWindow();
           handleOpenEdit(store);
         }}
-        onDelete={handleDeleteStore}
         onAddToCompare={handleAddToCompare}
       />
 

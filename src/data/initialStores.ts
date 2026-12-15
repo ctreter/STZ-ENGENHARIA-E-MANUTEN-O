@@ -225,7 +225,7 @@ export const INITIAL_STORES: StoreAreaRecord[] = [
   {
     id: '1058', numero: '1058', nome: 'MS - DOURADOS - AV. CENTER', cidade: 'DOURADOS', estado: 'MS', cnpj: '15.048.754/0058-24', dataInauguracao: '01/12/2006',
     endereco: 'AV. MARCELINO PIRES, 3.600 SHOPPING AVENIDA CENTER LOJAS A4/A3A - PISO TERREO BAIRRO: CABECEIRA ALEGRE', bairro: 'Cabeceira Alegre', cep: '79830-903', regiao: 'CENTRO SUL', tipoLoja: 'SHOPPING',
-    gerenteResponsavel: 'Dayana Maria Santos De Oliveira', ramal: '105801 | 105802', telComerciais: '(067) 98105-4637 / (067) 98105-4625', regionalResponsavel: 'Pablo Leite',
+    gerenteResponsavel: 'Dayana Marla Santos De Oliveira', ramal: '105801 | 105802', telComerciais: '(067) 98105-4637 / (067) 98105-4625', regionalResponsavel: 'Pablo Leite',
     abreDom: 'SIM', horarioSemana: '10:00 - 22:00', horarioSabado: '10:00 - 22:00', horarioDomingo: '13:00 - 20:00',
     areaTotal: 1040.74, areaVendas: 944.90, copa: 13.34, salaTi: 2.54, salaVm: null, almox: null, casaMaq: null, subestacao: null, deposito: 30.38,
     sanitFem: null, sanitMasc: null, sanitPne: null, areaTecnica: 46.26,
@@ -697,7 +697,7 @@ export const INITIAL_STORES: StoreAreaRecord[] = [
   {
     id: '1128', numero: '1128', nome: 'PA - PARAUAPEBAS - PARTAGE', cidade: 'PARAUAPEBAS', estado: 'PA', cnpj: '15.048.754/0128-71', dataInauguracao: '22/11/2016',
     endereco: 'Rod. PA 275. S/N, Km 61,6, quadra comercial lote 01A, Núcleo Residencial e de Serviços Carajás, PARTAGE SHOPPING PARAUAPEBAS', bairro: 'Núcleo Residencial e de Serviços Carajás', cep: '68515-000', regiao: 'NORTE 2', tipoLoja: 'SHOPPING',
-    gerenteResponsavel: 'Vitor Soltrom Nascimento Da Silva', ramal: '112801 | 112802', telComerciais: '(094) 98130-0027 / (094) 98131-0025', regionalResponsavel: 'Thysiana Reis',
+    gerenteResponsavel: 'Vitor Solrrom Nascimento Da Silva', ramal: '112801 | 112802', telComerciais: '(094) 98130-0027 / (094) 98131-0025', regionalResponsavel: 'Thysiana Reis',
     abreDom: 'SIM', horarioSemana: '10:00 - 22:00', horarioSabado: '10:00 - 22:00', horarioDomingo: '12:00 - 21:00',
     areaTotal: 1375.71, areaVendas: 1194.63, copa: 22.38, salaTi: 5.13, salaVm: null, almox: null, casaMaq: 29.09, subestacao: 27.15, deposito: 37.62,
     sanitFem: null, sanitMasc: null, sanitPne: null, areaTecnica: 121.37,
@@ -784,7 +784,7 @@ export const INITIAL_STORES: StoreAreaRecord[] = [
   },
   {
     id: '1137', numero: '1137', nome: 'PR - CURITIBA - JOCKEY', cidade: 'CURITIBA', estado: 'PR', cnpj: '15.048.754/0137-62', dataInauguracao: '06/06/2019',
-    endereco: 'AVENIDA VICTOR FERREIRA DO AMARAL, 2633 SL 1048/1049 ANCORA 08 PISO TÉR. JOCKEY PLAZA SHOP, TARUMÃ, CURITIBA, PR', bairro: 'Tarumã', cep: '87502-000', regiao: 'SUL 2', tipoLoja: 'SHOPPING',
+    endereco: 'AVENIDA VICTOR FERREIRA DO AMARAL, 2633 SL 1048/1049 ANCORA 08 PISO TÉR. JOCKEY PLAZA SHOP, TARUMÃ, CURITIBA, PR - CEP: 82810350', bairro: 'Tarumã', cep: '82810-350', regiao: 'SUL 2', tipoLoja: 'SHOPPING',
     gerenteResponsavel: 'Ariadna De Oliveira Rocha', ramal: '113701 | 113702', telComerciais: '(041) 99862-0238 / (041) 99509-3467', regionalResponsavel: 'Ricardo Prado',
     abreDom: 'SIM', horarioSemana: '10:00 - 22:00', horarioSabado: '10:00 - 22:00', horarioDomingo: '14:00 - 20:00',
     areaTotal: 1493.47, areaVendas: 1272.95, copa: 21.34, salaTi: 8.74, salaVm: 7.53, almox: 8.74, casaMaq: 22.71, subestacao: null, deposito: 74.34,
@@ -1136,7 +1136,7 @@ export const INITIAL_STORES: StoreAreaRecord[] = [
   {
     id: '1174', numero: '1174', nome: 'NORTH SHP FORTALEZA', cidade: 'FORTALEZA', estado: 'CE', cnpj: '15.048.754/0174-07', dataInauguracao: '26/11/2020',
     endereco: 'AV. BEZERRA DE MENEZES, 2450 - LOJA 660/660A, LOJA 651A, LOJA 820/820A', bairro: 'Parquelândia', cep: '60325-001', regiao: 'NORDESTE 2', tipoLoja: 'SHOPPING',
-    gerenteResponsavel: 'Ismael Marques De Lima', ramal: '117401 | 117402', telComerciais: '(085) 99601-6499 / (085) 99698-0375', regionalResponsavel: 'Adalto da Silva',
+    ramal: '117401 | 117402', telComerciais: '(085) 99601-6499 / (085) 99698-0375', regionalResponsavel: 'Adalto da Silva',
     abreDom: 'SIM', horarioSemana: '10:00 - 22:00', horarioSabado: '10:00 - 22:00', horarioDomingo: '13:00 - 21:00',
     areaTotal: 1187.68, areaVendas: 1003.42, copa: 29.07, salaTi: 4.93, salaVm: 5.26, almox: 5.49, casaMaq: 25.59, subestacao: null, deposito: 40.73,
     sanitFem: null, sanitMasc: null, sanitPne: null, areaTecnica: 111.07,
@@ -1147,7 +1147,7 @@ export const INITIAL_STORES: StoreAreaRecord[] = [
   {
     id: '1175', numero: '1175', nome: 'RIO MAR FORTALEZA', cidade: 'FORTALEZA', estado: 'CE', cnpj: '15.048.754/0175-98', dataInauguracao: '12/12/2020',
     endereco: 'R. DESEMBARGADOR LAURO NOGUEIRA, 1500 - B. PAPICU - PA LOJA 1011/1012-L1 LOJA 1013-L1', bairro: 'Papicu', cep: '60176-065', regiao: 'NORDESTE 2', tipoLoja: 'SHOPPING',
-    gerenteResponsavel: 'Ana Nadja Holanda Dos Santos', ramal: '117501 | 117502', telComerciais: '(085) 99600-0533 / (085) 99698-0036', regionalResponsavel: 'Adalto da Silva',
+    gerenteResponsavel: 'Ismael Marques De Lima', ramal: '117501 | 117502', telComerciais: '(085) 99600-0533 / (085) 99698-0036', regionalResponsavel: 'Adalto da Silva',
     abreDom: 'SIM', horarioSemana: '10:00 - 22:00', horarioSabado: '10:00 - 22:00', horarioDomingo: '13:00 - 21:00',
     areaTotal: 1529.90, areaVendas: 1297.71, copa: 17.19, salaTi: 4.09, salaVm: 4.35, almox: 4.35, casaMaq: 48.72, subestacao: null, deposito: 53.80,
     sanitFem: null, sanitMasc: null, sanitPne: null, areaTecnica: 132.50,
@@ -1158,7 +1158,7 @@ export const INITIAL_STORES: StoreAreaRecord[] = [
   {
     id: '1178', numero: '1178', nome: 'IGUATEMI - FORTALEZA', cidade: 'FORTALEZA', estado: 'CE', cnpj: '15.048.754/0178-30', dataInauguracao: '17/12/2019',
     endereco: 'Av. Washington Soares, 85 - Edson Queiroz, Fortaleza - Piso inferior - L1', bairro: 'Edson Queiroz', cep: '60810-350', regiao: 'NORDESTE 2', tipoLoja: 'SHOPPING',
-    gerenteResponsavel: 'Felipe Rodrigues Santos', ramal: '117801 | 117802', telComerciais: '(085) 99993-0727 / (085) 99993-0748', regionalResponsavel: 'Adalto da Silva',
+    gerenteResponsavel: 'Ana Nadja Holanda Dos Santos', ramal: '117801 | 117802', telComerciais: '(085) 99993-0727 / (085) 99993-0748', regionalResponsavel: 'Adalto da Silva',
     abreDom: 'SIM', horarioSemana: '10:00 - 22:00', horarioSabado: '10:00 - 22:00', horarioDomingo: '13:00 - 21:00',
     areaTotal: 1301.11, areaVendas: 1199.66, copa: 22.95, salaTi: 4.18, salaVm: 5.48, almox: 6.29, casaMaq: null, subestacao: null, deposito: 35.49,
     sanitFem: null, sanitMasc: null, sanitPne: null, areaTecnica: 74.39,
@@ -1179,7 +1179,7 @@ export const INITIAL_STORES: StoreAreaRecord[] = [
   },
   {
     id: '1182', numero: '1182', nome: 'AV CENTRAL', cidade: 'BALNEÁRIO CAMBORIÚ', estado: 'SC', cnpj: '15.048.754/0182-17', dataInauguracao: '07/04/2021',
-    endereco: 'Av. Central, 170 - Centro, Balneário Camboriú - SC', bairro: 'Centro', cep: '88330-666', regiao: 'SUL 1', tipoLoja: 'RUA',
+    endereco: 'Av. Central, 170 - Centro, Balneário Camboriú - SC, 88330-666', bairro: 'Centro', cep: '88330-666', regiao: 'SUL 1', tipoLoja: 'RUA',
     gerenteResponsavel: 'Dario Jose De Sousa Campos', ramal: '118201 | 118202', telComerciais: '(047) 99620-1413 / (047) 99613-5602', regionalResponsavel: 'Júlia Ribeiro',
     abreDom: 'SIM', horarioSemana: '09:00 - 22:00', horarioSabado: '09:00 - 22:00', horarioDomingo: '11:00 - 21:00',
     areaTotal: 1686.93, areaVendas: 1269.42, copa: 24.74, salaTi: 9.09, salaVm: 4.14, almox: 4.05, casaMaq: 28.64, subestacao: 21.87, deposito: 141.23,
@@ -1212,7 +1212,7 @@ export const INITIAL_STORES: StoreAreaRecord[] = [
   },
   {
     id: '1188', numero: '1188', nome: 'SH. LAPA', cidade: 'SALVADOR', estado: 'BA', cnpj: '15.048.754/0188-02',
-    endereco: 'Rua Portão da Piedade, 155 - Piedade, Salvador - BA', bairro: 'Piedade', cep: '40070-900', regiao: 'NORDESTE 1', tipoLoja: 'SHOPPING',
+    endereco: 'Rua Portão da Piedade, 155 - Piedade, Salvador - BA, CEP: 40070-900', bairro: 'Piedade', cep: '40070-900', regiao: 'NORDESTE 1', tipoLoja: 'SHOPPING',
     gerenteResponsavel: 'David Raphael Da Silva', ramal: '118801 | 118802', telComerciais: '(071) 99418-0049 / (071) 99418-0062', regionalResponsavel: 'Adeildes Ferreira',
     abreDom: 'NÃO', horarioSemana: '10:00 - 22:00', horarioSabado: '10:00 - 22:00', horarioDomingo: 'Fechado',
     areaTotal: 1693.58, areaVendas: 948.87, copa: 12.06, salaTi: 3.99, salaVm: 4.99, almox: 8.03, casaMaq: 54.49, subestacao: null, deposito: 15.77,
@@ -1264,6 +1264,18 @@ export const INITIAL_STORES: StoreAreaRecord[] = [
     areaTerreo: 653.76, areaMezanino: null, area1Pav: 599.10, area2Pav: 253.95, areaTotalConstruida: 1506.81,
     estacionamento: null, escadaRolante: 'SIM', escada: 'SIM', elevador: 'SIM', plataformaPne: '-',
     acSplit: 18, acSplitaoSelf: null, acFancoil: null, acVrf: null,
+  },
+  {
+    id: '1193', numero: '1193', nome: 'RN - NATAL - SH', cidade: 'NATAL', estado: 'RN', cnpj: '15.048.754/0193-70',
+    endereco: 'Av. Nevaldo Rocha, 3775 - Tirol, Natal - RN', bairro: 'Tirol', cep: '59064-900', regiao: 'NORDESTE 2', tipoLoja: 'SHOPPING',
+    gerenteResponsavel: 'Jamilson Viana Lima', ramal: '119301 | 119302', telComerciais: '(084) 99972-0194 / (084) 99902-1892', regionalResponsavel: 'Adalto da Silva',
+    abreDom: 'SIM', horarioSemana: '10:00 - 22:00', horarioSabado: '10:00 - 22:00', horarioDomingo: '12:00 - 21:00',
+    areaTotal: 0, areaVendas: 0, copa: null, salaTi: null, salaVm: null, almox: null, casaMaq: null, subestacao: null, deposito: null,
+    sanitFem: null, sanitMasc: null, sanitPne: null, areaTecnica: null,
+    areaTerreo: null, areaMezanino: null, area1Pav: null, area2Pav: null, areaTotalConstruida: null,
+    estacionamento: null, escadaRolante: '-', escada: '-', elevador: '-', plataformaPne: '-',
+    acSplit: null, acSplitaoSelf: null, acFancoil: null, acVrf: null,
+    observacoes: 'Unidade incluída via cadastro atualizado (áreas técnicas pendentes de medição)',
   },
   {
     id: '1194', numero: '1194', nome: 'AL - MACEIÓ - SH', cidade: 'MACEIÓ', estado: 'AL', cnpj: '15.048.754/0194-50',
