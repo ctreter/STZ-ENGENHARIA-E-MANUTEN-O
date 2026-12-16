@@ -1,4 +1,4 @@
-import { ChevronDown, ChevronUp, Download, RotateCcw, Search, SlidersHorizontal, X } from 'lucide-react';
+import { ChevronDown, ChevronUp, Download, RefreshCw, RotateCcw, Search, SlidersHorizontal, X } from 'lucide-react';
 import { useState } from 'react';
 import type { ColumnGroupKey, FilterState, QuickInfraFilter, TipoLoja } from '../types/store.ts';
 
@@ -9,6 +9,7 @@ interface FilterToolbarProps {
   columnGroup: ColumnGroupKey;
   onColumnGroupChange: (group: ColumnGroupKey) => void;
   onExportCsv: () => void;
+  onOpenCadastroSync?: () => void;
   onResetFilters: () => void;
 }
 
@@ -47,6 +48,7 @@ export function FilterToolbar({
   columnGroup,
   onColumnGroupChange,
   onExportCsv,
+  onOpenCadastroSync,
   onResetFilters,
 }: FilterToolbarProps) {
   const [expanded, setExpanded] = useState(false);
@@ -117,6 +119,19 @@ export function FilterToolbar({
           <Download className="w-3.5 h-3.5" />
           <span className="hidden sm:inline">CSV</span>
         </button>
+
+        {onOpenCadastroSync && (
+          <button
+            type="button"
+            onClick={onOpenCadastroSync}
+            title="Atualizar cadastro das lojas"
+            aria-label="Atualizar lojas"
+            className="inline-flex items-center justify-center gap-1.5 h-10 px-2.5 sm:px-3 text-xs font-medium text-slate-500 hover:text-slate-800 bg-white border border-slate-200 hover:border-slate-300 rounded-md transition-colors shrink-0 cursor-pointer"
+          >
+            <RefreshCw className="w-3.5 h-3.5" />
+            <span className="hidden sm:inline">Atualizar Lojas</span>
+          </button>
+        )}
       </div>
 
       {/* Painel retrátil de filtros avançados */}

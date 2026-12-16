@@ -384,15 +384,7 @@ export default function App() {
           stores={stores}
           statesCount={availableStates.length}
           onNavigate={navigateToTab}
-          onOpenCadastroSync={() => setSyncModalOpen(true)}
           onOpenQr={() => setQrOpen(true)}
-        />
-
-        <CadastroSyncModal
-          isOpen={syncModalOpen}
-          stores={stores}
-          onClose={() => setSyncModalOpen(false)}
-          onApplySync={handleApplyCadastroSync}
         />
 
         <MobileQrModal isOpen={qrOpen} onClose={() => setQrOpen(false)} />
@@ -401,7 +393,7 @@ export default function App() {
           filePrefix="stz-inicio"
           titleLabel="STZ Manutenção — Tela Inicial"
           backgroundColor="#151515"
-          hidden={syncModalOpen || qrOpen}
+          hidden={qrOpen}
         />
 
         <OfflineIndicator />
@@ -480,6 +472,7 @@ export default function App() {
                   columnGroup={columnGroup}
                   onColumnGroupChange={setColumnGroup}
                   onExportCsv={() => exportStoresToCsv(filteredAndSortedStores)}
+                  onOpenCadastroSync={() => setSyncModalOpen(true)}
                   onResetFilters={() => setFilters(DEFAULT_FILTERS)}
                 />
 
@@ -584,6 +577,13 @@ export default function App() {
         onSubmit={handleSaveStore}
       />
 
+      <CadastroSyncModal
+        isOpen={syncModalOpen}
+        stores={stores}
+        onClose={() => setSyncModalOpen(false)}
+        onApplySync={handleApplyCadastroSync}
+      />
+
       <MobileQrModal isOpen={qrOpen} onClose={() => setQrOpen(false)} />
 
       <MobileScreenshotButton
@@ -594,7 +594,7 @@ export default function App() {
             : 'STZ Manutenção — Print da Tela'
         }
         backgroundColor="#f8fafc"
-        hidden={formOpen || qrOpen}
+        hidden={formOpen || syncModalOpen || qrOpen}
       />
 
       <OfflineIndicator />

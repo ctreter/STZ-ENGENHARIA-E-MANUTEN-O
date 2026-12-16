@@ -3,7 +3,6 @@ import {
   ArrowRight,
   BarChart3,
   QrCode,
-  RefreshCw,
   Snowflake,
   Table2,
 } from 'lucide-react';
@@ -15,7 +14,6 @@ interface HomeLauncherViewProps {
   stores: StoreAreaRecord[];
   statesCount: number;
   onNavigate: (tab: ActiveTab) => void;
-  onOpenCadastroSync: () => void;
   onOpenQr: () => void;
 }
 
@@ -23,7 +21,6 @@ export function HomeLauncherView({
   stores,
   statesCount,
   onNavigate,
-  onOpenCadastroSync,
   onOpenQr,
 }: HomeLauncherViewProps) {
   const totalAcEquip = stores.reduce((acc, s) => acc + (getStoreAcTotal(s) ?? 0), 0);
@@ -66,13 +63,6 @@ export function HomeLauncherView({
       icon: <ArrowLeftRight className="w-4 h-4 text-orange-500" />,
       onClick: () => onNavigate('comparativo'),
     },
-    {
-      id: 'atualizarCadastro',
-      label: 'Atualizar Cadastro',
-      sublabel: 'Sincronizar via JoinIn',
-      icon: <RefreshCw className="w-4 h-4 text-orange-500" />,
-      onClick: onOpenCadastroSync,
-    },
   ];
 
   return (
@@ -90,7 +80,7 @@ export function HomeLauncherView({
         {/* Botões de acesso rápido ao menu do aplicativo */}
         <nav
           aria-label="Acesso rápido ao menu"
-          className="w-full grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5 sm:gap-3"
+          className="w-full grid grid-cols-1 sm:grid-cols-2 gap-2.5 sm:gap-3"
         >
           {quickButtons.map((btn) => (
             <button

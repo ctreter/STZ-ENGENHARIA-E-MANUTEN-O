@@ -118,6 +118,25 @@ export const STORE_PROJECTS: Record<string, StoreProjectDocument[]> = {
         'Área Total Construída 1.831,27 m² · Área Vendas 1.620,96 m² (Resp.: Gabriela Savi)',
     },
   ],
+  '1029': [
+    {
+      id: 'proj-1029-1',
+      storeNumero: '1029',
+      titulo: 'Planta de Layout — Térreo, 1º e 2º Pavimentos',
+      assunto: 'Layout Térreo, 1º e 2º Pavimentos e Capacidade',
+      prancha: 'Única',
+      revisao: '—',
+      dataPrancha: '—',
+      pavimentos:
+        'Térreo (807,60 m² no carimbo), 1º Pavto (580,80 m²) e 2º Pavto (636,30 m²)',
+      escala: '1:100',
+      pdfUrl: '/assets/aistudio/stz_1029_70031cd1.pdf',
+      previewImageUrl: '/assets/projetos/1029_p1.jpg',
+      fileName: 'STZ_1029_Campo_Grande_14_de_Julho_Layout_3_Pavimentos.pdf',
+      observacao:
+        'Rua 14 de Julho, Nº 2.085 (Campo Grande/MS) · Área de Venda 1.874,20 m² · Capacidade Total 51.862 pares · Copa 17,26 m², T.I. 9,42 m², W.C. Masc. 11,37 m², W.C. Fem. 11,37 m²',
+    },
+  ],
   '1030': [
     {
       id: 'proj-1030-1',
@@ -338,6 +357,59 @@ export const STORE_PROJECTS: Record<string, StoreProjectDocument[]> = {
       fileName: 'STZ_1058_Dourados_Av_Center_Planta_Baixa.pdf',
       observacao:
         'Shopping Avenida Center · Depósito 30,38 m², Copa 13,34 m², T.I. 2,54 m² (Resp.: Gabriela Savi)',
+    },
+  ],
+  '1060': [
+    {
+      id: 'proj-1060-1',
+      storeNumero: '1060',
+      titulo: 'Planta Térreo — Layout',
+      assunto: 'Arquitetura | Planta Térreo Layout',
+      prancha: 'ARQ 01.04',
+      revisao: 'Revisão 10',
+      dataPrancha: '17/02/2015',
+      pavimentos: 'Térreo (880,00 m²)',
+      escala: '1:50',
+      pdfUrl: '/assets/aistudio/stz_1060_690468de.pdf',
+      previewImageUrl: '/assets/projetos/1060_p1.jpg',
+      fileName: 'STZ_1060_Cuiaba_3_Americas_ARQ_01_04_Terreo_Rev10.pdf',
+      observacao:
+        'Shopping Três Américas (Av. Brasília, 146 · Sala 101 · Bloco A · Cuiabá/MT) · Área de Devolução 36,57 m², Copa/Armários 9,07 m², T.I. 4,19 m² · A+C Arquitetura (Resp.: Gabrielle)',
+    },
+  ],
+  '1062': [
+    {
+      id: 'proj-1062-1',
+      storeNumero: '1062',
+      titulo: 'Layout Térreo — Arquitetônico',
+      assunto: 'Planta Baixa | Layout Térreo',
+      prancha: 'AR02',
+      revisao: 'Rev.00',
+      dataPrancha: '20/12/2019',
+      pavimentos:
+        'Térreo (1.163,89 m² no quadro · Mezanino + Área Técnica 228,50 + 76,54 m² · Total 1.468,93 m²)',
+      escala: '1:50',
+      pdfUrl: '/assets/aistudio/stz_1062__Terreo_28f3d6a9.pdf',
+      previewImageUrl: '/assets/projetos/1062_terreo_p1.jpg',
+      fileName: 'STZ_1062_Caceres_AR02_Layout_Terreo_Rev00.pdf',
+      observacao:
+        'Av. Sete de Setembro, 282 (Cáceres/MT) · Salão de Vendas 1.113,49 m², Pátio Externo 130,2 m², Sanit. PNE Fem. 3,02 m² / Masc. 3,00 m² · Upper Design (Arq. Patrícia Hoff)',
+    },
+    {
+      id: 'proj-1062-2',
+      storeNumero: '1062',
+      titulo: 'Layout e Executivo Mezanino e Área Técnica',
+      assunto: 'Planta Baixa | Layout, Executivo Mezanino e Área Técnica',
+      prancha: 'AR03',
+      revisao: 'Rev.01',
+      dataPrancha: '15/01/2020',
+      pavimentos: 'Mezanino (228,50 m²) e Área Técnica (76,54 m²)',
+      escala: '1:50 / 1:100',
+      pdfUrl: '/assets/aistudio/stz_1062__Mezanino_92d5f126.pdf',
+      previewImageUrl: '/assets/projetos/1062_mezanino_p1.jpg',
+      fileName: 'STZ_1062_Caceres_AR03_Mezanino_Area_Tecnica_Rev01.pdf',
+      observacao:
+        'Depósito 101,40 m², Casa de Máq. 24,23 m², Copa 22,82 m², Sanit. Fem. 13,85 m² / Masc. 13,39 m², Sala VM 9,69 m², Sala T.I. 7,52 m², Almox. 6,16 m², Área Técnica 26,57 m², Reservatórios 47,81 m² · Upper Design (Arq. Patrícia Hoff)',
     },
   ],
   '1063': [
@@ -753,6 +825,24 @@ export const STORE_PROJECTS: Record<string, StoreProjectDocument[]> = {
       fileName: 'STZ_1104_Sumauma_Casa_Maquinas_Deposito.pdf',
       observacao:
         'Sumaúma Park Shopping · Depósito 28,13 m², Depósito Tênis 9,60 m² (PD 2,80 m), Copa 12,15 m², T.I. 3,20 m², Fan Coil existente 17,65 m² e novo 8,85 m² · Resp.: Gabriela Savi',
+    },
+  ],
+  '1105': [
+    {
+      id: 'proj-1105-1',
+      storeNumero: '1105',
+      titulo: 'Reforma Caixa e Cremalheiras — Térreo',
+      assunto: 'Projeto Arquitetônico | Troca Localização do Caixa e Inserção de Cremalheiras',
+      prancha: '01/01',
+      revisao: 'Rev.00',
+      dataPrancha: 'FEV/22',
+      pavimentos: 'Térreo (1.164,94 m² no quadro · Área Vendas 946,48 m²)',
+      escala: '1:125',
+      pdfUrl: '/assets/aistudio/STZ_1105_f44d48b0.pdf',
+      previewImageUrl: '/assets/projetos/1105_p1.jpg',
+      fileName: 'STZ_1105_Capim_Dourado_Reforma_Caixa_Terreo.pdf',
+      observacao:
+        'Shopping Capim Dourado (Av. JK Quadra 107 Norte · Palmas/TO) · 105 módulos e 115 cremalheiras · Resp.: Gabriela Savi',
     },
   ],
   '1106': [
@@ -1326,6 +1416,42 @@ export const STORE_PROJECTS: Record<string, StoreProjectDocument[]> = {
         'Jockey Plaza Shopping (Loja 1048/1049 · Pavimento L1 · Tarumã · Curitiba/PR) · Salão de Vendas 1.270,34 m², Depósito Térreo 3,55 m², Circulação 6,10 m²; Mezanino: Depósito 74,34 m², Casa de Máq. A.C. 22,71 m², Copa 21,34 m², T.I. 8,74 m², Almoxarifado 8,00 m², Sala VM 7,53 m² · Upper Retail Design (Arq. Patrícia Hoff)',
     },
   ],
+  '1138': [
+    {
+      id: 'proj-1138-1',
+      storeNumero: '1138',
+      titulo: 'Planta Térreo — Layout',
+      assunto: 'Arquitetura | Planta Térreo Layout',
+      prancha: 'ARQ 01.01',
+      revisao: 'Revisão 04',
+      dataPrancha: '04/07/2017',
+      pavimentos: 'Térreo',
+      escala: 'Indicadas',
+      pdfUrl: '/assets/aistudio/stz__1138_2bba3956.pdf',
+      previewImageUrl: '/assets/projetos/1138_p1.jpg',
+      fileName: 'STZ_1138_Manaus_Hiper_DB_ARQ_01_01_Terreo_Rev04.pdf',
+      observacao:
+        'Supermercado Hiper DB (Av. Margarida, 1359 · Cidade Nova · Manaus/AM) · Redução de 1,47 m no comprimento da loja (Rev.04 · 04/07/2017) · A+C Arquitetura (Airton / Gabrielle / Arq. Luiz Alberto Moritz Junior)',
+    },
+  ],
+  '1139': [
+    {
+      id: 'proj-1139-1',
+      storeNumero: '1139',
+      titulo: 'Planta Térreo, Mezanino e Cortes AA / BB',
+      assunto: 'Arquitetura | Corte AA e BB (Carimbo · Planta Térreo e Mezanino)',
+      prancha: 'ARQ 01.03',
+      revisao: 'Revisão 02',
+      dataPrancha: '27/04/2017',
+      pavimentos: 'Térreo e Mezanino',
+      escala: 'Indicadas',
+      pdfUrl: '/assets/aistudio/stz__1139_2cb73b1f.pdf',
+      previewImageUrl: '/assets/projetos/1139_p1.jpg',
+      fileName: 'STZ_1139_Manaus_Millenium_Plaza_ARQ_01_03_Rev02.pdf',
+      observacao:
+        'Millênio / Manaus Plaza Shopping (Av. Djalma Batista, 2100 · Chapada · Manaus/AM) · Executivo (Rev.02 · 27/04/2017; Carimbo ARQ 01.03 Corte AA e BB) · A+C Arquitetura (Gabrielle / Arq. Luiz Alberto Moritz Junior)',
+    },
+  ],
   '1140': [
     {
       id: 'proj-1140-1',
@@ -1381,6 +1507,22 @@ export const STORE_PROJECTS: Record<string, StoreProjectDocument[]> = {
     },
   ],
   '1144': [
+    {
+      id: 'proj-1144-2',
+      storeNumero: '1144',
+      titulo: 'Planta Térreo — Layout',
+      assunto: 'Arquitetura | Planta Térreo Layout',
+      prancha: 'ARQ 01.01',
+      revisao: 'Revisão 06',
+      dataPrancha: '18/07/2017',
+      pavimentos: 'Térreo',
+      escala: 'Indicadas',
+      pdfUrl: '/assets/aistudio/stz_144__Terreo_8fbe3bb6.pdf',
+      previewImageUrl: '/assets/projetos/1144_terreo_p1.jpg',
+      fileName: 'STZ_1144_Santarem_Rio_Tapajos_ARQ_01_01_Terreo_Rev06.pdf',
+      observacao:
+        'Rio Tapajós Shopping (Av. Eng. Fernando Guilhon, S/N · Santarenzinho · Santarém/PA) · Compatibilização com Complementares de AC, Estrutural, Hidrossanitário e PCI (Rev.06 · 18/07/2017) · A+C Arquitetura (Airton / Gabrielle / Arq. Luiz Alberto Moritz Junior)',
+    },
     {
       id: 'proj-1144-1',
       storeNumero: '1144',
@@ -1532,6 +1674,44 @@ export const STORE_PROJECTS: Record<string, StoreProjectDocument[]> = {
       fileName: 'STZ_1149_Golden_Calhau_ARQ01.02_Layout_Mezanino.pdf',
       observacao:
         'Casa de Máquinas 31,45 m², Depósito 32,30 m², Copa 28,10 m², Sala VM 7,20 m², T.I. 7,00 m², Almoxarifado 5,05 m² · A+C Arquitetura',
+    },
+  ],
+  '1150': [
+    {
+      id: 'proj-1150-1',
+      storeNumero: '1150',
+      titulo: 'Planta Baixa — Térreo, Mezanino, 1º e 2º Pavimentos',
+      assunto: 'Planta Baixa | Loja Completa (Pranchas 01/03 a 03/03)',
+      prancha: '01/03 a 03/03',
+      revisao: 'Rev.00',
+      dataPrancha: '15/01/24',
+      pavimentos:
+        'Térreo, Mezanino (81,75 m²), 1º e 2º Pavimentos (Área Total 1.878,22 m² · Vendas 1.439,00 m²)',
+      escala: '1:100',
+      pdfUrl: '/assets/aistudio/stz_1150_0cf1b2df.pdf',
+      previewImageUrl: '/assets/projetos/1150_p1.jpg',
+      fileName: 'STZ_1150_Florianopolis_Deodoro_Planta_Baixa_Completa.pdf',
+      observacao:
+        'Rua Deodoro, nº 94/96 (Centro · Florianópolis/SC) · Sala de VM 98,68 m², Retaguarda Tênis 14,55 m², 2º Pav. Vendas 625,27 m², Copa, T.I., Almox., Estoque, Elevador e Escada Rolante · Resp.: Gabriela Savi',
+    },
+  ],
+  '1151': [
+    {
+      id: 'proj-1151-1',
+      storeNumero: '1151',
+      titulo: 'Layout Térreo e Mezanino — Arquitetônico',
+      assunto: 'Planta Baixa | Layout Térreo e Mezanino',
+      prancha: 'AR01',
+      revisao: 'Rev.01',
+      dataPrancha: '31/07/2018',
+      pavimentos:
+        'Térreo (1.258,10 m² no quadro) e Mezanino (302,50 m² · Área Total 1.560,60 m²)',
+      escala: '1:50',
+      pdfUrl: '/assets/aistudio/stz_1151_f6c02b35.pdf',
+      previewImageUrl: '/assets/projetos/1151_p1.jpg',
+      fileName: 'STZ_1151_Porto_Belo_Outlet_AR01_Layout_Terreo_Mezanino.pdf',
+      observacao:
+        'Porto Belo Outlet (Portobello Outlet Shopping · Setor WXa · BR-101 Km 159) · Salão de Vendas 1.236,00 m², Estoque 177,90 m², Subestação 24,45 m², Copa 23,02 m², Casa Máq. A.C. 11,34 + 10,80 m², Circulação 13,70 m², Almox. 5,20 m², T.I. 5,20 m², Sala VM 4,15 m² · Upper Design (Arq. Patrícia Hoff)',
     },
   ],
   '1152': [
@@ -1874,6 +2054,41 @@ export const STORE_PROJECTS: Record<string, StoreProjectDocument[]> = {
         'Shopping Patteo Olinda (R. Carmelita Muniz de Araújo, s/n · Casa Caiada · Olinda/PE) · Casa de Máquinas, Depósito, Copa, Sala VM, Almox. e T.I. · Ajustes cabeceiras, estantes e TV · Upper Retail Design / Arq. Patrícia Hoff',
     },
   ],
+  '1163': [
+    {
+      id: 'proj-1163-1',
+      storeNumero: '1163',
+      titulo: 'Planta Executiva Térreo',
+      assunto: 'Planta Baixa | Executivo Térreo',
+      prancha: 'AR03',
+      revisao: 'Rev.02',
+      dataPrancha: '25/09/19',
+      pavimentos:
+        'Térreo (1.599,85 m² no quadro · Mezanino + Laje Sup. 126,78 + 97,50 m² · Total 1.824,13 m²)',
+      escala: '1:50 / Indicadas',
+      pdfUrl: '/assets/aistudio/stz_1163__Terreo_2dd11db7.pdf',
+      previewImageUrl: '/assets/projetos/1163_terreo_p1.jpg',
+      fileName: 'STZ_1163_Baln_Camboriu_Av_Estados_AR03_Executivo_Terreo.pdf',
+      observacao:
+        'Av. dos Estados, nº 4640 (Balneário Camboriú/SC) · Salão de Vendas 1.545,72 m², Circulação/Expedição 16,32 m², Sanit. PNE Fem. 3,96 m² / Masc. 3,95 m² · Upper Design / Arq. Patrícia Hoff',
+    },
+    {
+      id: 'proj-1163-2',
+      storeNumero: '1163',
+      titulo: 'Layout Mezanino — Arquitetônico',
+      assunto: 'Planta Baixa | Layout Mezanino',
+      prancha: 'AR02',
+      revisao: 'Rev.02',
+      dataPrancha: '25/09/19',
+      pavimentos: 'Mezanino (126,78 m²) e Laje Superior (97,50 m²)',
+      escala: '1:50',
+      pdfUrl: '/assets/aistudio/stz_1163__superior_1e54cfdf.pdf',
+      previewImageUrl: '/assets/projetos/1163_mezanino_p1.jpg',
+      fileName: 'STZ_1163_Baln_Camboriu_Av_Estados_AR02_Layout_Mezanino.pdf',
+      observacao:
+        'Depósito, Sala de Máquinas, Copa, Sala VM, Sala de Almoxarifado, Sala de T.I., Sanit. Masc./Fem. e Circulação · Upper Retail Design / Arq. Patrícia Hoff',
+    },
+  ],
   '1164': [
     {
       id: 'proj-1164-1',
@@ -2172,6 +2387,22 @@ export const STORE_PROJECTS: Record<string, StoreProjectDocument[]> = {
   ],
   '1178': [
     {
+      id: 'proj-1178-2',
+      storeNumero: '1178',
+      titulo: 'Planta Executiva — Térreo',
+      assunto: 'Arquitetura | Planta Executiva Térreo',
+      prancha: 'AR201',
+      revisao: 'R05',
+      dataPrancha: '18/03/2026',
+      pavimentos: 'Térreo (1.301,11 m² no quadro · Salão de Vendas 1.199,66 m²)',
+      escala: '1:50 / 1:2',
+      pdfUrl: '/assets/aistudio/stz__1178__Terreo_6d458c7d.pdf',
+      previewImageUrl: '/assets/projetos/1178_terreo_p1.jpg',
+      fileName: 'STZ_1178_Iguatemi_Bosque_AR201_Executiva_Terreo_R05.pdf',
+      observacao:
+        'Iguatemi Bosque Fortaleza (Av. Washington Soares, 85 · SUC A2 · Fortaleza/CE) · Retaguarda 92,53 + 8,91 m² (Depósito 35,49 m², Copa 22,95 m², Circulação 9,72 m², Almox. 6,29 m², Sala VM 5,48 m², T.I. 4,18 m²) · Upper Design / Arq. Patrícia Hoff',
+    },
+    {
       id: 'proj-1178-1',
       storeNumero: '1178',
       titulo: 'Planta de Iluminação — Mezanino',
@@ -2237,6 +2468,57 @@ export const STORE_PROJECTS: Record<string, StoreProjectDocument[]> = {
       fileName: 'STZ_1180_Conde_Boa_Vista_AR03_Layout_2_Pavimento.pdf',
       observacao:
         'Depósito 254,84 m², Casa de Máquinas 34,83 m², Copa 23,64 m², Subestação 14,48 m², Sanit. Masc. 14,50 m² / Fem. 12,78 m², Almox. 12,83 m², VM 9,12 m², Circulação 8,92 m², Hall 3,41 m², TI 3,27 m², Lixo 3,21 m² · Arq. Patrícia Hoff',
+    },
+  ],
+  '1182': [
+    {
+      id: 'proj-1182-1',
+      storeNumero: '1182',
+      titulo: 'Layout Térreo — Arquitetônico',
+      assunto: 'Planta Baixa | Layout Térreo',
+      prancha: 'AR01',
+      revisao: 'Rev.01',
+      dataPrancha: '30/06/21',
+      pavimentos:
+        'Térreo (666,51 m² · Mezanino 696,22 m² · 2º Pavto 372,00 m² · Total 1.734,73 m²)',
+      escala: '1:50',
+      pdfUrl: '/assets/aistudio/stz_1182__Terreo_342b086d.pdf',
+      previewImageUrl: '/assets/projetos/1182_terreo_p1.jpg',
+      fileName: 'STZ_1182_Baln_Camboriu_Av_Central_AR01_Layout_Terreo.pdf',
+      observacao:
+        'Av. Central, 170 (Balneário Camboriú/SC) · Salão de Vendas 684,23 m², Lixo 2,49 m² · Upper Retail Design / Arq. Patrícia Hoff',
+    },
+    {
+      id: 'proj-1182-2',
+      storeNumero: '1182',
+      titulo: 'Layout 1º Pavimento — Arquitetônico',
+      assunto: 'Planta Baixa | Layout 1º Pavimento',
+      prancha: 'AR02',
+      revisao: 'Rev.02',
+      dataPrancha: '07/07/21',
+      pavimentos: '1º Pavimento (696,22 m² no quadro · Salão de Vendas 612,82 m²)',
+      escala: '1:50',
+      pdfUrl: '/assets/aistudio/stz_1182__andar_1_ac5f0280.pdf',
+      previewImageUrl: '/assets/projetos/1182_pav1_p1.jpg',
+      fileName: 'STZ_1182_Baln_Camboriu_Av_Central_AR02_Layout_1_Pavimento.pdf',
+      observacao:
+        'Setores Masculino, Infantil e Saldos · Inclusão de 5 módulos MOD03 na chegada da escada · Upper Retail Design / Arq. Patrícia Hoff',
+    },
+    {
+      id: 'proj-1182-3',
+      storeNumero: '1182',
+      titulo: 'Layout 2º Pavimento — Arquitetônico',
+      assunto: 'Planta Baixa | Layout 2º Pavimento',
+      prancha: 'AR03',
+      revisao: 'Rev.01',
+      dataPrancha: '30/06/21',
+      pavimentos: '2º Pavimento (372,00 m² no quadro · Retaguarda e Área Técnica)',
+      escala: '1:50',
+      pdfUrl: '/assets/aistudio/stz_1182_andar_2_ff2d3271.pdf',
+      previewImageUrl: '/assets/projetos/1182_pav2_p1.jpg',
+      fileName: 'STZ_1182_Baln_Camboriu_Av_Central_AR03_Layout_2_Pavimento.pdf',
+      observacao:
+        'Depósito 141,23 m², Circulação 33,13 m², Casa de Máquinas 28,64 m², Copa 24,74 m², Subestação 21,87 m², Sanit. Masc. 15,18 m² / Fem. 12,25 m², Sala T.I. 9,09 m², Sala VM 4,14 m², Almox. 4,05 m², PNE Masc. 3,44 m² / Fem. 3,19 m² · Upper Retail Design / Arq. Patrícia Hoff',
     },
   ],
   '1183': [
@@ -2340,6 +2622,22 @@ export const STORE_PROJECTS: Record<string, StoreProjectDocument[]> = {
       observacao:
         'Casa Máq. 54,49 m², Depósito 15,77 m², Copa 12,06 m², Almox. 8,03 m², VM 4,99 m², TI 3,99 m², Quadros 6,16 m², Nobreak 3,72 m² (Resp.: Gabriela Savi)',
     },
+    {
+      id: 'proj-1188-3',
+      storeNumero: '1188',
+      titulo: 'Planta Baixa Subsolo — Layout',
+      assunto: 'Planta Baixa | Layout Subsolo',
+      prancha: 'AR102',
+      revisao: 'Rev.00',
+      dataPrancha: '09/06/25',
+      pavimentos: 'Subsolo (529,21 m² existente · Térreo + Subsolo 1.693,58 m²)',
+      escala: '1:100',
+      pdfUrl: '/assets/aistudio/Sstz_1188_subsolo_2b0188be.pdf',
+      previewImageUrl: '/assets/projetos/1188_subsolo_p1.jpg',
+      fileName: 'STZ_1188_Shopping_Lapa_AR102_Layout_Subsolo.pdf',
+      observacao:
+        'Depósito 177,01 m², Circulação 107,33 m², Copa (não utilizada) 25,23 m², Sanit./Vest. Fem. 17,01 m² / Masc. 12,24 m², Casa de Máq. 1 9,75 m², DML 3,36 m², Salas 01 a 09 (Resp.: Gabriela Savi)',
+    },
   ],
   '1189': [
     {
@@ -2425,6 +2723,23 @@ export const STORE_PROJECTS: Record<string, StoreProjectDocument[]> = {
       fileName: 'STZ_1191_Manaira_Shopping_AR102_Layout_Mezanino.pdf',
       observacao:
         'Casa Máquina 31,27 m², Depósito 25,27 m², Copa 21,80 m², Almox. 4,01 m², Sala VM 3,91 m², Sala T.I. 3,17 m², Saldos 57,64 m², Menina 53,91 m² · Ajustes conforme revisão R00 do shopping · Upper Design / Arq. Patrícia Hoff',
+    },
+  ],
+  '1192': [
+    {
+      id: 'proj-1192-1',
+      storeNumero: '1192',
+      titulo: 'Planta de Layout — Térreo, 1º e 2º Pavimentos',
+      assunto: 'Layout Geral | Térreo, 1º e 2º Pavimentos',
+      prancha: 'Única (sem carimbo)',
+      revisao: '—',
+      dataPrancha: '—',
+      pavimentos: 'Térreo, 1º Pavimento e 2º Pavimento',
+      pdfUrl: '/assets/aistudio/stz_1192_df318e87.pdf',
+      previewImageUrl: '/assets/projetos/1192_p1.jpg',
+      fileName: 'STZ_1192_Joinville_Centro_Layout_3_Pavimentos.pdf',
+      observacao:
+        'Joinville Centro · Térreo: Pátio 25,43 m², Subestação 13,08 m², Escada 14,95 m², Corredor 7,77 m², PNE 3,84 m²; 1º Pav.: Sanit. Masc. 7,65 m² / Fem. 7,65 m², PNE 4,10 m², T.I. 3,41 m²; 2º Pav.: Depósito 40,90 m², Copa 20,56 m², Almox. 8,33 m², Sala VM 7,90 m², Casa de Máquinas',
     },
   ],
 };
