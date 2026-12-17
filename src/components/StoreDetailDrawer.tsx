@@ -5,13 +5,13 @@ import {
   Camera,
   Clock,
   Download,
-  ExternalLink,
   FileText,
   Pencil,
   Send,
   Trash2,
   Upload,
   X,
+  ZoomIn,
 } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import { getStoreFacades } from '../data/storeFacades.ts';
@@ -31,6 +31,10 @@ import {
   getStoreKey,
 } from '../services/storeApi.ts';
 import { MobileBackButton } from './MobileBackButton.tsx';
+import {
+  ProjectPdfViewerModal,
+  type ViewerProjectTarget,
+} from './ProjectPdfViewerModal.tsx';
 import type { StoreAreaRecord } from '../types/store.ts';
 
 interface StoreDetailDrawerProps {
@@ -103,6 +107,7 @@ export function StoreDetailDrawer({
   const [includeExtraDetails, setIncludeExtraDetails] = useState(false);
   const [failedImages, setFailedImages] = useState<Record<string, boolean>>({});
   const [zoomedPhoto, setZoomedPhoto] = useState<string | null>(null);
+  const [activeProjectPdf, setActiveProjectPdf] = useState<ViewerProjectTarget | null>(null);
   const [customProjects, setCustomProjects] = useState<Array<CustomStoreProject & { objectUrl: string }>>([]);
   const [preloadedPdfFiles, setPreloadedPdfFiles] = useState<Record<string, File>>({});
   const [projectUploadError, setProjectUploadError] = useState<string | null>(null);
@@ -130,6 +135,7 @@ export function StoreDetailDrawer({
     if (!store) return;
     setFailedImages({});
     setZoomedPhoto(null);
+    setActiveProjectPdf(null);
     setProjectUploadError(null);
     setPreloadedPdfFiles({});
     setDownloadedForWhatsappId(null);
@@ -698,6 +704,15 @@ export function StoreDetailDrawer({
                 <div className="space-y-3">
                   {catalogProjects.map((proj) => {
                     const showAttachBanner = downloadedForWhatsappId === proj.id;
+                    const openPdfViewer = () =>
+                      setActiveProjectPdf({
+                        id: proj.id,
+                        title: proj.titulo,
+                        fileName: proj.fileName,
+                        pdfUrl: proj.pdfUrl,
+                        previewImageUrl: proj.previewImageUrl,
+                        storeNumero: store.numero,
+                      });
                     return (
                       <div
                         key={proj.id}
@@ -706,8 +721,9 @@ export function StoreDetailDrawer({
                         {!failedImages[proj.previewImageUrl] ? (
                           <button
                             type="button"
-                            onClick={() => setZoomedPhoto(proj.previewImageUrl)}
-                            className="block w-full text-left bg-white cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600"
+                            onClick={openPdfViewer}
+                            aria-label={`Abrir PDF do projeto ${proj.fileName} com zoom`}
+                            className="block w-full text-left bg-white hover:bg-slate-50/70 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 group"
                           >
                             <img
                               src={proj.previewImageUrl}
@@ -721,15 +737,30 @@ export function StoreDetailDrawer({
                               }
                               className="w-full max-h-64 object-contain bg-white block p-2"
                             />
-                            <div className="px-3 py-1.5 bg-slate-50 border-t border-slate-100 flex items-center justify-end text-[11px] font-mono text-slate-500">
-                              <span>Toque para ampliar</span>
+                            <div className="px-3 py-1.5 bg-slate-50 border-t border-slate-100 flex items-center justify-between text-[11px] font-mono text-slate-500 group-hover:text-blue-700 transition-colors">
+                              <span className="truncate pr-2">{proj.titulo}</span>
+                              <span className="inline-flex items-center gap-1 shrink-0">
+                                <ZoomIn className="w-3.5 h-3.5" />
+                                <span>Clique no PDF para abrir e dar zoom</span>
+                              </span>
                             </div>
                           </button>
                         ) : (
-                          <div className="p-3.5 flex items-center gap-2.5 text-xs text-slate-700">
-                            <FileText className="w-4 h-4 text-blue-700 shrink-0" />
-                            <span className="font-medium break-words">{proj.fileName}</span>
-                          </div>
+                          <button
+                            type="button"
+                            onClick={openPdfViewer}
+                            aria-label={`Abrir PDF do projeto ${proj.fileName} com zoom`}
+                            className="w-full p-3.5 flex items-center justify-between gap-2.5 text-left text-xs text-slate-700 hover:bg-slate-50 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600"
+                          >
+                            <div className="flex items-center gap-2.5 min-w-0">
+                              <FileText className="w-4 h-4 text-blue-700 shrink-0" />
+                              <span className="font-medium break-words">{proj.fileName}</span>
+                            </div>
+                            <span className="inline-flex items-center gap-1 text-[11px] font-mono text-blue-700 shrink-0">
+                              <ZoomIn className="w-3.5 h-3.5" />
+                              <span>Abrir · Zoom +/-</span>
+                            </span>
+                          </button>
                         )}
 
                         <div className="px-3 py-2.5 bg-slate-50 border-t border-slate-100 space-y-2">
@@ -755,15 +786,6 @@ export function StoreDetailDrawer({
                                   : 'Enviar PDF no WhatsApp'}
                               </span>
                             </button>
-                            <a
-                              href={proj.pdfUrl}
-                              target="_blank"
-                              rel="noopener noreferrer"
-                              className="inline-flex items-center justify-center gap-1.5 min-h-[38px] px-3 text-xs font-semibold text-white bg-blue-700 hover:bg-blue-800 rounded-md transition-colors"
-                            >
-                              <ExternalLink className="w-3.5 h-3.5" />
-                              <span>Abrir PDF</span>
-                            </a>
                             <a
                               href={proj.pdfUrl}
                               download={proj.fileName}
@@ -806,14 +828,33 @@ export function StoreDetailDrawer({
                         key={localProj.id}
                         className="bg-white border border-slate-200 rounded-lg p-3.5 space-y-2.5"
                       >
-                        <div className="flex items-center gap-2.5">
+                        <button
+                          type="button"
+                          onClick={() =>
+                            setActiveProjectPdf({
+                              id: localProj.id,
+                              title: localProj.name,
+                              fileName: localProj.name,
+                              pdfUrl: localProj.objectUrl,
+                              storeNumero: store.numero,
+                            })
+                          }
+                          aria-label={`Abrir PDF ${localProj.name} com zoom`}
+                          className="w-full flex items-center gap-2.5 text-left rounded-md p-1.5 -m-1.5 hover:bg-slate-50 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 group"
+                        >
                           <div className="w-9 h-9 rounded-md bg-blue-50 border border-blue-100 flex items-center justify-center shrink-0 text-blue-700">
                             <FileText className="w-4 h-4" />
                           </div>
-                          <p className="text-xs font-semibold text-slate-900 break-words min-w-0 flex-1">
-                            {localProj.name}
-                          </p>
-                        </div>
+                          <div className="min-w-0 flex-1">
+                            <p className="text-xs font-semibold text-slate-900 break-words">
+                              {localProj.name}
+                            </p>
+                            <p className="inline-flex items-center gap-1 text-[11px] font-mono text-slate-500 group-hover:text-blue-700 mt-0.5">
+                              <ZoomIn className="w-3 h-3" />
+                              <span>Clique no PDF para abrir e dar zoom</span>
+                            </p>
+                          </div>
+                        </button>
 
                         <div className="flex flex-wrap gap-2">
                           <button
@@ -832,15 +873,6 @@ export function StoreDetailDrawer({
                             <Send className="w-3.5 h-3.5" />
                             <span>Enviar PDF no WhatsApp</span>
                           </button>
-                          <a
-                            href={localProj.objectUrl}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="inline-flex items-center justify-center gap-1.5 min-h-[38px] px-3 text-xs font-semibold text-white bg-blue-700 hover:bg-blue-800 rounded-md transition-colors"
-                          >
-                            <ExternalLink className="w-3.5 h-3.5" />
-                            <span>Abrir PDF</span>
-                          </a>
                           <a
                             href={localProj.objectUrl}
                             download={localProj.name}
@@ -1089,6 +1121,12 @@ export function StoreDetailDrawer({
           />
         </div>
       )}
+
+      {/* Visualizador interativo do projeto em PDF com zoom + e - */}
+      <ProjectPdfViewerModal
+        project={activeProjectPdf}
+        onClose={() => setActiveProjectPdf(null)}
+      />
     </div>
   );
 }
